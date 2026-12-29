@@ -3,7 +3,7 @@ import postgres from "postgres";
 import { InMemoryRateLimiter, type Clock, type Hasher, type LicenseVerifier } from "@wedding/core";
 import * as schema from "./db/schema";
 import { ArgonHasher } from "./adapters/hashers";
-import { EnvLicenseVerifier } from "./adapters/license";
+import { EnvLicenseVerifier, WorkerLicenseVerifier } from "./adapters/license";
 import { DrizzleAdminUserRepository } from "./adapters/drizzle-admin-user-repository";
 import { DrizzleAgencyProfileRepository } from "./adapters/drizzle-agency-profile-repository";
 import { DrizzleGuestResponseRepository } from "./adapters/drizzle-guest-response-repository";
@@ -27,7 +27,14 @@ function build() {
   const sql = postgres(url, { prepare: false });
   const db = drizzle(sql, { schema });
   const clock: Clock = { now: () => new Date() };
-  const license: LicenseVerifier = new EnvLicenseVerifier();
+  const license: LicenseVerifier =
+    process.env.LICENSE_WORKER_URL && process.env.LICENSE_KEY
+      ? new WorkerLicenseVerifier({
+          workerUrl: process.env.LICENSE_WORKER_URL,
+          licenseKey: process.env.LICENSE_KEY,
+          clock,
+        })
+      : new EnvLicenseVerifier();
   const agencyId = process.env.AGENCY_ID ?? "local";
   return {
     sql,

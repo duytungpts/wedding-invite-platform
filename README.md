@@ -5,8 +5,9 @@ Nền tảng SaaS thiệp cưới điện tử bán cho **đại lý** (studio c
 ## Trạng thái
 
 - ✅ **M1 hoàn thành** (14 task TDD, đã qua code review độc lập + lượt fix): domain core hexagonal, admin auth, tạo/xuất bản thiệp, render 3 mẫu, RSVP + lời chúc có kiểm duyệt, guest link cá nhân hoá, contract + E2E tests xanh.
-- ⏳ M2 (kế tiếp): media upload + og-image, 12 mẫu, magic link cặp đôi, provisioner + license worker, deploy waves, 5 trang công khai site đại lý, nhạc thư viện.
-- M3: ops dashboard, đóng gói bán hàng.
+- ✅ **M2a hoàn thành** (13 task): media upload (sharp WebP + quota), og-image composite, 12 mẫu thiệp + Motion + countdown, nhạc thư viện, magic link cặp đôi (`/sua/[token]`), 5 trang công khai site đại lý + contact leads + showcase.
+- ✅ **M2b hoàn thành** (6 task): cài đặt thương hiệu & bật/tắt 12 mẫu (`/admin/settings`), `/api/health`, `WorkerLicenseVerifier` (cache 24h + offline grace 30 ngày), Cloudflare License Worker (`apps/license-worker`), production `Dockerfile` + `docker-compose.prod.yml` + `Caddyfile`, Provisioner CLI (`packages/provisioner` — F1 7 bước & F5 archive/restore), backup/restore scripts.
+- ⏳ M3 (kế tiếp): ops dashboard, deploy waves, đóng gói bán hàng.
 
 ## Tài liệu
 
@@ -15,6 +16,7 @@ Nền tảng SaaS thiệp cưới điện tử bán cho **đại lý** (studio c
 | `docs/superpowers/specs/2026-12-29-middle-path-design.md` | **Design doc chính thức** (đã duyệt) |
 | `docs/superpowers/plans/2026-12-29-m1-core-render-rsvp.md` | Plan M1 (14 task) |
 | `docs/superpowers/plans/2026-12-29-m2a-product-features.md` | Plan M2a (13 task) — media, og-image, 12 mẫu, magic link, site đại lý |
+| `docs/superpowers/plans/2026-12-29-m2b-infra-provision-ops.md` | Plan M2b (6 task) — branding settings, license worker, Docker/Caddy, provisioner F1/F5, backup/restore |
 | `docs/research/` | Research thị trường (prowedding/CineLove/giá), kiến trúc A1/A2, deep-dive đường giữa, patterns review |
 | `docs/research/a1-a2-diagrams.html` | Diagram luồng tiền A1/A2 (mở bằng trình duyệt) |
 

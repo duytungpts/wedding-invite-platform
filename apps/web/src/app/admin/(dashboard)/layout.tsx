@@ -18,6 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin">Danh sách thiệp</Link>
           <Link href="/admin/invitations/new">Tạo thiệp mới</Link>
           <Link href="/admin/site/home">Website đại lý</Link>
+          <Link href="/admin/settings">Cài đặt</Link>
           <span className="admin-user">{session.email}</span>
           <form action="/api/admin/logout" method="post">
             <button type="submit">Đăng xuất</button>

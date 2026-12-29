@@ -1,7 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { verifyToken } from "../shared-kernel/tokens";
-import { FixedClock, FakeHasher, InMemoryAdminUserRepository, makeSequentialIdFactory } from "../testing/in-memory";
-import { CreateAdminUser, InvalidCredentialsError, LoginAdmin, WeakPasswordError } from "./use-cases";
+import { PolicyBlockedError } from "../invitation/errors";
+import { AgencyProfile, UnknownTemplateError } from "./entities";
+import { BrandTokens } from "../invitation/value-objects";
+import {
+  FixedClock,
+  FakeHasher,
+  InMemoryAdminUserRepository,
+  InMemoryAgencyProfileRepository,
+  makeSequentialIdFactory,
+  StaticLicenseVerifier,
+} from "../testing/in-memory";
+import {
+  CreateAdminUser,
+  InvalidCredentialsError,
+  LoginAdmin,
+  UpdateAgencyProfile,
+  WeakPasswordError,
+} from "./use-cases";
 
 const clock = new FixedClock(new Date("2026-04-01T09:00:00Z"));
 const SESSION_SECRET = "session-secret";
@@ -58,5 +74,74 @@ describe("LoginAdmin", () => {
     const payload = verifyToken<{ sub: string; email: string }>(SESSION_SECRET, token);
     expect(payload?.sub).toBe(id);
     expect(payload?.email).toBe("admin@example.com");
+  });
+});
+
+describe("UpdateAgencyProfile", () => {
+  const initialProfile = AgencyProfile.from({
+    agencyId: "local",
+    name: "Studio Cũ",
+    logoKey: null,
+    brand: BrandTokens.from("#a63d5f", "#221b1e"),
+    enabledTemplates: ["classic"],
+    domain: null,
+  });
+
+  it("cập nhật tên, màu thương hiệu, domain và bật mẫu hợp lệ", async () => {
+    const profiles = new InMemoryAgencyProfileRepository(initialProfile);
+    const uc = new UpdateAgencyProfile({
+      profiles,
+      license: new StaticLicenseVerifier("active"),
+      clock,
+    });
+    const updated = await uc.execute({
+      agencyId: "local",
+      name: "Studio Hoa Hồng",
+      primaryColor: "#a63d5f",
+      secondaryColor: "#221b1e",
+      enabledTemplates: ["classic", "royal", "classic"],
+      domain: "hoahong.thiepcuoi.vn",
+    });
+    expect(updated.name).toBe("Studio Hoa Hồng");
+    expect(updated.enabledTemplates).toEqual(["classic", "royal"]);
+    expect(updated.domain).toBe("hoahong.thiepcuoi.vn");
+  });
+
+  it("template không tồn tại → UnknownTemplateError", async () => {
+    const profiles = new InMemoryAgencyProfileRepository(initialProfile);
+    const uc = new UpdateAgencyProfile({
+      profiles,
+      license: new StaticLicenseVerifier("active"),
+      clock,
+    });
+    await expect(
+      uc.execute({
+        agencyId: "local",
+        name: "Studio",
+        primaryColor: "#a63d5f",
+        secondaryColor: "#221b1e",
+        enabledTemplates: ["khong-co"],
+        domain: null,
+      }),
+    ).rejects.toThrow(UnknownTemplateError);
+  });
+
+  it("lapsed → PolicyBlockedError", async () => {
+    const profiles = new InMemoryAgencyProfileRepository(initialProfile);
+    const uc = new UpdateAgencyProfile({
+      profiles,
+      license: new StaticLicenseVerifier("lapsed"),
+      clock,
+    });
+    await expect(
+      uc.execute({
+        agencyId: "local",
+        name: "Studio",
+        primaryColor: "#a63d5f",
+        secondaryColor: "#221b1e",
+        enabledTemplates: ["classic"],
+        domain: null,
+      }),
+    ).rejects.toThrow(PolicyBlockedError);
   });
 });

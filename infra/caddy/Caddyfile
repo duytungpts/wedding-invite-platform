@@ -1,0 +1,25 @@
+{
+	# On-demand TLS chuẩn bị cho custom domain đại lý (giai đoạn 2)
+	on_demand_tls {
+		ask http://web:3000/api/health
+	}
+}
+
+{$DOMAIN:localhost} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	@media path /media/*
+	header @media Cache-Control "public, max-age=31536000, immutable"
+
+	@og path /og/*
+	header @og Cache-Control "public, max-age=3600"
+
+	reverse_proxy web:3000
+}
