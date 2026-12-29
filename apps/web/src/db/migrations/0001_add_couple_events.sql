@@ -1,0 +1,1 @@
+ALTER TABLE "couples" ADD COLUMN "events" jsonb DEFAULT '[]'::jsonb NOT NULL;

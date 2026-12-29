@@ -1,0 +1,296 @@
+@import "@wedding/ui/tokens.css";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #221b1e;
+  background: #faf7f5;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+/* ---- Admin ---- */
+.admin-shell {
+  min-height: 100vh;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background: var(--wed-surface);
+  border-bottom: 1px solid var(--wed-line);
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.admin-nav a {
+  color: var(--wed-accent);
+  text-decoration: none;
+}
+
+.admin-user {
+  color: var(--wed-muted);
+  font-size: 0.9rem;
+}
+
+.admin-main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--wed-surface);
+  border: 1px solid var(--wed-line);
+  border-radius: var(--wed-radius);
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--wed-line);
+}
+
+.admin-table thead th {
+  color: var(--wed-muted);
+  font-size: 0.85rem;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: var(--wed-surface);
+  border: 1px solid var(--wed-line);
+  border-radius: var(--wed-radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-stack label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--wed-muted);
+}
+
+.form-stack input,
+.form-stack textarea,
+.form-stack select {
+  font: inherit;
+  color: var(--wed-fg);
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--wed-line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.radio-row {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem !important;
+  color: var(--wed-fg) !important;
+}
+
+fieldset {
+  border: 1px solid var(--wed-line);
+  border-radius: var(--wed-radius);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+legend {
+  color: var(--wed-muted);
+  font-size: 0.9rem;
+  padding: 0 0.4rem;
+}
+
+.form-error {
+  color: var(--wed-bad);
+  background: #fdeceb;
+  border: 1px solid #f3c2bc;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-ok {
+  color: var(--wed-ok);
+  background: #e9f6ef;
+  border: 1px solid #bfe3cd;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .event-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guest-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.guest-list li {
+  background: var(--wed-accent-soft);
+  color: var(--wed-accent);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.publish-row {
+  margin-top: 1rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  background: var(--wed-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.1rem;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+summary-row,
+.summary-row {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.25rem;
+  flex-wrap: wrap;
+}
+
+.summary-tile {
+  background: var(--wed-surface);
+  border: 1px solid var(--wed-line);
+  border-radius: var(--wed-radius);
+  padding: 0.6rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-tile strong {
+  font-size: 1.5rem;
+  color: var(--wed-accent);
+}
+
+.summary-tile span {
+  font-size: 0.8rem;
+  color: var(--wed-muted);
+}
+
+.wish-moderation,
+.wish-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.wish-moderation li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  background: var(--wed-surface);
+  border: 1px solid var(--wed-line);
+  border-radius: var(--wed-radius);
+  padding: 0.5rem 0.75rem;
+}
+
+.wish-moderation button {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+/* ---- Login ---- */
+.login-page {
+  max-width: 360px;
+  margin: 4rem auto;
+  padding: 0 1rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: var(--wed-surface);
+  border: 1px solid var(--wed-line);
+  border-radius: var(--wed-radius);
+  padding: 1.25rem;
+}
+
+.login-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--wed-muted);
+}
+
+.login-form input {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--wed-line);
+  border-radius: 6px;
+}
+
+.login-error {
+  color: var(--wed-bad);
+  font-size: 0.9rem;
+}

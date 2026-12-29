@@ -1,0 +1,386 @@
+<title>A1 hay A2?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Diagram kiến trúc và luồng tiền cho hai phương án kênh bán của nền tảng thiệp cưới điện tử: A1 chỉ bán cho đại lý (portal white-label, credit pack) và A2 bán song song đại lý + B2C freemium. Mỗi phương án có sơ đồ SVG, dòng tiền, ưu điểm, nhược điểm và bảng so sánh. Dùng để chốt phương án trước khi viết design doc.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f7f4f3;
+  --surface: #ffffff;
+  --fg: #221b1e;
+  --muted: #6e6167;
+  --line: #e3dad9;
+  --rose: #a63d5f;      /* thương hiệu / tiền cặp đôi */
+  --teal: #0e7d6e;      /* A1 - đại lý */
+  --amber: #a56a12;     /* A2 - B2C */
+  --ok: #1d7a4f;
+  --bad: #b3402e;
+  --soft: #8a7d82;      /* nét dữ liệu */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171216;
+    --surface: #201a1f;
+    --fg: #f0e7eb;
+    --muted: #a2949b;
+    --line: #372d36;
+    --rose: #e07a9e;
+    --teal: #45c2ac;
+    --amber: #e0a44e;
+    --ok: #55bd82;
+    --bad: #e06a50;
+    --soft: #9c8f98;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171216;
+  --surface: #201a1f;
+  --fg: #f0e7eb;
+  --muted: #a2949b;
+  --line: #372d36;
+  --rose: #e07a9e;
+  --teal: #45c2ac;
+  --amber: #e0a44e;
+  --ok: #55bd82;
+  --bad: #e06a50;
+  --soft: #9c8f98;
+  color-scheme: dark;
+}
+/* Layout: một cột đọc, max 920px; figure SVG 860px cố định nằm trong băng cuộn ngang riêng */
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  margin: 0;
+}
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 1.5rem 3rem; }
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+h1 { font-size: 32px; font-weight: 800; line-height: 1.2; margin: 0 0 10px; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 620px; margin: 0 0 8px; }
+h2 { font-size: 21px; font-weight: 700; margin: 2.6rem 0 0.4rem; }
+.opt-tag {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.opt-tag.a1 { color: var(--teal); border-color: var(--teal); }
+.opt-tag.a2 { color: var(--amber); border-color: var(--amber); }
+figure { margin: 1rem 0 0; }
+.fig-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.fig-scroll svg { display: block; width: 860px; height: auto; min-width: 860px; }
+figcaption {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 10px 4px 0;
+  max-width: 700px;
+}
+/* SVG nội bộ */
+svg { font-family: "Be Vietnam Pro", system-ui, sans-serif; }
+.bx { fill: var(--surface); stroke: var(--line); }
+.bx-teal { stroke: var(--teal); }
+.bx-amber { stroke: var(--amber); }
+.bx-title { font-size: 13px; font-weight: 700; fill: var(--fg); }
+.bx-sub { font-size: 11px; fill: var(--muted); }
+.e-solid { stroke-width: 1.7; fill: none; }
+.e-dash { stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+.ln-rose { stroke: var(--rose); }
+.ln-teal { stroke: var(--teal); }
+.ln-amber { stroke: var(--amber); }
+.ln-data { stroke: var(--soft); }
+.ln-warn { stroke: var(--bad); }
+.lbl { font-size: 11px; fill: var(--muted); }
+.lbl-strong { font-size: 11px; fill: var(--fg); font-weight: 600; }
+.mono { font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+.mk-teal { fill: var(--teal); }
+.mk-rose { fill: var(--rose); }
+.mk-amber { fill: var(--amber); }
+.mk-data { fill: var(--soft); }
+.mk-warn { fill: var(--bad); }
+.mk-fg { fill: var(--fg); }
+.legend { font-size: 11px; fill: var(--muted); }
+/* Ưu / nhược */
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 1rem; }
+@media (max-width: 640px) { .pc { grid-template-columns: 1fr; } }
+.pc-col { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.pc-col h3 { margin: 0 0 8px; font-size: 14px; }
+.pc-col.good h3 { color: var(--ok); }
+.pc-col.badc h3 { color: var(--bad); }
+.pc-col ul { margin: 0; padding: 0; list-style: none; }
+.pc-col li { padding: 5px 0 5px 24px; position: relative; font-size: 14px; }
+.pc-col li::before { position: absolute; left: 0; top: 5px; font-weight: 700; }
+.good li::before { content: "+"; color: var(--ok); }
+.badc li::before { content: "–"; color: var(--bad); }
+/* Bảng so sánh */
+.tbl-scroll { overflow-x: auto; margin-top: 1rem; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+th, td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: none; font-size: 13px; }
+th.c1, td.c1 { white-space: nowrap; color: var(--muted); font-size: 13px; }
+thead th.t-a1 { color: var(--teal); }
+thead th.t-a2 { color: var(--amber); }
+/* Khuyến nghị */
+.reco {
+  margin-top: 2rem;
+  border: 1.5px solid var(--rose);
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: var(--surface);
+}
+.reco .k { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose); margin: 0 0 6px; }
+.reco p { margin: 0; }
+.reco .why { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.foot { margin-top: 2.2rem; font-size: 12.5px; color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">wedding-invite-platform · quyết định kênh bán · 2026-12-29</p>
+  <h1>A1 hay A2?</h1>
+  <p class="lede">Hai phương án kênh bán cho cùng một engine thiệp điện tử. Khác biệt duy nhất là một mặt tiền: A2 thêm cửa B2C tự phục vụ bên cạnh portal đại lý — và mọi hệ quả đi kèm đều sinh ra từ cạnh đó.</p>
+
+  <h2><span class="opt-tag a1">A1</span> Chỉ đại lý — portal white-label</h2>
+  <p>Cặp đôi không bao giờ tự đăng ký. Đại lý là tài khoản duy nhất, trả tiền nền tảng theo credit; tiền của cặp đôi đi thẳng vào tài khoản chủ nhà qua QR, không qua bạn.</p>
+  <figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 860 500" role="img" aria-label="A1: cặp đôi trả tiền cho đại lý, đại lý mua credit cho nền tảng, khách mời mở thiệp trên nền tảng và dữ liệu RSVP về dashboard đại lý, tiền mừng cưới qua QR đi thẳng vào tài khoản chủ nhà">
+        <defs>
+          <marker id="a1-rose" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path class="mk-rose" d="M0,0 L8,3 L0,6 z"/></marker>
+          <marker id="a1-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path class="mk-teal" d="M0,0 L8,3 L0,6 z"/></marker>
+          <marker id="a1-data" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path class="mk-data" d="M0,0 L8,3 L0,6 z"/></marker>
+          <marker id="a1-fg" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path class="mk-fg" d="M0,0 L8,3 L0,6 z"/></marker>
+        </defs>
+
+        <line x1="290" y1="18" x2="330" y2="18" class="e-solid ln-rose"/>
+        <text x="338" y="22" class="legend">dòng tiền</text>
+        <line x1="450" y1="18" x2="490" y2="18" class="e-dash ln-data"/>
+        <text x="498" y="22" class="legend">dữ liệu · phần mềm</text>
+
+        <!-- Khách mời -->
+        <rect x="60" y="50" width="170" height="84" rx="10" class="bx"/>
+        <text x="76" y="76" class="bx-title">Khách mời</text>
+        <text x="76" y="97" class="bx-sub">nhận link thiệp</text>
+        <text x="76" y="115" class="bx-sub">RSVP · lời chúc · quà</text>
+
+        <!-- Nền tảng -->
+        <rect x="590" y="44" width="220" height="96" rx="10" class="bx"/>
+        <text x="606" y="70" class="bx-title">NỀN TẢNG (BẠN)</text>
+        <text x="606" y="92" class="bx-sub">engine thiệp · license</text>
+        <text x="606" y="110" class="bx-sub">dữ liệu tập trung</text>
+
+        <!-- Đại lý -->
+        <rect x="590" y="250" width="220" height="150" rx="10" class="bx bx-teal"/>
+        <text x="606" y="276" class="bx-title">ĐẠI LÝ · Portal</text>
+        <text x="606" y="298" class="bx-sub">tạo thiệp giúp khách</text>
+        <text x="606" y="317" class="bx-sub">ghi tên từng khách mời</text>
+        <text x="606" y="336" class="bx-sub">RSVP tổng hợp · chốt bàn</text>
+        <text x="606" y="355" class="bx-sub">dashboard doanh thu</text>
+
+        <!-- Cặp đôi -->
+        <rect x="60" y="280" width="170" height="96" rx="10" class="bx"/>
+        <text x="76" y="306" class="bx-title">Cặp đôi</text>
+        <text x="76" y="327" class="bx-sub">khách của đại lý</text>
+        <text x="76" y="345" class="bx-sub">nhận link · gửi khách</text>
+
+        <!-- QR chip -->
+        <rect x="60" y="430" width="250" height="44" rx="8" class="bx" stroke-dasharray="5 4"/>
+        <text x="76" y="448" class="bx-sub">STK chủ nhà — QR mừng cưới</text>
+        <text x="76" y="465" class="bx-sub">tiền thẳng chủ nhà · không qua bạn</text>
+
+        <!-- guests -> platform -->
+        <line x1="230" y1="92" x2="590" y2="92" class="e-dash ln-data" marker-end="url(#a1-data)"/>
+        <text x="410" y="82" text-anchor="middle" class="lbl">mở thiệp · RSVP · lời chúc</text>
+
+        <!-- platform -> agency (dịch vụ, xuống) -->
+        <line x1="770" y1="140" x2="770" y2="245" class="e-dash ln-teal" marker-end="url(#a1-teal)"/>
+        <text x="700" y="221" text-anchor="middle" class="lbl">dashboard RSVP</text>
+        <text x="700" y="237" text-anchor="middle" class="lbl">engine + cập nhật</text>
+
+        <!-- agency -> platform (credit, lên) -->
+        <line x1="630" y1="250" x2="630" y2="145" class="e-solid ln-teal" marker-end="url(#a1-teal)"/>
+        <text x="700" y="185" text-anchor="middle" class="lbl-strong">mua credit pack</text>
+        <text x="700" y="201" text-anchor="middle" class="lbl mono">~40k / thiệp</text>
+
+        <!-- agency -> couple (link, trái) -->
+        <line x1="590" y1="310" x2="230" y2="310" class="e-dash ln-data" marker-end="url(#a1-data)"/>
+        <text x="410" y="302" text-anchor="middle" class="lbl">link thiệp + magic link sửa nội dung</text>
+
+        <!-- couple -> agency (tiền, phải) -->
+        <line x1="230" y1="350" x2="590" y2="350" class="e-solid ln-rose" marker-end="url(#a1-rose)"/>
+        <text x="410" y="342" text-anchor="middle" class="lbl-strong">trả 200–450k / thiệp</text>
+
+        <!-- couple -> guests (chia sẻ link) -->
+        <line x1="145" y1="280" x2="145" y2="134" class="e-solid ln-data" stroke-width="1.2" marker-end="url(#a1-data)"/>
+        <text x="157" y="212" class="lbl">chia sẻ link</text>
+        <text x="157" y="228" class="lbl">(Zalo / Messenger)</text>
+
+        <!-- guests -> STK chip (QR, luồn mép trái) -->
+        <path d="M 60 110 L 24 110 L 24 452 L 60 452" class="e-dash ln-data" stroke-width="1.2" fill="none" marker-end="url(#a1-data)"/>
+      </svg>
+    </div>
+    <figcaption>Nền tảng giữ dữ liệu (RSVP, lượt xem, lời chúc chạy về portal đại lý) nhưng <strong>không chạm dòng tiền của cặp đôi</strong> — QR chuyển khoản thẳng vào tài khoản chủ nhà.</figcaption>
+  </figure>
+
+  <div class="pc">
+    <div class="pc-col good">
+      <h3>Ưu điểm</h3>
+      <ul>
+        <li>Ra tiền nhanh: chốt vài studio là có doanh thu lặp theo credit/tháng</li>
+        <li>Support nhẹ — vài chục hợp đồng đại lý, không phải hàng trăm cặp đôi</li>
+        <li>Không đụng dòng tiền cặp đôi: không ví, không trung gian thanh toán, ít rủi ro pháp lý</li>
+        <li>Không xung đột kênh — đúng trọng tâm "bán cho đại lý"</li>
+        <li>Mở B2C sau chỉ là thêm frontend + payment, engine không đổi</li>
+      </ul>
+    </div>
+    <div class="pc-col badc">
+      <h3>Nhược điểm</h3>
+      <ul>
+        <li>Ceiling giới hạn: số studio willing-to-pay có hạn</li>
+        <li>Doanh thu phụ thuộc sales đi chào và mùa cưới</li>
+        <li>Phải chào bằng giá trị dashboard + RSVP, không phải "bán cái website"</li>
+        <li>Đại lý mất cảm giác "sở hữu site" như WordPress cũ — cần onboarding tốt</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="opt-tag a2">A2</span> Song song — đại lý + B2C trên một engine</h2>
+  <p>Thêm mặt tiền B2C kiểu CineLove: cặp đôi tự vào, dùng free rồi nâng gói 199k/450k. Đại lý vẫn đi qua portal white-label. Hai dòng tiền cùng đổ về một engine.</p>
+  <figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 860 520" role="img" aria-label="A2: hai mặt tiền B2C và portal đại lý cùng chạy trên một engine chung, hai dòng tiền cùng về nền tảng, có cạnh cảnh báo xung đột kênh giữa hai mặt tiền">
+        <defs>
+          <marker id="a2-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path class="mk-amber" d="M0,0 L8,3 L0,6 z"/></marker>
+          <marker id="a2-teal" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path class="mk-teal" d="M0,0 L8,3 L0,6 z"/></marker>
+          <marker id="a2-data" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path class="mk-data" d="M0,0 L8,3 L0,6 z"/></marker>
+          <marker id="a2-warn" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path class="mk-warn" d="M0,0 L8,3 L0,6 z"/></marker>
+        </defs>
+
+        <line x1="290" y1="18" x2="330" y2="18" class="e-solid ln-rose"/>
+        <text x="338" y="22" class="legend">dòng tiền</text>
+        <line x1="450" y1="18" x2="490" y2="18" class="e-dash ln-data"/>
+        <text x="498" y="22" class="legend">dữ liệu · phần mềm</text>
+
+        <!-- Cặp đôi tự vào -->
+        <rect x="50" y="170" width="160" height="84" rx="10" class="bx"/>
+        <text x="66" y="196" class="bx-title">Cặp đôi tự vào</text>
+        <text x="66" y="217" class="bx-sub">SEO · TikTok · Facebook</text>
+        <text x="66" y="235" class="bx-sub">không qua ai</text>
+
+        <!-- ĐẠI LÝ -->
+        <rect x="50" y="330" width="160" height="96" rx="10" class="bx"/>
+        <text x="66" y="356" class="bx-title">ĐẠI LÝ</text>
+        <text x="66" y="377" class="bx-sub">studio gọi khách ngoài</text>
+        <text x="66" y="395" class="bx-sub">chốt 200–450k/thiệp</text>
+
+        <!-- Mặt tiền B2C -->
+        <rect x="300" y="160" width="210" height="104" rx="10" class="bx bx-amber"/>
+        <text x="316" y="186" class="bx-title">Mặt tiền B2C</text>
+        <text x="316" y="207" class="bx-sub">free → Basic 199k</text>
+        <text x="316" y="225" class="bx-sub">Premium 450k</text>
+        <text x="316" y="243" class="bx-sub">(khách tự phục vụ)</text>
+
+        <!-- Portal đại lý -->
+        <rect x="300" y="330" width="210" height="104" rx="10" class="bx bx-teal"/>
+        <text x="316" y="356" class="bx-title">Portal đại lý</text>
+        <text x="316" y="377" class="bx-sub">credit / gói tháng</text>
+        <text x="316" y="395" class="bx-sub">thương hiệu của đại lý</text>
+        <text x="316" y="413" class="bx-sub">RSVP tổng hợp</text>
+
+        <!-- Engine chung -->
+        <rect x="590" y="230" width="220" height="140" rx="10" class="bx"/>
+        <text x="606" y="256" class="bx-title">ENGINE CHUNG (BẠN)</text>
+        <text x="606" y="278" class="bx-sub">mẫu + editor kéo-thả</text>
+        <text x="606" y="296" class="bx-sub">RSVP · lời chúc</text>
+        <text x="606" y="314" class="bx-sub">thống kê · dữ liệu</text>
+
+        <!-- couple -> B2C -->
+        <line x1="210" y1="200" x2="300" y2="200" class="e-solid ln-amber" marker-end="url(#a2-amber)"/>
+        <text x="255" y="192" text-anchor="middle" class="lbl">tự tạo thiệp</text>
+
+        <!-- agency -> portal -->
+        <line x1="210" y1="375" x2="300" y2="375" class="e-solid ln-teal" marker-end="url(#a2-teal)"/>
+        <text x="255" y="367" text-anchor="middle" class="lbl">mua credit</text>
+
+        <!-- B2C -> engine (dữ liệu) -->
+        <path d="M 510 200 H 545 V 258 H 590" class="e-dash ln-amber" fill="none" marker-end="url(#a2-amber)"/>
+
+        <!-- portal -> engine (dữ liệu) -->
+        <path d="M 510 375 H 545 V 330 H 590" class="e-dash ln-teal" fill="none" marker-end="url(#a2-teal)"/>
+
+        <!-- B2C -> engine (tiền) -->
+        <path d="M 405 160 V 126 H 700 V 230" class="e-solid ln-amber" fill="none" marker-end="url(#a2-amber)"/>
+        <text x="553" y="110" text-anchor="middle" class="lbl-strong">199–450k/thiệp → về bạn</text>
+
+        <!-- portal -> engine (tiền) -->
+        <path d="M 405 434 V 478 H 700 V 370" class="e-solid ln-teal" fill="none" marker-end="url(#a2-teal)"/>
+        <text x="552" y="462" text-anchor="middle" class="lbl-strong">credit / tháng → về bạn</text>
+
+        <!-- xung đột kênh -->
+        <line x1="405" y1="326" x2="405" y2="268" class="e-dash ln-warn" marker-start="url(#a2-warn)" marker-end="url(#a2-warn)"/>
+        <text x="417" y="290" class="lbl-strong" fill="var(--bad)">xung đột kênh</text>
+        <text x="417" y="306" class="lbl">khách của đại lý tự vào B2C</text>
+      </svg>
+    </div>
+    <figcaption>Cạnh đỏ là cái giá của A2: khách đại lý có thể tự vào mặt tiền B2C và bỏ qua đại lý. Khách mời mở thiệp như A1 — vẽ đã lược để thấy đúng điểm khác nhau.</figcaption>
+  </figure>
+
+  <div class="pc">
+    <div class="pc-col good">
+      <h3>Ưu điểm</h3>
+      <ul>
+        <li>Ceiling cao hơn: B2C tự chạy, CineLove đã chứng minh thị trường</li>
+        <li>Hai nguồn doanh thu trên một engine</li>
+        <li>Free tier là phễu SEO / TikTok — thương hiệu nền tảng tự lớn</li>
+        <li>Học trực tiếp từ cặp đôi: dữ liệu thật để cải thiện mẫu</li>
+      </ul>
+    </div>
+    <div class="pc-col badc">
+      <h3>Nhược điểm</h3>
+      <ul>
+        <li>Support + marketing gấp đôi: hàng trăm cặp đôi mùa cưới, hai mặt tiền</li>
+        <li>Cần content / SEO vài tháng trước khi B2C có khách đầu tiên</li>
+        <li>Xung đột kênh — phải có quy tắc giá bảo vệ đại lý (giá lẻ &gt; giá credit)</li>
+        <li>Payment B2C phức tạp hơn: giao dịch nhỏ, hoàn/hoãn, đổi mẫu</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>So sánh quyết định</h2>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr><th class="c1">Tiêu chí</th><th class="t-a1">A1 · chỉ đại lý</th><th class="t-a2">A2 · song song</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c1">Time-to-first-revenue</td><td>Nhanh — vài tuần sales</td><td>Chậm — chờ traffic content</td></tr>
+        <tr><td class="c1">Support</td><td>Vài chục đại lý</td><td>Đại lý + hàng trăm cặp đôi</td></tr>
+        <tr><td class="c1">Ceiling</td><td>Số studio willing-to-pay</td><td>Cao hơn nhiều</td></tr>
+        <tr><td class="c1">Dòng tiền cặp đôi</td><td>Không chạm (QR trực tiếp)</td><td>B2C thu qua payment gateway</td></tr>
+        <tr><td class="c1">Xung đột kênh</td><td>Không</td><td>Có — cần quy tắc giá</td></tr>
+        <tr><td class="c1">Phù hợp khi</td><td>Cần doanh thu sớm, ưu tiên trọng tâm</td><td>Đã có traffic / thương hiệu, chơi dài</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="reco">
+    <p class="k">Khuyến nghị</p>
+    <p><strong>A1 trước — mở B2C khi ≥ 10 đại lý đang chạy.</strong></p>
+    <p class="why">Engine thiệp không đổi giữa hai phương án; chọn A1 trước chỉ nghĩa là hoãn một mặt tiền, không mất gì. Ra tiền từ vòng sales đầu tiên, rồi mở B2C bằng chính Case đại lý làm tư liệu marketing.</p>
+  </div>
+
+  <p class="foot">Tài liệu đầy đủ: D:\Project\wedding-invite-platform\docs\research\ · research + thảo luận kiến trúc 2026-12-29</p>
+</div>

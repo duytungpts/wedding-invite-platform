@@ -1,0 +1,12 @@
+:root {
+  --wed-bg: #faf7f5;
+  --wed-surface: #ffffff;
+  --wed-fg: #221b1e;
+  --wed-muted: #6e6167;
+  --wed-line: #e3dad9;
+  --wed-accent: #a63d5f;
+  --wed-accent-soft: #f6e8ed;
+  --wed-ok: #1d7a4f;
+  --wed-bad: #b3402e;
+  --wed-radius: 10px;
+}

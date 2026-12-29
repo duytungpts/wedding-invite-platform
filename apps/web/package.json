@@ -1,0 +1,44 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "db:push": "drizzle-kit push",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:start": "tsx scripts/db-server.ts",
+    "db:verify": "tsx scripts/db-verify.ts",
+    "test:contract": "vitest run -c vitest.contract.config.ts"
+  },
+  "dependencies": {
+    "@wedding/core": "workspace:*",
+    "@wedding/templates": "workspace:*",
+    "@wedding/ui": "workspace:*",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@node-rs/argon2": "^2.2.2",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "drizzle-kit": "^0.31.0",
+    "drizzle-orm": "^0.44.0",
+    "embedded-postgres": "16.16.0-beta.19",
+    "eslint": "^9.30.0",
+    "pg": "^8.23.1",
+    "postgres": "^3.4.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.30.0",
+    "vitest": "^3.2.0"
+  }
+}

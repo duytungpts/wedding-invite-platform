@@ -1,0 +1,19 @@
+{
+  "name": "wedding-invite-platform",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "vitest run --passWithNoTests",
+    "e2e": "playwright test",
+    "dev": "pnpm --filter web dev"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "vitest": "^3.2.0"
+  }
+}

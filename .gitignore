@@ -1,0 +1,13 @@
+node_modules/
+.next/
+dist/
+.pgdata/
+*.tsbuildinfo
+next-env.d.ts
+.env.local
+.env*.local
+.superpowers/
+playwright-report/
+test-results/
+e2e/.auth/
+.seed-links.txt
