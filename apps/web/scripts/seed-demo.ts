@@ -33,20 +33,18 @@ async function main() {
   const makeId = () => crypto.randomUUID();
   const guestLinks: string[] = [];
 
-  // Đảm bảo agency_profile có danh sách mẫu được bật (5/12 mẫu) để test Review Focus 4
+  // Đảm bảo agency_profile luôn có đúng 5/12 mẫu mặc định (idempotent cho E2E Review Focus 4)
   const existingProfile = await container.agencyProfile.get();
-  if (!existingProfile || existingProfile.enabledTemplates.length === 0) {
-    await container.agencyProfile.save(
-      AgencyProfile.from({
-        agencyId: container.agencyId,
-        name: existingProfile?.name ?? "Studio Thiệp Cưới Demo",
-        logoKey: existingProfile?.logoKey ?? null,
-        brand: existingProfile?.brand ?? BrandTokens.from("#a63d5f", "#221b1e"),
-        enabledTemplates: ["classic", "modern", "korea", "floral", "vietnam"],
-        domain: existingProfile?.domain ?? null,
-      }),
-    );
-  }
+  await container.agencyProfile.save(
+    AgencyProfile.from({
+      agencyId: container.agencyId,
+      name: existingProfile?.name ?? "Studio Thiệp Cưới Demo",
+      logoKey: existingProfile?.logoKey ?? null,
+      brand: existingProfile?.brand ?? BrandTokens.from("#a63d5f", "#221b1e"),
+      enabledTemplates: ["classic", "modern", "korea", "floral", "vietnam"],
+      domain: existingProfile?.domain ?? null,
+    }),
+  );
 
   const targets = [
     { slug: "minh-huong", templateId: "classic" },

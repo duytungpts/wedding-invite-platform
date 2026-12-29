@@ -33,7 +33,7 @@ test("admin /admin/settings đổi tên thương hiệu & bật thêm mẫu roya
 
   // Kiểm tra trên trang công khai /mau-thiep
   await page.goto("/mau-thiep");
-  await expect(page.locator("header")).toContainText("Studio M2b Verified");
+  await expect(page.getByRole("banner")).toContainText("Studio M2b Verified");
   await expect(page.locator('[data-template-id="royal"]')).toBeVisible();
 
   // Khôi phục lại cấu hình ban đầu để giữ sạch cho các test khác (Review Focus 4)
