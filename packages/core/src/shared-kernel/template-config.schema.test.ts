@@ -6,15 +6,35 @@ const validConfig = {
   musicKey: null,
   sections: [
     { kind: "hero", title: "Minh & Hương", subtitle: "Trân trọng kính mời", coverImage: "https://example.com/cover.jpg" },
+    { kind: "countdown", heading: "Đếm ngược ngày chung đôi" },
     { kind: "events", heading: "Thời gian & địa điểm" },
   ],
 };
 
 describe("parseInvitationConfig", () => {
-  it("nhận config hợp lệ (hero + events)", () => {
+  it("nhận config hợp lệ (hero + countdown + events)", () => {
     const parsed = parseInvitationConfig(validConfig);
-    expect(parsed.sections).toHaveLength(2);
+    expect(parsed.sections).toHaveLength(3);
     expect(parsed.theme.primary).toBe("#a63d5f");
+  });
+
+  it("nhận URL nội bộ /media/... cho coverImage và gallery", () => {
+    const withLocal = {
+      ...validConfig,
+      sections: [
+        { kind: "hero", title: "A & B", subtitle: "", coverImage: "/media/local/inv-1/a-1600.webp" },
+        { kind: "gallery", images: ["/media/local/inv-1/b-1600.webp"] },
+      ],
+    };
+    expect(() => parseInvitationConfig(withLocal)).not.toThrow();
+  });
+
+  it("từ chối countdown thiếu heading", () => {
+    const bad = {
+      ...validConfig,
+      sections: [{ kind: "countdown", heading: "" }],
+    };
+    expect(() => parseInvitationConfig(bad)).toThrow();
   });
 
   it("từ chối section kind lạ", () => {

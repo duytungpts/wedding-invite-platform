@@ -1,7 +1,13 @@
 import Link from "next/link";
-import { toDateTimeInputValue } from "@wedding/core";
+import { MUSIC_REGISTRY, toDateTimeInputValue } from "@wedding/core";
 import { getContainer } from "@web/composition";
-import { addGuestsAction, publishInvitationAction, updateInvitationAction } from "./actions";
+import { MediaUploader } from "@web/components/admin/media-uploader";
+import {
+  addGuestsAction,
+  createCoupleLinkAction,
+  publishInvitationAction,
+  updateInvitationAction,
+} from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +45,12 @@ export default async function InvitationEditorPage({
   const eventsHeading = findSection(invitation.config, "events") as
     | { kind: "events"; heading: string }
     | undefined;
+  const uploadedAssets = (await container.mediaStore.listByInvitation(id)).map((a) => ({
+    id: a.id,
+    key: a.key,
+    bytes: a.bytes,
+    variants: a.variants,
+  }));
 
   return (
     <section>
@@ -116,13 +128,31 @@ export default async function InvitationEditorPage({
           Câu chuyện — mỗi đoạn một dòng
           <textarea name="storyText" rows={5} defaultValue={story?.paragraphs.join("\n") ?? ""} />
         </label>
+        <MediaUploader
+          invitationId={id}
+          initialAssets={uploadedAssets}
+          initialGallery={gallery?.images ?? []}
+        />
         <label>
-          Album ảnh — mỗi URL một dòng
-          <textarea name="galleryImages" rows={4} defaultValue={gallery?.images.join("\n") ?? ""} />
+          Nhạc nền
+          <select name="musicKey" defaultValue={invitation.config.musicKey ?? ""}>
+            <option value="">— Không dùng nhạc nền —</option>
+            {MUSIC_REGISTRY.map((track) => (
+              <option key={track.key} value={track.key}>
+                {track.title}
+              </option>
+            ))}
+          </select>
         </label>
-        <label>
-          Nhạc nền (tên file trong thư viện, để trống nếu không dùng)
-          <input name="musicKey" defaultValue={invitation.config.musicKey ?? ""} />
+
+        <label style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: "0.5rem" }}>
+          <input
+            type="checkbox"
+            name="showcase"
+            defaultChecked={invitation.showcase}
+            data-testid="showcase-checkbox"
+          />
+          <span>Hiện ở trang Cặp đôi (showcase công khai sau khi xuất bản)</span>
         </label>
 
         <button type="submit">Lưu nội dung</button>
@@ -146,6 +176,17 @@ export default async function InvitationEditorPage({
             </li>
           ))}
         </ul>
+      ) : null}
+
+      <h2 id="couple-link">Link sửa nội dung cho cặp đôi (hiệu lực 30 ngày)</h2>
+      <form action={createCoupleLinkAction} className="form-stack">
+        <input type="hidden" name="invitationId" value={id} />
+        <button type="submit">Tạo link sửa cho cặp đôi</button>
+      </form>
+      {query.coupleLink ? (
+        <p className="form-ok" data-testid="couple-link-output">
+          Link gửi cặp đôi: <Link href={query.coupleLink}>{query.coupleLink}</Link>
+        </p>
       ) : null}
 
       {invitation.status !== "published" ? (

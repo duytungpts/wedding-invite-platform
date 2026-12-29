@@ -23,16 +23,16 @@ function safeEqual(a: string, b: string): boolean {
   return timingSafeEqual(bufA, bufB);
 }
 
-export function signToken<T>(secret: string, payload: T, ttlMs?: number): string {
+export function signToken<T>(secret: string, payload: T, ttlMs?: number, nowMs = Date.now()): string {
   const body: Envelope<T> = {
     p: payload,
-    exp: ttlMs === undefined ? null : Date.now() + ttlMs,
+    exp: ttlMs === undefined ? null : nowMs + ttlMs,
   };
   const encoded = toBase64Url(JSON.stringify(body));
   return `${encoded}.${hmac(secret, encoded)}`;
 }
 
-export function verifyToken<T>(secret: string, token: string): T | null {
+export function verifyToken<T>(secret: string, token: string, nowMs = Date.now()): T | null {
   const parts = token.split(".");
   if (parts.length !== 2) return null;
   const [encoded, sig] = parts as [string, string];
@@ -43,7 +43,7 @@ export function verifyToken<T>(secret: string, token: string): T | null {
   } catch {
     return null;
   }
-  if (envelope.exp !== null && Date.now() > envelope.exp) return null;
+  if (envelope.exp !== null && nowMs > envelope.exp) return null;
   return envelope.p;
 }
 

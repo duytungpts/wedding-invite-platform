@@ -3,18 +3,30 @@ import { z } from "zod";
 // Hợp đồng JSON config của một thiệp — dùng ở mép (API parse, admin form, seed) và làm type cho renderer.
 // Zod CHỈ nằm trong shared-kernel theo boundary rule của packages/core.
 
+const MediaUrlSchema = z
+  .string()
+  .min(1)
+  .refine(
+    (s) => /^https?:\/\//.test(s) || s.startsWith("/media/"),
+    "URL ảnh phải bắt đầu bằng http(s):// hoặc /media/",
+  );
+
 export const SectionSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("hero"),
     title: z.string(),
     subtitle: z.string(),
-    coverImage: z.string().url(),
+    coverImage: MediaUrlSchema,
   }),
   z.object({
     kind: z.literal("couple-info"),
     brideName: z.string(),
     groomName: z.string(),
     intro: z.string(),
+  }),
+  z.object({
+    kind: z.literal("countdown"),
+    heading: z.string().min(1),
   }),
   z.object({
     kind: z.literal("events"),
@@ -27,7 +39,7 @@ export const SectionSchema = z.discriminatedUnion("kind", [
   }),
   z.object({
     kind: z.literal("gallery"),
-    images: z.array(z.string().url()).min(1),
+    images: z.array(MediaUrlSchema).min(1),
   }),
   z.object({
     kind: z.literal("wishes"),

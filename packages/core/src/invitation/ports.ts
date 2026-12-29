@@ -9,10 +9,21 @@ export interface InvitationAdminRow {
   weddingDate: string;
 }
 
+export interface ShowcaseInvitationRow {
+  id: string;
+  slug: string;
+  brideName: string;
+  groomName: string;
+  weddingDate: string;
+  templateId: string;
+  coverImage: string;
+}
+
 export interface InvitationRepository {
   bySlug(slug: string, agencyId: AgencyId): Promise<Invitation | null>;
   byId(id: string, agencyId: AgencyId): Promise<Invitation | null>;
   save(inv: Invitation): Promise<void>;
   listForAdmin(agencyId: AgencyId): Promise<InvitationAdminRow[]>;
+  listShowcase(agencyId: AgencyId): Promise<ShowcaseInvitationRow[]>;
   slugExists(slug: string, agencyId: AgencyId): Promise<boolean>;
 }

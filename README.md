@@ -14,6 +14,7 @@ Nền tảng SaaS thiệp cưới điện tử bán cho **đại lý** (studio c
 |---|---|
 | `docs/superpowers/specs/2026-12-29-middle-path-design.md` | **Design doc chính thức** (đã duyệt) |
 | `docs/superpowers/plans/2026-12-29-m1-core-render-rsvp.md` | Plan M1 (14 task) |
+| `docs/superpowers/plans/2026-12-29-m2a-product-features.md` | Plan M2a (13 task) — media, og-image, 12 mẫu, magic link, site đại lý |
 | `docs/research/` | Research thị trường (prowedding/CineLove/giá), kiến trúc A1/A2, deep-dive đường giữa, patterns review |
 | `docs/research/a1-a2-diagrams.html` | Diagram luồng tiền A1/A2 (mở bằng trình duyệt) |
 

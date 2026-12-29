@@ -56,6 +56,7 @@ export const invitations = pgTable(
     templateId: text("template_id").notNull(),
     config: jsonb("config").notNull(),
     status: text("status").notNull().default("draft"),
+    showcase: boolean("showcase").notNull().default(false),
     publishedAt: timestamp("published_at", { withTimezone: true, mode: "date" }),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
@@ -138,3 +139,16 @@ export const licenses = pgTable("licenses", {
   expiresAt: timestamp("expires_at", { withTimezone: true, mode: "date" }),
   status: text("status").notNull().default("active"),
 });
+
+export const contactLeads = pgTable(
+  "contact_leads",
+  {
+    id: text("id").primaryKey(),
+    agencyId: text("agency_id").notNull(),
+    name: text("name").notNull(),
+    phone: text("phone").notNull(),
+    message: text("message").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [index("contact_leads_created_idx").on(t.createdAt)],
+);

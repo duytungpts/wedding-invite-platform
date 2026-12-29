@@ -272,3 +272,13 @@ Backup: pg_dump hằng đêm + restic → R2; khôi phục SLA nội bộ 24h. K
 
 1. **Bộ trang công khai của site đại lý:** 5 trang cố định cấu trúc, nội dung sửa trong admin — Trang chủ · Mẫu thiệp (tự sinh từ `enabledTemplates`) · Cặp đôi (opt-in showcase per thiệp) · Bảng giá · Liên hệ. Blog để phase 2.
 2. **Chính sách domain:** provision tạo subdomain `ten.<platform-domain>` live ngay trong 5 phút; custom domain là giai đoạn 2 — đại lý trỏ NS về zone Cloudflare của nền tảng (thủ công 1 lần phía họ), mọi bước phía nền tảng vẫn tự động. G1 ("provision < 5 phút") đo trên subdomain.
+
+## 16. Quyết định M2 (2026-12-29, sau review đối chiếu CineLove/Thiệp Online + skill catalog)
+
+1. **Tailwind v4 + shadcn/ui chỉ cho mặt hàng mới của M2** (5 trang site đại lý + revamp admin). `packages/templates` **giữ inline style theo theme config** — thiệp là dữ liệu-driven, không phụ thuộc utility class; không rewrite UI M1.
+2. **Motion** (React) làm thư viện animation chính cho 12 mẫu cinematic (fade/slide/petal-fall/countdown); CSS-first cho hiệu ứng đơn giản; load-on-demand, giữ Lighthouse mobile ≥ 90. GSAP defer.
+3. **Editor kéo-thả (Puck/Craft/dnd-kit) tiếp tục defer** — mô hình đại lý nhập qua form; đánh thức chỉ khi quyết làm B2C editor.
+4. **Reject:** Supabase Auth (per-instance chỉ 1 admin), Vercel/Netlify (mâu thuẫn per-instance container + VN latency — giữ VPS + Cloudflare), Stripe (payOS/SePay khi tới tự động hoá — M3+).
+5. **Quota media 15/40GB** implement ở M2 cùng tính năng upload (M1 deferred vì chưa có đường upload).
+6. Nhạc nền: thư viện royalty-free đóng gói (3–5 track), `musicKey` bắt đầu render `<audio>`.
+7. Magic link cặp đôi (F4) vào M2: cặp đôi chỉ sửa được nội dung (intro/story/gallery), không đụng events/publish.

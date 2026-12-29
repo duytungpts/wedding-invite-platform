@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@wedding/core": "workspace:*",
+    "motion": "^15.0.3",
     "react": "^19.0.0"
   },
   "devDependencies": {

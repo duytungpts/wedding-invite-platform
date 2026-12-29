@@ -16,6 +16,7 @@ import {
   type AgencyId,
   type InvitationAdminRow,
   type InvitationRepository,
+  type ShowcaseInvitationRow,
 } from "@wedding/core";
 
 type EventJson = { label: string; datetime: string; location: string };
@@ -76,6 +77,7 @@ export class DrizzleInvitationRepository implements InvitationRepository {
           templateId: inv.templateId,
           config: inv.config,
           status: inv.status,
+          showcase: inv.showcase,
           publishedAt: inv.publishedAt,
         })
         .onConflictDoUpdate({
@@ -85,6 +87,7 @@ export class DrizzleInvitationRepository implements InvitationRepository {
             templateId: inv.templateId,
             config: inv.config,
             status: inv.status,
+            showcase: inv.showcase,
             publishedAt: inv.publishedAt,
           },
         });
@@ -128,6 +131,41 @@ export class DrizzleInvitationRepository implements InvitationRepository {
     }));
   }
 
+  async listShowcase(agencyId: AgencyId): Promise<ShowcaseInvitationRow[]> {
+    const rows = await this.db
+      .select({
+        id: invitations.id,
+        slug: invitations.slug,
+        templateId: invitations.templateId,
+        config: invitations.config,
+        weddingDate: couples.weddingDate,
+        brideName: couples.brideName,
+        groomName: couples.groomName,
+      })
+      .from(invitations)
+      .innerJoin(couples, eq(couples.id, invitations.coupleId))
+      .where(
+        and(
+          eq(invitations.agencyId, agencyId),
+          eq(invitations.status, "published"),
+          eq(invitations.showcase, true),
+        ),
+      );
+    return rows.map((r) => {
+      const cfg = parseInvitationConfig(r.config);
+      const hero = cfg.sections.find((s) => s.kind === "hero");
+      return {
+        id: r.id,
+        slug: r.slug,
+        brideName: r.brideName,
+        groomName: r.groomName,
+        weddingDate: r.weddingDate,
+        templateId: r.templateId,
+        coverImage: hero && hero.kind === "hero" ? hero.coverImage : "https://placehold.co/1080x1620",
+      };
+    });
+  }
+
   async slugExists(slug: string, agencyId: AgencyId): Promise<boolean> {
     const rows = await this.db
       .select({ id: invitations.id })
@@ -168,6 +206,7 @@ export class DrizzleInvitationRepository implements InvitationRepository {
       invitation.status = "published";
       invitation.publishedAt = row.publishedAt;
     }
+    invitation.showcase = row.showcase;
     return invitation;
   }
 }

@@ -10,6 +10,9 @@ import { DrizzleGuestResponseRepository } from "./adapters/drizzle-guest-respons
 import { DrizzleInvitationRepository } from "./adapters/drizzle-invitation-repository";
 import { DrizzleSummaryStore } from "./adapters/drizzle-summary-store";
 import { DrizzleViewStore } from "./adapters/drizzle-view-store";
+import { DrizzleSitePageRepository } from "./adapters/drizzle-site-page-repository";
+import { DrizzleContactLeadsRepository } from "./adapters/drizzle-contact-leads-repository";
+import { resolveMediaRoot, SharpMediaStorage } from "./adapters/sharp-media-storage";
 
 // COMPOSITION ROOT — nơi duy nhất biết concrete class. Pages/routes chỉ gọi getContainer() + use cases.
 
@@ -25,12 +28,13 @@ function build() {
   const db = drizzle(sql, { schema });
   const clock: Clock = { now: () => new Date() };
   const license: LicenseVerifier = new EnvLicenseVerifier();
+  const agencyId = process.env.AGENCY_ID ?? "local";
   return {
     sql,
     db,
     clock,
     license,
-    agencyId: process.env.AGENCY_ID ?? "local",
+    agencyId,
     hasher: new ArgonHasher() as Hasher,
     adminUsers: new DrizzleAdminUserRepository(db),
     agencyProfile: new DrizzleAgencyProfileRepository(db),
@@ -38,6 +42,9 @@ function build() {
     guestResponses: new DrizzleGuestResponseRepository(db),
     summary: new DrizzleSummaryStore(db),
     views: new DrizzleViewStore(db),
+    sitePages: new DrizzleSitePageRepository(db),
+    contactLeads: new DrizzleContactLeadsRepository(db),
+    mediaStore: new SharpMediaStorage(resolveMediaRoot(), agencyId),
     limiter: new InMemoryRateLimiter(clock),
     guestSecret: process.env.TOKEN_SECRET ?? "",
   };

@@ -1,0 +1,17 @@
+/*
+ * Tailwind v4 scoped cho mặt hàng MỚI (admin revamp + 5 trang site đại lý).
+ * KHÔNG import preflight — utility chỉ tác động nơi có class, M1 surfaces không bị đụng.
+ * Thiệp (packages/templates) vẫn render inline theo theme config — cấm Tailwind ở đó.
+ */
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
+@theme {
+  --color-wed-accent: #a63d5f;
+  --color-wed-accent-soft: #f6e8ed;
+  --color-wed-ink: #221b1e;
+  --color-wed-muted: #6e6167;
+  --color-wed-line: #e3dad9;
+  --color-wed-paper: #faf7f5;
+  --radius-wed: 10px;
+}

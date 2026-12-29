@@ -1,8 +1,12 @@
 import type { Clock } from "./ports";
 
+export interface RateLimiter {
+  allow(key: string, limit: number, windowMs: number): Promise<boolean>;
+}
+
 // Rate limiter sliding-window in-process — implementation M1 (singleton theo process).
 // M2 có thể thay bằng Postgres-based nếu chạy nhiều instance mà vẫn cần shared limit.
-export class InMemoryRateLimiter {
+export class InMemoryRateLimiter implements RateLimiter {
   private hits = new Map<string, number[]>();
 
   constructor(private readonly clock: Clock) {}

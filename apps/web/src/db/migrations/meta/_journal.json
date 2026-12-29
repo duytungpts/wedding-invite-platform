@@ -15,6 +15,13 @@
       "when": 1798555515062,
       "tag": "0001_add_couple_events",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798559390251,
+      "tag": "0002_m2_init",
+      "breakpoints": true
     }
   ]
 }

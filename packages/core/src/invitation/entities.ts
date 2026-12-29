@@ -61,6 +61,7 @@ export class Invitation {
   public events: EventInfo[] = [];
   public guests: Guest[] = [];
   public status: InvitationStatus = "draft";
+  public showcase = false;
   public publishedAt: Date | null = null;
 
   private constructor(

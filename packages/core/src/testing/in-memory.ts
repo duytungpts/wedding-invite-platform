@@ -3,7 +3,7 @@ import { BrandTokens } from "../invitation/value-objects";
 import type { Clock, Hasher, IdFactory } from "../shared/ports";
 import type { AdminUserRecord, AdminUserRepository, AgencyProfileRepository } from "../agency/ports";
 import { AgencyProfile } from "../agency/entities";
-import type { InvitationAdminRow, InvitationRepository } from "../invitation/ports";
+import type { InvitationAdminRow, InvitationRepository, ShowcaseInvitationRow } from "../invitation/ports";
 import type { Invitation } from "../invitation/entities";
 import type {
   GuestResponseRepository,
@@ -14,6 +14,9 @@ import type {
 import type { GuestResponse } from "../guest-response/entities";
 import { computeSummary } from "../guest-response/summary";
 import type { LicenseStatus, LicenseVerifier } from "../licensing/ports";
+import type { MediaAsset, MediaStore } from "../media/ports";
+import type { SitePageContent, SitePageKey } from "../shared-kernel/site-page.schema";
+import type { ContactLead, ContactLeadsRepository, SitePageRepository } from "../site/ports";
 
 // Test doubles dùng chung cho use-case tests và seed dev. KHÔNG chứa business logic.
 
@@ -70,6 +73,24 @@ export class InMemoryInvitationRepository implements InvitationRepository {
 
   async slugExists(slug: string, agencyId: AgencyId): Promise<boolean> {
     return this.byKey.has(InMemoryInvitationRepository.slugKey(slug, agencyId));
+  }
+
+  async listShowcase(agencyId: AgencyId): Promise<ShowcaseInvitationRow[]> {
+    const out: ShowcaseInvitationRow[] = [];
+    for (const inv of this.byIdMap.values()) {
+      if (inv.agencyId !== agencyId || inv.status !== "published" || !inv.showcase) continue;
+      const hero = inv.config.sections.find((s) => s.kind === "hero");
+      out.push({
+        id: inv.id,
+        slug: inv.slug.toString(),
+        brideName: inv.couple.brideName,
+        groomName: inv.couple.groomName,
+        weddingDate: inv.couple.weddingDate.toString(),
+        templateId: inv.templateId,
+        coverImage: hero && hero.kind === "hero" ? hero.coverImage : "https://placehold.co/1080x1620",
+      });
+    }
+    return out;
   }
 }
 
@@ -193,5 +214,76 @@ export class FakeHasher implements Hasher {
 
   async verify(plain: string, hash: string): Promise<boolean> {
     return hash === `fake:${Buffer.from(plain).toString("base64url")}`;
+  }
+}
+
+export class InMemoryMediaStore implements MediaStore {
+  readonly assets: MediaAsset[] = [];
+
+  async put(input: {
+    id: string;
+    agencyId: string;
+    invitationId: string;
+    kind: "image";
+    buffer: Buffer;
+    mime: string;
+  }): Promise<MediaAsset> {
+    const asset: MediaAsset = {
+      id: input.id,
+      agencyId: input.agencyId,
+      invitationId: input.invitationId,
+      kind: "image",
+      key: `${input.invitationId}/${input.id}`,
+      mime: input.mime,
+      bytes: input.buffer.length,
+      variants: [
+        { key: `${input.invitationId}/${input.id}-1600`, width: 1600, label: "large" },
+        { key: `${input.invitationId}/${input.id}-400`, width: 400, label: "thumb" },
+      ],
+      createdAt: new Date(),
+    };
+    this.assets.push(asset);
+    return asset;
+  }
+
+  async listByInvitation(invitationId: string): Promise<MediaAsset[]> {
+    return this.assets.filter((a) => a.invitationId === invitationId);
+  }
+
+  async totalBytes(): Promise<number> {
+    return this.assets.reduce((sum, a) => sum + a.bytes, 0);
+  }
+
+  async delete(invitationId: string, id: string): Promise<boolean> {
+    const idx = this.assets.findIndex((a) => a.invitationId === invitationId && a.id === id);
+    if (idx === -1) return false;
+    this.assets.splice(idx, 1);
+    return true;
+  }
+}
+
+export class InMemorySitePageRepository implements SitePageRepository {
+  private pages = new Map<string, SitePageContent>();
+
+  async get(agencyId: AgencyId, pageKey: SitePageKey): Promise<SitePageContent | null> {
+    return this.pages.get(`${agencyId}:${pageKey}`) ?? null;
+  }
+
+  async save(agencyId: AgencyId, pageKey: SitePageKey, content: SitePageContent): Promise<void> {
+    this.pages.set(`${agencyId}:${pageKey}`, content);
+  }
+}
+
+export class InMemoryContactLeadsRepository implements ContactLeadsRepository {
+  readonly items: ContactLead[] = [];
+
+  async append(lead: ContactLead): Promise<void> {
+    this.items.push(lead);
+  }
+
+  async list(agencyId: AgencyId): Promise<ContactLead[]> {
+    return this.items
+      .filter((l) => l.agencyId === agencyId)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   }
 }

@@ -1,20 +1,20 @@
 import { describe, expect, it } from "vitest";
+import { templateIds } from "@wedding/core";
 import { getTemplate, templateIdsWithComponents } from "./registry";
 
 describe("registry (id → component)", () => {
-  it("classic/modern/korea đều có component", () => {
-    for (const id of ["classic", "modern", "korea"]) {
+  it("đủ 12 mẫu đều có component và khớp 1-1 với @wedding/core", () => {
+    const coreIds = templateIds();
+    expect(coreIds).toHaveLength(12);
+    for (const id of coreIds) {
       const t = getTemplate(id);
       expect(t).not.toBeNull();
       expect(typeof t?.component).toBe("function");
     }
+    expect(templateIdsWithComponents().sort()).toEqual([...coreIds].sort());
   });
 
   it("id lạ → null", () => {
     expect(getTemplate("khong-ton-tai")).toBeNull();
-  });
-
-  it("templateIdsWithComponents khớp 3 id M1", () => {
-    expect(templateIdsWithComponents().sort()).toEqual(["classic", "korea", "modern"]);
   });
 });

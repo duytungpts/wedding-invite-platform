@@ -1,5 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import {
+  AgencyProfile,
+  BrandTokens,
   CreateInvitation,
   EventInfo,
   PublishInvitation,
@@ -30,6 +32,21 @@ async function main() {
   const container = getContainer();
   const makeId = () => crypto.randomUUID();
   const guestLinks: string[] = [];
+
+  // Đảm bảo agency_profile có danh sách mẫu được bật (5/12 mẫu) để test Review Focus 4
+  const existingProfile = await container.agencyProfile.get();
+  if (!existingProfile || existingProfile.enabledTemplates.length === 0) {
+    await container.agencyProfile.save(
+      AgencyProfile.from({
+        agencyId: container.agencyId,
+        name: existingProfile?.name ?? "Studio Thiệp Cưới Demo",
+        logoKey: existingProfile?.logoKey ?? null,
+        brand: existingProfile?.brand ?? BrandTokens.from("#a63d5f", "#221b1e"),
+        enabledTemplates: ["classic", "modern", "korea", "floral", "vietnam"],
+        domain: existingProfile?.domain ?? null,
+      }),
+    );
+  }
 
   const targets = [
     { slug: "minh-huong", templateId: "classic" },

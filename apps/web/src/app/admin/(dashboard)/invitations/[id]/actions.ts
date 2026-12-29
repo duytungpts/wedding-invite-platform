@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import {
   assertAdminWrite,
   Couple,
+  CreateCoupleEditLink,
   EventInfo,
   IncompleteInvitationError,
   parseInvitationConfig,
@@ -14,6 +15,7 @@ import {
   type InvitationSection,
 } from "@wedding/core";
 import { getContainer, type Container } from "@web/composition";
+import { generateOgImage } from "@web/adapters/og-image";
 
 function str(formData: FormData, key: string): string {
   return String(formData.get(key) ?? "").trim();
@@ -76,7 +78,7 @@ export async function updateInvitationAction(formData: FormData): Promise<void> 
   const gallery = String(formData.get("galleryImages") ?? "")
     .split(/\r?\n/)
     .map((s) => s.trim())
-    .filter((s) => /^https?:\/\//.test(s));
+    .filter((s) => /^https?:\/\//.test(s) || s.startsWith("/media/"));
   const music = str(formData, "musicKey");
 
   const sections: InvitationSection[] = [];
@@ -95,6 +97,7 @@ export async function updateInvitationAction(formData: FormData): Promise<void> 
     intro,
   });
   if (events.length > 0) {
+    sections.push({ kind: "countdown", heading: "Đếm ngược ngày chung đôi" });
     sections.push({ kind: "events", heading: str(formData, "eventsHeading") || "Thời gian & địa điểm" });
   }
   if (story.length > 0) {
@@ -106,6 +109,7 @@ export async function updateInvitationAction(formData: FormData): Promise<void> 
   sections.push({ kind: "wishes", heading: "Lời chúc" });
   sections.push({ kind: "rsvp", heading: "Xác nhận tham dự" });
 
+  invitation.showcase = formData.get("showcase") === "on";
   invitation.config = parseInvitationConfig({
     theme: invitation.config.theme,
     musicKey: music || null,
@@ -133,6 +137,14 @@ export async function publishInvitationAction(formData: FormData): Promise<void>
     }
     throw err;
   }
+  try {
+    const published = await container.invitations.byId(id, container.agencyId);
+    if (published) {
+      await generateOgImage({ invitation: published });
+    }
+  } catch (err) {
+    console.error("[og-image] Không tạo được og-image sau publish:", err);
+  }
   redirect(`/admin/invitations/${id}?published=1`);
 }
 
@@ -148,6 +160,20 @@ export async function addGuestsAction(formData: FormData): Promise<void> {
   invitation.addGuests(names, () => crypto.randomUUID());
   await container.invitations.save(invitation);
   redirect(`/admin/invitations/${id}?guests=1#guests`);
+}
+
+export async function createCoupleLinkAction(formData: FormData): Promise<void> {
+  const container = getContainer();
+  const id = str(formData, "invitationId");
+  await guardAdminWrite(container, id);
+  const uc = new CreateCoupleEditLink({
+    repo: container.invitations,
+    license: container.license,
+    clock: container.clock,
+    guestSecret: container.guestSecret,
+  });
+  const { url } = await uc.execute({ invitationId: id, agencyId: container.agencyId });
+  redirect(`/admin/invitations/${id}?coupleLink=${encodeURIComponent(url)}#couple-link`);
 }
 
 export async function approveWishAction(formData: FormData): Promise<void> {

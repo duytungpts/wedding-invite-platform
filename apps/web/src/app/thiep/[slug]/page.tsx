@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { GetPublicInvitation, RecordView, verifyGuestLink } from "@wedding/core";
 import { getTemplate } from "@wedding/templates";
 import { getContainer } from "@web/composition";
+import { hasOgImage } from "@web/adapters/og-image";
 
 export const dynamic = "force-dynamic";
 
@@ -28,13 +29,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hero = invitation.config.sections.find((s) => s.kind === "hero");
   const cover =
     hero && hero.kind === "hero" ? hero.coverImage : "https://placehold.co/1080x1620";
+  const ogReady = await hasOgImage(slug);
+  const ogImage = ogReady
+    ? { url: `/og/${slug}`, width: 1200, height: 630 }
+    : { url: cover };
   return {
     title: `${invitation.couple.groomName} & ${invitation.couple.brideName} — Thiệp mời cưới`,
     description: `Trân trọng kính mời bạn đến dự lễ cưới của ${invitation.couple.groomName} và ${invitation.couple.brideName}.`,
     openGraph: {
       title: `Thiệp mời cưới ${invitation.couple.groomName} & ${invitation.couple.brideName}`,
       description: "Nhấn để xem thiệp và xác nhận tham dự.",
-      images: [{ url: cover }],
+      images: [ogImage],
     },
   };
 }
