@@ -67,13 +67,14 @@ test("admin upload ảnh thật, bật showcase, tạo magic link cặp đôi & 
     .filter({ has: page.locator("code", { hasText: /^\/thiep\/minh-huong$/ }) });
   await classicRow.getByRole("link", { name: "Sửa" }).click();
 
-  // Upload PNG thật
+  // Upload PNG thật và chờ upload hoàn tất trước khi bấm Lưu
   await page.getByTestId("media-upload-input").setInputFiles({
     name: "wedding-sample.png",
     mimeType: "image/png",
     buffer: TINY_PNG,
   });
-  await expect(page.getByTestId("uploaded-media-grid")).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText(/Đã tải lên 1 ảnh/)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByTestId("uploaded-media-grid")).toBeVisible();
 
   // Bật showcase + lưu nội dung
   const showcaseBox = page.getByTestId("showcase-checkbox");
