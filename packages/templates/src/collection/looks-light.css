@@ -1,0 +1,110 @@
+/* Eternal Champagne: cân đối, nét vàng mảnh, khung viền đôi */
+.eternal-champagne{--hmax:92px;--net:#cdb389}
+.eternal-champagne .long{width:112px;margin:0 auto 18px;color:var(--pr)}.eternal-champagne .long text{font:300 62px "Noto Serif Display",serif;fill:var(--st)}
+.eternal-champagne .ke{width:220px;height:18px;margin:0 auto 20px}.live .eternal-champagne .ke .net{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s .3s}.live .eternal-champagne .khung>.fx.in .net{stroke-dashoffset:0}
+.eternal-champagne .s-hero{padding:34px 24px 64px;text-align:center}.eternal-champagne .s-hero:before{content:"";position:absolute;inset:12px;border:1px solid var(--net)}
+.eternal-champagne .kick{margin-bottom:22px;font-size:17px}
+.eternal-champagne :is(.bia,.nguoi figure){position:relative;padding:9px;border:1px solid var(--net)}.eternal-champagne .bia{max-width:330px;margin:0 auto}
+.eternal-champagne h1{margin:30px 0 16px;font-weight:300}.eternal-champagne :is(h1,.ky-ten) i{display:block;font-family:"Imperial Script",cursive;font-size:max(.72em,34px);color:var(--st);line-height:1}
+.eternal-champagne nav.nhanh{justify-content:center;margin-top:12px}
+.eternal-champagne :is(.s-couple,.s-place,.s-gallery,.s-gift){background:var(--sf)}.eternal-champagne :is(.s-place,.s-gift) :is(li,.mung){background:var(--bg);outline:1px solid var(--net);outline-offset:6px}
+.eternal-champagne .s-schedule li{border-width:1px 0;padding:34px 12px}
+.eternal-champagne .quat{position:absolute;left:50%;translate:-50%;width:min(92%,420px);fill:none;stroke:var(--net);stroke-width:1;pointer-events:none}.eternal-champagne .quat.duoi{bottom:0}.eternal-champagne .quat.tren{top:-1px;scale:1 -1}
+.eternal-champagne :is(.s-invite,.s-thanks):has(.quat){padding-bottom:calc(var(--gap) + min(46vw,210px))}.eternal-champagne .s-day:has(.quat){padding-top:calc(var(--gap) + min(46vw,210px))}
+.eternal-champagne .v-line .d-ngay b{font-weight:300;font-size:clamp(110px,15vw,190px);line-height:1}
+.eternal-champagne .v-grid .anh{position:relative}.eternal-champagne .v-grid .anh:after{content:"";position:absolute;inset:8px -8px -8px 8px;border:1px solid var(--net);pointer-events:none}.eternal-champagne .v-grid .anh>div{position:relative;z-index:1}
+.eternal-champagne .s-thanks .long{width:170px;margin:40px auto 0}.eternal-champagne .s-thanks .ky-ten{font-weight:300}
+.live .eternal-champagne .rv:not(.in)>div{opacity:1;clip-path:inset(0 50%)}.live .eternal-champagne .rv.in>div{clip-path:inset(0 0)}
+@media(min-width:900px){
+.eternal-champagne .quat{width:620px}.eternal-champagne :is(.s-invite,.s-thanks):has(.quat){padding-bottom:calc(var(--gap) + 290px)}.eternal-champagne .s-day:has(.quat){padding-top:calc(var(--gap) + 290px)}
+.eternal-champagne .s-hero{padding:56px 48px 80px}.eternal-champagne.ten-dai{--hs:46px}.eternal-champagne .s-hero .khung{display:grid;grid-template-columns:1fr 380px 1fr;column-gap:52px;align-items:center;max-width:1280px;--hw:min(33vw,420px)}
+.eternal-champagne .s-hero :is(.long,.kick,.h-ngay,.nhanh){grid-column:1/-1;justify-self:center}.eternal-champagne .bia{grid-column:2;grid-row:3;max-width:none}
+.eternal-champagne h1{display:contents}.eternal-champagne h1 span{grid-row:3;grid-column:1;font:300 var(--hs,clamp(40px,5.4vw,84px))/1.06 "Noto Serif Display",serif;font-family:var(--fd),serif;text-align:right}.eternal-champagne h1 span:last-child{grid-column:3;text-align:left}.eternal-champagne h1 i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.eternal-champagne .h-ngay{margin-top:34px}
+}
+
+/* Seoul in Love: ảnh trần, lề rộng, chữ viết tay, không kẻ khung */
+.seoul-in-love{--rad:4px;--mo:color-mix(in srgb,var(--tx) 92%,var(--bg));--hmax:96px;--h2:clamp(30px,4.6vw,50px)}
+.seoul-in-love :is(h1,h2,h3,.ky-ten){font-weight:300}.seoul-in-love h2{font-family:"Ephesis",cursive;font-size:clamp(50px,5.6vw,72px)}.seoul-in-love :is(.ngay-cuoi,.noi,.mung){text-align:left;margin-left:0}.seoul-in-love .d-ngay{justify-content:flex-start}.seoul-in-love .s-day .cal{margin-left:0}.seoul-in-love .noi p:not(.khi){margin-inline:0}.seoul-in-love :is(.loi,.bieu-mau,.chuc,.le-ds){margin-left:0}.seoul-in-love .st{text-align:left}
+.seoul-in-love .dau-muc{text-align:left}
+.seoul-in-love .s-hero{padding:26px 0 60px}.seoul-in-love .bia{width:86%;margin-left:auto}.seoul-in-love .bia>div{border-radius:4px 0 0 4px}
+.seoul-in-love .kick{order:1;margin:-34px 0 0 24px;position:relative;font:400 42px/1 "Ephesis",cursive;color:var(--st);background:var(--bg);align-self:flex-start;padding:14px 22px 0 0;border-radius:0 12px 0 0}
+.seoul-in-love h1{order:2;margin:26px 24px 14px;letter-spacing:-.02em}.seoul-in-love h1 i{font-family:"Ephesis",cursive;color:var(--st);font-size:max(.62em,30px)}.seoul-in-love .h-ngay{order:3;margin:0 24px}.seoul-in-love nav.nhanh{order:4;margin:12px 24px 0}
+.seoul-in-love :is(.s-couple,.s-day){background:var(--sf)}.seoul-in-love .s-rsvp{--rad:16px}.seoul-in-love .btn{border-radius:99px}
+.seoul-in-love .s-story h3{font-size:clamp(25px,3vw,38px)}.seoul-in-love .khi{font:400 27px/1.2 "Ephesis",cursive}
+.seoul-in-love .v-minimal form :is(input:not([type=radio]),select,textarea){border:1px solid var(--net);border-width:1px;border-radius:16px;padding-inline:16px;border-color:color-mix(in srgb,var(--tx) 52%,var(--bg))}
+.seoul-in-love .s-thanks .khung{text-align:left;max-width:760px}.seoul-in-love .ket{margin:0 0 30px;max-width:300px}.seoul-in-love .hen{font:400 31px/1.35 "Ephesis",cursive;color:var(--tx)}
+.seoul-in-love .s-wishes .chuc li{text-align:left}.seoul-in-love .s-wishes q{font:400 26px/1.4 "Ephesis",cursive;color:var(--tx)}
+.live .seoul-in-love .rv img{scale:1.08;transition:scale 2.2s cubic-bezier(.2,.7,.2,1)}.live .seoul-in-love .rv.in img{scale:none}
+@media(min-width:900px){
+.seoul-in-love .s-hero{padding:0}.seoul-in-love .s-hero .khung{display:grid;grid-template:1fr auto auto auto auto 1fr/1fr min(46vw,760px);max-width:none;min-height:min(100svh,920px);--hw:44vw}
+.seoul-in-love .bia{grid-column:2;grid-row:1/7;width:100%;height:100%}.seoul-in-love .bia>div{height:100%;max-height:920px;aspect-ratio:auto;border-radius:0}
+.seoul-in-love .s-hero .khung>:not(.bia){grid-column:1;margin-left:clamp(48px,8vw,150px)}.seoul-in-love .kick{grid-row:2;margin-top:0;order:0;font-size:56px;background:none;padding:0}.seoul-in-love h1{grid-row:3;margin-top:30px}.seoul-in-love .s-hero .h-ngay{grid-row:4}.seoul-in-love .s-hero nav.nhanh{grid-row:5}.seoul-in-love .v-letter .msg{font-size:31px}.seoul-in-love :is(.s-day,.s-place,.s-rsvp,.s-gift,.s-schedule,.s-wishes,.s-invite) .khung{display:grid;grid-template-columns:4fr 7fr;column-gap:64px;align-items:start}.seoul-in-love .le-ds,.seoul-in-love .noi{width:100%}
+.seoul-in-love .s-thanks .khung{display:grid;grid-template-columns:300px 1fr;column-gap:64px;align-content:center;max-width:900px}.seoul-in-love .ket{grid-row:1/6;margin:0}.seoul-in-love .s-thanks .dau-muc{margin:0 0 12px;align-self:end}.seoul-in-love .s-thanks .st{text-align:left}
+}
+
+/* The Wedding Editorial: lưới tạp chí, chữ cực lớn, số phần */
+.wedding-editorial{--hmax:220px;--h2:clamp(46px,9vw,128px);counter-reset:phan;--net:#24242455}
+.wedding-editorial :is(h1,h2,.ky-ten){font-weight:300;letter-spacing:-.035em;line-height:.98}
+.wedding-editorial .dau-muc{text-align:left;counter-increment:phan;border-top:1px solid var(--tx);padding-top:12px}.wedding-editorial .dau-muc:before{content:counter(phan);display:block;font:300 22px/1.3 var(--fd),serif;color:#846d50;margin-bottom:10px}
+.wedding-editorial .s-hero{padding:20px 20px 60px}.wedding-editorial .s-hero .khung{--hw:90vw}
+.wedding-editorial .kick{display:flex;justify-content:space-between;border-block:1px solid var(--tx);padding:8px 0;margin-bottom:14px;font-size:15px;color:var(--tx)}
+.wedding-editorial h1{--hmax:150px;display:contents}.wedding-editorial h1 span{font:300 clamp(30px,calc(90vw/(var(--n)*.56)),150px)/.95 var(--fd),serif;letter-spacing:-.04em;order:1}.wedding-editorial h1 i{order:3;font-family:var(--fd),serif;font-size:34px;margin:14px 0 -2px;color:#846d50}.wedding-editorial h1 span:last-child{order:4;text-align:right}
+.wedding-editorial .bia{order:2;width:80%;margin:16px 0 0 auto}.wedding-editorial :is(.h-ngay,.nhanh){order:5;margin-top:16px}
+.wedding-editorial :is(.s-invite,.s-rsvp){background:var(--sf)}.wedding-editorial .v-columns .loi{text-align:left;margin:0}.wedding-editorial .msg{font:300 clamp(23px,2.6vw,36px)/1.4 var(--fd),serif;color:var(--tx)}
+.wedding-editorial .v-big .d-ngay{justify-content:flex-start;text-align:left}.wedding-editorial .v-big .d-ngay b{color:var(--tx);font-weight:300}.wedding-editorial :is(.ngay-cuoi,.noi){text-align:left}.wedding-editorial .dem{margin-left:0}.wedding-editorial .noi p:not(.khi){margin-inline:0}.wedding-editorial .noi h3{font-size:clamp(29px,4.4vw,60px);font-weight:300}
+.wedding-editorial .s-wishes .chuc{max-width:none;gap:44px}.wedding-editorial .chuc li{text-align:left!important}.wedding-editorial .chuc q{font:300 clamp(25px,3.6vw,48px)/1.25 var(--fd),serif;color:var(--tx)}
+.wedding-editorial .mung{text-align:left;margin:0}.wedding-editorial .bieu-mau{margin:0;max-width:680px}.wedding-editorial .gio{font-weight:300;font-size:clamp(28px,4vw,54px)}
+.wedding-editorial .s-thanks{text-align:left;background:var(--tx);color:var(--bg)}.wedding-editorial .s-thanks :is(p,.ky-ten,h2){color:var(--bg)}.wedding-editorial .s-thanks .dau-muc{border-color:var(--bg)}.wedding-editorial .s-thanks .dau-muc:before{color:var(--ac)}.wedding-editorial .st{text-align:left}.wedding-editorial .s-thanks .ket{margin:0 0 30px;filter:grayscale(1)}.wedding-editorial .s-thanks .ky-ten{font-size:clamp(34px,min(calc(88vw/(var(--n)*.5)),120px),120px)}
+.live .wedding-editorial .rv:not(.in)>div{opacity:1;clip-path:inset(0 0 100% 0)}.live .wedding-editorial .rv.in>div{clip-path:inset(0 0)}
+@media(min-width:900px){
+.wedding-editorial .khung{max-width:1320px}.wedding-editorial .s-hero{padding:28px 48px 90px}.wedding-editorial .s-hero .khung{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.wedding-editorial .kick{grid-column:1/-1;margin-bottom:24px}.wedding-editorial h1 span{grid-column:1/8;grid-row:2;font-size:min(calc(54vw/(var(--n)*.54)),210px);align-self:start}.wedding-editorial h1 i{grid-column:2/4;grid-row:3;font-size:52px;align-self:center}.wedding-editorial h1 span:last-child{grid-column:1/8;grid-row:4;text-align:left;align-self:end;z-index:1}
+.wedding-editorial h1 span{max-width:100%}.wedding-editorial .bia{grid-column:8/13;grid-row:2/5;width:100%;margin:0}.wedding-editorial .h-ngay{grid-column:1/6;grid-row:5}.wedding-editorial nav.nhanh{grid-column:8/13;grid-row:5}
+.wedding-editorial .s:not(.v-columns)>.khung>.dau-muc{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}.wedding-editorial .s:not(.v-columns)>.khung>.dau-muc h2{grid-column:3/13}
+.wedding-editorial :is(.s-day,.s-schedule,.s-place,.s-wishes,.s-rsvp,.s-gift) .khung>:not(.dau-muc){margin-left:calc(100%/6 + 4px);max-width:none}.wedding-editorial .bieu-mau{max-width:720px!important}
+.wedding-editorial .v-offset .doi{grid-template-columns:7fr 5fr;gap:24px}.wedding-editorial .v-offset .nguoi+.nguoi{margin-top:240px}
+.wedding-editorial .s-thanks .khung{display:grid;grid-template-columns:5fr 7fr;column-gap:72px;align-items:end}.wedding-editorial .s-thanks .dau-muc{grid-column:1/-1}.wedding-editorial .ket{grid-row:2/5;max-width:none}
+}
+
+/* Secret Garden: vòm lá, bo tự nhiên */
+.secret-garden{--hmax:86px;--net:#a4b092}
+.secret-garden .canh{width:120px;color:var(--pr)}.secret-garden .canh .la{fill:currentColor;opacity:.78}.secret-garden .canh .la.b{fill:var(--ac);opacity:.9}
+.secret-garden section>.canh.l{left:-22px;bottom:0}.secret-garden section>.canh.r{right:-22px;top:0;rotate:180deg}
+.secret-garden .s-hero{padding:38px 24px 70px;text-align:center;background:linear-gradient(var(--sf) 0 46%,var(--bg) 46%);overflow:clip}.secret-garden .s-hero>.canh{top:170px;bottom:auto;width:132px;z-index:2}.secret-garden .s-hero>.canh.l{left:-30px}.secret-garden .s-hero>.canh.r{right:-30px;top:170px;rotate:none;scale:-1 1}
+.secret-garden .kick{margin-bottom:22px;font:500 21px/1.4 var(--fd),serif;color:var(--st)}.secret-garden .bia{max-width:280px;margin:0 auto}.secret-garden .bia>div{border-radius:999px 999px 10px 10px;aspect-ratio:3/4.3}
+.secret-garden h1{margin:30px 0 14px;font-weight:500;color:var(--st)}.secret-garden h1 i{color:var(--pr)}.secret-garden nav.nhanh{justify-content:center;margin-top:10px}
+.secret-garden :is(h2,h3,.gio,.khach,.ky-ten){font-weight:500;color:var(--st)}
+.secret-garden .s-invite{background:var(--st)}.secret-garden .s-invite .khung{max-width:640px;background:var(--bg);border-radius:300px 300px 12px 12px;padding:110px 26px 64px}.secret-garden .s-invite .loi{border:0;padding:0}.secret-garden .s-invite>.canh{color:var(--ac);width:150px;opacity:.55}
+.secret-garden .s-invite+*,.secret-garden .s-day{background:var(--bg)}.secret-garden :is(.s-story,.s-schedule,.s-wishes){background:var(--sf);border-radius:48px 48px 0 0}.secret-garden .s-story .khi{color:var(--st)}
+.secret-garden .v-medallion .nguoi:nth-child(1) figure>div{border-radius:50% 50% 46% 54%/58% 56% 44% 42%}.secret-garden .v-medallion .nguoi:nth-child(2) figure>div{border-radius:52% 48% 56% 44%/50% 58% 42% 50%}
+.secret-garden :is(.kho-anh,.moc) .anh>div{border-radius:14px}.secret-garden .kho-anh .anh:nth-child(3n+1)>div{border-radius:120px 120px 14px 14px}
+.secret-garden .s-schedule li{background:var(--bg);border:0;border-radius:24px}.secret-garden .v-notes .chuc li{border:0;border-radius:24px}.secret-garden .s-place .noi li{border-radius:24px}
+.secret-garden .s-rsvp{--rad:10px;overflow:clip}.secret-garden .bieu-mau{border-radius:28px;position:relative}.secret-garden .s-rsvp>.canh{width:170px}
+.secret-garden .s-thanks{background:var(--sf);padding-bottom:110px}@media(max-width:899px){.secret-garden :is(.s-rsvp,.s-thanks)>.canh{width:92px}.secret-garden :is(.s-rsvp,.s-thanks)>.canh.r{top:-50px;right:-34px}.secret-garden :is(.s-rsvp,.s-thanks)>.canh.l{left:-34px;bottom:-40px}.la-vie-en-rose :is(.s-invite,.s-rsvp)>.chum.tl{left:-96px;top:-84px}.la-vie-en-rose :is(.s-invite,.s-rsvp)>.chum.br{right:-100px;bottom:-88px}}
+.live .secret-garden .s-hero .la{animation:la-lay 5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.6s);transform-box:fill-box;transform-origin:0 50%}@keyframes la-lay{from{rotate:-4deg}to{rotate:5deg}}
+.live .secret-garden .rv:not(.in)>div{opacity:0;clip-path:ellipse(30% 30%)}.live .secret-garden .rv.in>div{clip-path:ellipse(100% 100%)}
+@media(min-width:900px){
+.secret-garden .s-hero{padding:64px 48px 90px}.secret-garden .s-hero .khung{max-width:1180px;display:grid;grid-template-columns:1fr 430px 1fr;column-gap:56px;align-items:center;text-align:left}.secret-garden .bia{grid-column:2;grid-row:1/6;max-width:none;width:100%}
+.secret-garden .s-hero .khung{--hw:min(29vw,370px);--hmax:74px}.secret-garden .kick{grid-column:1;grid-row:2;text-align:right;font-size:26px;margin:0}.secret-garden h1{grid-column:1;grid-row:3;text-align:right}.secret-garden .h-ngay{grid-column:3;grid-row:2;font:500 30px/1.3 var(--fd),serif;color:var(--st)}.secret-garden nav.nhanh{grid-column:3;grid-row:3;align-self:start;flex-direction:column;justify-content:flex-start}
+.secret-garden .s-hero>.canh{top:auto;bottom:70px;width:170px;z-index:0}.secret-garden .s-hero>.canh.l{left:calc(50% - 350px)}.secret-garden .s-hero>.canh.r{right:calc(50% - 350px);top:auto}.secret-garden section>.canh{width:260px}.secret-garden .s-invite .khung{max-width:760px;padding:150px 80px 90px}
+.secret-garden .s-rsvp>.canh{width:330px}
+}
+
+/* La Vie en Rose: hoa màu nước, chữ bay, khung bầu dục */
+.la-vie-en-rose{--w:.56;--mo:color-mix(in srgb,var(--tx) 92%,var(--bg));--hmax:120px;--h2:clamp(46px,6.6vw,82px);--net:#e3c4c8}
+.la-vie-en-rose :is(h1,h2,h3,.khach,.gio,.ky-ten,.con){color:var(--st)}.la-vie-en-rose .s h3{font-size:clamp(33px,3.4vw,42px)}.la-vie-en-rose .nguoi h3{font-size:52px}.la-vie-en-rose :is(.s-story,.s-schedule,.s-place) h3{font:400 27px/1.3 "Noto Serif Display",serif}.la-vie-en-rose .khach{font-size:50px}.la-vie-en-rose .gio{font:400 25px/1.3 "Noto Serif Display",serif}.la-vie-en-rose :is(.d-ngay,.dem) b{font-family:"Noto Serif Display",serif}.la-vie-en-rose .con{font:400 30px/1.3 "Noto Serif Display",serif}
+.la-vie-en-rose .hoa path{fill:var(--pr);opacity:.2}.la-vie-en-rose .hoa.nhat path{fill:var(--ac);opacity:.3}.la-vie-en-rose .nhuy{fill:var(--st);opacity:.5}.la-vie-en-rose .nhanh path{fill:#9aa98a;opacity:.42}.la-vie-en-rose .nhanh path:first-child{fill:none;stroke:#9aa98a;stroke-width:1.4}
+.la-vie-en-rose .chum{width:220px}.la-vie-en-rose section>.chum.tl{left:-56px;top:-40px}.la-vie-en-rose section>.chum.br{right:-56px;bottom:-36px;rotate:180deg}.la-vie-en-rose section>.chum.giua{left:50%;top:-62px;translate:-50%;width:190px;z-index:2}
+.la-vie-en-rose .s-hero{padding:70px 24px 90px;text-align:center;overflow:clip}.la-vie-en-rose .s-hero .khung{align-items:center}.la-vie-en-rose .cong{width:min(100%,330px);margin-bottom:-26px;overflow:visible}.la-vie-en-rose .cong text{font:400 21px "Be Vietnam Pro",sans-serif;fill:var(--st)}
+.la-vie-en-rose .bia{width:min(74%,300px)}.la-vie-en-rose .bia>div{border-radius:50%;aspect-ratio:3/4.1}.la-vie-en-rose .s-hero>.chum{z-index:2}.la-vie-en-rose .s-hero>.chum.tl{top:250px;left:-90px}.la-vie-en-rose .s-hero>.chum.br{bottom:auto;top:330px;right:-94px}
+.la-vie-en-rose h1{margin:26px 0 12px;--hw:96vw}.la-vie-en-rose h1 i{font-size:max(.6em,30px)}.la-vie-en-rose .v-framed .loi{border:0;background:none;padding:0}
+.la-vie-en-rose :is(.s-invite,.s-day,.s-rsvp){background:var(--sf)}.la-vie-en-rose .s-day{margin-top:60px;overflow:visible;padding-top:150px}.la-vie-en-rose .s-thanks{background:var(--bg);overflow:visible;margin-top:60px;padding-top:140px}
+.la-vie-en-rose .v-organic .doc>div{border-radius:50%}.la-vie-en-rose .v-organic .ngang>div{border-radius:200px}.la-vie-en-rose .moc .anh>div{border-radius:50%}.la-vie-en-rose .moc .anh{width:min(70%,240px)}
+.la-vie-en-rose .bieu-mau{border:0;border-radius:36px;--rad:14px}.la-vie-en-rose .btn{border-radius:99px}.la-vie-en-rose .chuc b{color:var(--tx)}.la-vie-en-rose .v-notes .chuc li{border:0;background:var(--sf);border-radius:28px}.la-vie-en-rose .ket>div{border-radius:50%}.la-vie-en-rose .ket{max-width:260px}
+.live .la-vie-en-rose .rv:not(.in)>div{opacity:0;filter:blur(14px) saturate(.4)}.live .la-vie-en-rose .rv>div{transition:opacity 1.5s,filter 1.8s}
+.live .la-vie-en-rose .s-hero .hoa{animation:hoa-tho 7s ease-in-out infinite alternate;transform-box:fill-box}@keyframes hoa-tho{from{scale:1}to{scale:1.045}}
+@media(min-width:900px){
+.la-vie-en-rose .s-hero{padding:70px 48px 110px}.la-vie-en-rose .s-hero .khung{max-width:1180px}.la-vie-en-rose .cong{width:520px;margin-bottom:-56px}.la-vie-en-rose .bia{width:380px}
+.la-vie-en-rose h1{display:flex;gap:28px;align-items:baseline;--hw:40vw;--hmax:110px}.la-vie-en-rose .chum{width:420px}.la-vie-en-rose .s-hero>.chum.tl{top:200px;left:calc(50% - 480px)}.la-vie-en-rose .s-hero>.chum.br{top:280px;right:calc(50% - 480px)}
+.la-vie-en-rose section>.chum.giua{width:280px;top:-100px}.la-vie-en-rose .ky-ten{display:flex;gap:20px;justify-content:center;align-items:baseline}
+}

@@ -18,3 +18,17 @@ export class PolicyBlockedError extends Error {
     this.name = "PolicyBlockedError";
   }
 }
+
+export class TemplateNotAllowedError extends Error {
+  constructor() {
+    super("Gói của bạn chưa có mẫu này. Chọn mẫu khác hoặc liên hệ nền tảng để nâng gói.");
+    this.name = "TemplateNotAllowedError";
+  }
+}
+
+export class StaleDraftError extends Error {
+  constructor() {
+    super("Thiệp vừa được người khác sửa. Tải lại trang để lấy bản mới nhất.");
+    this.name = "StaleDraftError";
+  }
+}

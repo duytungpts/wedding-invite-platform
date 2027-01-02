@@ -7,24 +7,22 @@ const now = new Date("2026-03-01T00:00:00Z");
 const day = 24 * 60 * 60 * 1000;
 
 describe("AccessPolicy.decide", () => {
-  it("active: mọi quyền mở, không banner", () => {
+  it("active: mọi quyền mở", () => {
     expect(AccessPolicy.decide("active", now, null)).toEqual({
       publicView: true,
       publicRespond: true,
       adminWrite: true,
-      marketingBanner: false,
     });
   });
 
   it("grace: như active (offline grace không phạt)", () => {
     const d = AccessPolicy.decide("grace", now, null);
     expect(d.adminWrite).toBe(true);
-    expect(d.marketingBanner).toBe(false);
   });
 
   it("lapsed + lễ còn 30 ngày → khách vẫn xem + gửi RSVP, admin bị khóa", () => {
     const d = AccessPolicy.decide("lapsed", now, new Date(now.getTime() + 30 * day));
-    expect(d).toEqual({ publicView: true, publicRespond: true, adminWrite: false, marketingBanner: true });
+    expect(d).toEqual({ publicView: true, publicRespond: true, adminWrite: false });
   });
 
   it("lapsed + lễ đã qua 8 ngày → ngưng nhận RSVP", () => {
@@ -41,10 +39,9 @@ describe("AccessPolicy.decide", () => {
     expect(AccessPolicy.decide("lapsed", now, null).publicRespond).toBe(false);
   });
 
-  it("lapsed luôn chặn admin write và bật banner", () => {
+  it("lapsed luôn chặn admin write", () => {
     const d = AccessPolicy.decide("lapsed", now, new Date(now.getTime() + 100 * day));
     expect(d.adminWrite).toBe(false);
-    expect(d.marketingBanner).toBe(true);
   });
 });
 

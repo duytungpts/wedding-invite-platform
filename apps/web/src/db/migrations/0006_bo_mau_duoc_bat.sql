@@ -1,0 +1,1 @@
+ALTER TABLE "agency_profile" DROP COLUMN "enabled_templates";

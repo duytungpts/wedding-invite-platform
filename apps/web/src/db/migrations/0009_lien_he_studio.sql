@@ -1,0 +1,1 @@
+ALTER TABLE "agency_profile" ADD COLUMN "contact" jsonb DEFAULT '{}'::jsonb NOT NULL;

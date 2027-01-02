@@ -1,7 +1,7 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import type { Db } from "../db/client";
 import { agencyProfile } from "../db/schema";
-import { AgencyProfile, BrandTokens, type AgencyProfileRepository } from "@wedding/core";
+import { AgencyProfile, BrandTokens, NO_CONTACT, type AgencyProfileRepository } from "@wedding/core";
 import { agencyIdFromEnv } from "./drizzle-admin-user-repository";
 
 export class DrizzleAgencyProfileRepository implements AgencyProfileRepository {
@@ -19,7 +19,7 @@ export class DrizzleAgencyProfileRepository implements AgencyProfileRepository {
         name: "",
         logoKey: null,
         brand: BrandTokens.from("#a63d5f", "#111111"),
-        enabledTemplates: [],
+        hiddenTemplates: [],
         domain: null,
       });
     }
@@ -28,8 +28,9 @@ export class DrizzleAgencyProfileRepository implements AgencyProfileRepository {
       name: row.name,
       logoKey: row.logoKey,
       brand: BrandTokens.from(row.brandPrimary, row.brandSecondary),
-      enabledTemplates: row.enabledTemplates,
+      hiddenTemplates: row.hiddenTemplates,
       domain: row.domain,
+      contact: { ...NO_CONTACT, ...row.contact },
     });
   }
 
@@ -42,8 +43,9 @@ export class DrizzleAgencyProfileRepository implements AgencyProfileRepository {
         logoKey: profile.logoKey,
         brandPrimary: profile.brand.primary,
         brandSecondary: profile.brand.secondary,
-        enabledTemplates: profile.enabledTemplates,
+        hiddenTemplates: [...profile.hiddenTemplates],
         domain: profile.domain,
+        contact: profile.contact,
       })
       .onConflictDoUpdate({
         target: agencyProfile.agencyId,
@@ -52,9 +54,18 @@ export class DrizzleAgencyProfileRepository implements AgencyProfileRepository {
           logoKey: profile.logoKey,
           brandPrimary: profile.brand.primary,
           brandSecondary: profile.brand.secondary,
-          enabledTemplates: profile.enabledTemplates,
           domain: profile.domain,
+          contact: profile.contact,
         },
       });
+  }
+
+  /** Đổi ngay trong CSDL để hai lần bấm liền nhau không ghi đè nhau. */
+  async setTemplateHidden(templateId: string, hidden: boolean): Promise<void> {
+    const rest = sql`array_remove(${agencyProfile.hiddenTemplates}, ${templateId})`;
+    await this.db
+      .update(agencyProfile)
+      .set({ hiddenTemplates: hidden ? sql`array_append(${rest}, ${templateId})` : rest })
+      .where(eq(agencyProfile.agencyId, this.agencyId));
   }
 }

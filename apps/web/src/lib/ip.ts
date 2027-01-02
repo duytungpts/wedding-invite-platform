@@ -1,9 +1,8 @@
 import { createHash } from "node:crypto";
 
-// Băm IP để rate-limit mà không lưu IP thô (quyền riêng tư + đủ để chặn burst).
-// Ưu tiên cf-connecting-ip (Cloudflare đặt, client không xoá được); XFF chỉ là fallback
-// khi có trusted proxy — client tự gửi được XFF nên kẻ spam có thể xoay bucket (I2).
-export function hashIp(request: Request): string {
+// Băm IP để giới hạn lượt gửi mà không lưu IP thô.
+// Ưu tiên cf-connecting-ip (Cloudflare đặt). X-Forwarded-For do cổng vào Caddy đặt lại, khách không tự gửi được.
+export function hashIp(request: { headers: { get(name: string): string | null } }): string {
   const secret = process.env.TOKEN_SECRET;
   if (!secret) {
     throw new Error("Thiếu TOKEN_SECRET");
@@ -14,4 +13,3 @@ export function hashIp(request: Request): string {
     "local";
   return createHash("sha256").update(`${secret}:${ip}`).digest("hex").slice(0, 32);
 }
-

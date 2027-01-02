@@ -1,10 +1,13 @@
+import { readsOnWhite } from "../card/color";
 import type { AgencyId } from "../shared-kernel/ids";
-import { templateIds } from "../shared-kernel/template-registry";
 import { signToken } from "../shared-kernel/tokens";
 import type { Clock, Hasher, IdFactory } from "../shared/ports";
-import { assertAdminWrite } from "../licensing/policy";
+import { assertAdminWrite, assertTemplateAllowed } from "../licensing/policy";
+import type { LicenseVerifier } from "../licensing/ports";
 import { BrandTokens } from "../invitation/value-objects";
-import { AgencyProfile, UnknownTemplateError } from "./entities";
+import { ValidationError } from "../media/use-cases";
+import { isPhone } from "../site/lead";
+import type { AgencyContact } from "./entities";
 import type { AdminUserRepository, AgencyProfileRepository } from "./ports";
 
 export class InvalidCredentialsError extends Error {
@@ -56,49 +59,57 @@ export class LoginAdmin {
   }
 }
 
-export class UpdateAgencyProfile {
-  constructor(
-    private readonly deps: {
-      profiles: AgencyProfileRepository;
-      license: Parameters<typeof assertAdminWrite>[0];
-      clock: Clock;
-    },
-  ) {}
+interface ProfileDeps {
+  profiles: AgencyProfileRepository;
+  license: LicenseVerifier;
+  clock: Clock;
+}
 
-  async execute(input: {
-    agencyId: AgencyId;
-    name: string;
-    primaryColor: string;
-    secondaryColor: string;
-    enabledTemplates: string[];
-    domain: string | null;
-  }): Promise<AgencyProfile> {
+function cleanContact(raw: AgencyContact): AgencyContact {
+  const line = (v: string) => v.normalize("NFC").trim().replace(/\s+/g, " ");
+  const [phone, zalo, address] = [line(raw.phone), line(raw.zalo), line(raw.address)];
+  if (phone && !isPhone(phone)) throw new ValidationError("Số điện thoại chưa đúng. Ví dụ 0981 234 567.");
+  if (zalo && !isPhone(zalo)) throw new ValidationError("Số Zalo chưa đúng. Ví dụ 0981 234 567.");
+  if (address.length > 200) throw new ValidationError("Địa chỉ tối đa 200 ký tự.");
+  return { phone, zalo, address, facebook: cleanFacebook(line(raw.facebook)) };
+}
+
+function cleanFacebook(text: string): string {
+  if (!text) return "";
+  const full = /^[a-z]+:/i.test(text) ? text : `https://${text}`;
+  const url = URL.canParse(full) ? new URL(full) : null;
+  const known = url && url.protocol === "https:" && /^(www\.|m\.)?(facebook\.com|fb\.com)$/.test(url.hostname) && url.pathname.length > 1;
+  if (!known || url.href.length > 300) throw new ValidationError("Link Facebook chưa đúng. Ví dụ facebook.com/tenstudio.");
+  return url.href;
+}
+
+export class UpdateAgencyProfile {
+  constructor(private readonly deps: ProfileDeps) {}
+
+  /** logoKey: bỏ trống thì giữ logo cũ, null thì bỏ logo. */
+  async execute(input: { name: string; color: string; logoKey?: string | null; contact?: AgencyContact }): Promise<void> {
     await assertAdminWrite(this.deps.license, this.deps.clock);
-    const trimmedName = input.name.trim();
-    if (!trimmedName) {
-      throw new Error("Tên thương hiệu không được để trống");
-    }
-    const brand = BrandTokens.from(input.primaryColor.trim(), input.secondaryColor.trim());
-    const known = new Set(templateIds());
-    const uniqueEnabled: string[] = [];
-    for (const id of input.enabledTemplates) {
-      if (!known.has(id)) {
-        throw new UnknownTemplateError(id);
-      }
-      if (!uniqueEnabled.includes(id)) {
-        uniqueEnabled.push(id);
-      }
-    }
-    const existing = await this.deps.profiles.get();
-    const profile = AgencyProfile.from({
-      agencyId: input.agencyId,
-      name: trimmedName,
-      logoKey: existing?.logoKey ?? null,
-      brand,
-      enabledTemplates: uniqueEnabled,
-      domain: input.domain?.trim() ? input.domain.trim() : null,
-    });
+    const name = input.name.normalize("NFC").trim().replace(/\s+/g, " ");
+    if (!name || name.length > 80) throw new ValidationError("Nhập tên studio, tối đa 80 ký tự.");
+    const color = input.color.trim().toLowerCase();
+    if (!/^#[0-9a-f]{6}$/.test(color)) throw new ValidationError("Màu chưa đúng. Chọn lại màu.");
+    if (!readsOnWhite(color)) throw new ValidationError("Màu này quá nhạt, chữ trên nút sẽ khó đọc. Chọn màu đậm hơn.");
+    const contact = input.contact && cleanContact(input.contact);
+    const profile = await this.deps.profiles.get();
+    profile.name = name;
+    if (contact) profile.contact = contact;
+    profile.brand = BrandTokens.from(color, profile.brand.secondary);
+    if (input.logoKey !== undefined) profile.logoKey = input.logoKey;
     await this.deps.profiles.save(profile);
-    return profile;
+  }
+}
+
+export class SetTemplateVisibility {
+  constructor(private readonly deps: ProfileDeps) {}
+
+  async execute(input: { templateId: string; visible: boolean }): Promise<void> {
+    await assertAdminWrite(this.deps.license, this.deps.clock);
+    await assertTemplateAllowed(this.deps.license, input.templateId);
+    await this.deps.profiles.setTemplateHidden(input.templateId, !input.visible);
   }
 }

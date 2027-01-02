@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Wedding Invite Platform",
-  description: "Nền tảng thiệp cưới điện tử cho đại lý",
+  title: "Thiệp cưới điện tử",
+  description: "Thiệp cưới điện tử",
 };
 
 export default function RootLayout({

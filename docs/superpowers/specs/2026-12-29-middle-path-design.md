@@ -1,5 +1,6 @@
 # Design doc — wedding-invite-platform: Đường giữa (per-agency instance)
 
+- Bản mới hơn, chờ duyệt: [kiến trúc hệ thống](../../KIEN-TRUC-HE-THONG.md) thay một phần mục 6.1, 6.7
 - Ngày: 2026-12-29
 - Trạng thái: Draft — chờ builder check rồi phê duyệt
 - Phạm vi: MVP 6–10 tuần, solo dev + AI
@@ -212,7 +213,7 @@ Index chính: `invitations(agency_id, slug)` unique · `guest_responses(invitati
 - **F1 Provision** (1 lệnh, <5 phút): `db:create` → `app:deploy` (docker compose + env TENANT) → `dns:ssl` (CF API; Caddy on-demand cert khi propagate) → `seed:content` (12 template + trang bán mặc định) → `license:issue` (Worker KV) → `invite:admin` (Notifier gửi link đặt mật khẩu) → `monitor:enroll` (Kuma).
 - **F2 Tạo & xuất thiệp:** admin đăng nhập → tạo couple → chọn template → nhập nội dung + upload ảnh (sharp variants) → preview → Publish (invariant check + og-image).
 - **F3 Khách mời:** mở `/thiep/[slug]` hoặc guest link ký token `?g=...` (SSR + og; token hợp lệ → hiện tên khách + ghi `first_opened_at`) → xem sections/nhạc thư viện/tường lời chúc đã duyệt → gửi RSVP hoặc wish (wish vào hàng chờ duyệt) → view event; rate limit per ip_hash.
-- **F4 Cặp đôi sửa nội dung:** magic link có hạn (TTL builder quyết định, gợi ý 30 ngày) → chỉnh content fields, không đụng cấu trúc.
+- **F4 Cặp đôi sửa nội dung (đã bỏ ngày 31/12/2026, xem F06 trong [phạm vi](../../PHAM-VI-BAN-DAU.md)):** magic link có hạn (TTL builder quyết định, gợi ý 30 ngày) → chỉnh content fields, không đụng cấu trúc.
 - **F5 Renewal/lapse:** expires → AccessPolicy lapsed → 30 ngày → `archive` (dump + tar → R2 → dừng container); `restore` từ archive = 1 lệnh.
 - **F6 Deploy wave:** CI build → GHCR → `deploy --wave canary|20|100`; migration idempotent chạy lúc boot từng instance; rollback = redeploy tag cũ.
 

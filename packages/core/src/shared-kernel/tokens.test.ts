@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { signGuestLink, signToken, verifyGuestLink, verifyToken } from "./tokens";
+import { signToken, verifyToken } from "./tokens";
 
 describe("signToken / verifyToken", () => {
   const secret = "test-secret";
@@ -29,19 +29,5 @@ describe("signToken / verifyToken", () => {
   it("token không đúng cấu trúc → null thay vì ném lỗi", () => {
     expect(verifyToken<typeof payload>(secret, "khong-phai-token")).toBeNull();
     expect(verifyToken<typeof payload>(secret, "")).toBeNull();
-  });
-});
-
-describe("signGuestLink / verifyGuestLink", () => {
-  const secret = "guest-secret";
-  const payload = { invitationId: "inv-1", guestId: "g-1", name: "Bác Hùng" };
-
-  it("roundtrip giữ nguyên guest payload", () => {
-    const token = signGuestLink(secret, payload);
-    expect(verifyGuestLink(secret, token)).toEqual(payload);
-  });
-
-  it("token giả mạo → null (fallback anonymous)", () => {
-    expect(verifyGuestLink(secret, "xxx.yyy")).toBeNull();
   });
 });

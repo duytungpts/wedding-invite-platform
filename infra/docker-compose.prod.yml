@@ -1,34 +1,14 @@
-# Template Docker Compose per-instance cho 1 đại lý trên VPS
-# Chạy: docker compose -f infra/docker-compose.prod.yml --env-file .env.tenant up -d
+# Site của một đại lý. Không chạy tay: dùng infra/scripts/site.sh.
+# Cổng vào và PostgreSQL dùng chung nằm ở infra/docker-compose.server.yml.
 
 services:
-  postgres:
-    image: postgres:16-alpine
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-wedding}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thieu POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB:-wedding}
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wedding} -d ${POSTGRES_DB:-wedding}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   web:
-    image: ${WEB_IMAGE:-ghcr.io/wedding-invite-platform/web:latest}
-    build:
-      context: ..
-      dockerfile: Dockerfile
+    image: ${WEB_IMAGE:?Thieu WEB_IMAGE}
+    container_name: wedding-web-${AGENCY_ID:?Thieu AGENCY_ID}
     restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-wedding}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-wedding}
-      AGENCY_ID: ${AGENCY_ID:?Thieu AGENCY_ID}
+      DATABASE_URL: ${DATABASE_URL:?Thieu DATABASE_URL}
+      AGENCY_ID: ${AGENCY_ID}
       TOKEN_SECRET: ${TOKEN_SECRET:?Thieu TOKEN_SECRET}
       SESSION_SECRET: ${SESSION_SECRET:?Thieu SESSION_SECRET}
       MEDIA_DIR: /app/.media
@@ -37,27 +17,12 @@ services:
       LICENSE_KEY: ${LICENSE_KEY:-}
       LICENSE_STATUS: ${LICENSE_STATUS:-active}
     volumes:
-      - media_data:/app/.media
-    expose:
-      - "3000"
-
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    depends_on:
-      - web
-    environment:
-      DOMAIN: ${DOMAIN:?Thieu DOMAIN (vd: studio.thiepcuoi.vn)}
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+      - media:/app/.media
+    networks: [wedding]
 
 volumes:
-  pgdata:
-  media_data:
-  caddy_data:
-  caddy_config:
+  media:
+
+networks:
+  wedding:
+    external: true

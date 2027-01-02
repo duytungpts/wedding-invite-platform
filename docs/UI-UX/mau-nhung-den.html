@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhung đen, bản xem thử</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Imperial+Script&family=Noto+Serif+Display:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* Ảnh sáng hiện ra từ nền đen. Một màu nhấn champagne. --m là phần ảnh tan vào nền. */
+@property --m{syntax:"<percentage>";inherits:true;initial-value:12%}
+:root{--den:#1c1a19;--than:#272422;--sam:#e8d5ae;--chu:#f6f2ea;--mo:#c3bbb0;--serif:"Noto Serif Display",Georgia,serif;--but:"Imperial Script",cursive}
+*{box-sizing:border-box}html{background:#0f0e0d;scrollbar-width:none}body{margin:0;font:400 16px/1.7 "Be Vietnam Pro",system-ui,sans-serif;color:var(--chu);padding-bottom:64px}
+h1,h2,h3,p,figure{margin:0;font-weight:400}a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--sam);outline-offset:3px}
+#card{position:relative;width:min(100%,430px);margin:auto;background:var(--den);overflow:clip}
+section{padding:0 26px}
+.but{font-family:var(--but);color:var(--sam);font-size:62px;line-height:1.15}
+.mo{color:var(--mo)}
+figure{border-radius:26px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - var(--m)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--m)),transparent)}
+figure img{display:block;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border:1px solid var(--sam);border-radius:99px;background:var(--sam);color:#1c1a19;font-weight:600;text-decoration:none}
+.btn.o{background:none;color:var(--sam)}
+
+/* mở đầu */
+.mo-dau{padding:0 14px;min-height:min(100svh,880px);display:flex;flex-direction:column;justify-content:center}
+.mo-dau>p:first-child{text-align:right;padding:22px 64px 14px 0;color:var(--mo)}
+.mo-dau figure{aspect-ratio:3/4}
+.mo-dau h1{position:relative;margin-top:-4px;padding:0 12px;text-align:right;font:300 58px/1.06 var(--serif);letter-spacing:-.01em}
+.mo-dau h1 span{display:block}.mo-dau h1 i{font:400 50px/1 var(--but);color:var(--sam);margin-right:10px}
+.mo-dau .ngay{padding:16px 12px 30px;text-align:right;font-size:17px}
+
+.loi{padding-top:84px;padding-bottom:92px;text-align:right}.loi p{max-width:290px;margin:14px 0 0 auto;font-size:17px}
+
+/* cô dâu chú rể */
+.ai{padding:0 14px 74px}.ai figure{width:80%;aspect-ratio:3/4}.ai .but{margin-top:-30px;position:relative;padding:0 12px;font-size:72px}.ai p{padding:4px 12px 0}
+.ai.p{text-align:right}.ai.p figure{margin-left:auto}
+
+/* ngày cưới */
+.ngay-cuoi{background:var(--than);padding-top:80px;padding-bottom:80px;text-align:right}
+.ngay-cuoi h2{font:300 30px/1.3 var(--serif)}.so{display:flex;justify-content:flex-end;align-items:baseline;gap:16px;margin:6px 0 10px}
+.so b{font:300 178px/.95 var(--serif);color:var(--sam);letter-spacing:-.05em}.so span{font:400 46px/1 var(--but);white-space:nowrap}
+.dem{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 36px;text-align:center}.dem b{display:block;font:300 40px/1.2 var(--serif);font-variant-numeric:tabular-nums}.dem span{font-size:14px;color:var(--mo)}.dem div:last-child b{color:var(--sam)}
+
+/* chương trình: vạch sáng dần theo tay cuộn */
+.ct{padding-top:88px;padding-bottom:88px}.ct .but{text-align:center;font-size:min(62px,15.5vw);white-space:nowrap;margin-inline:-20px}
+.truc{position:relative;margin-top:26px;padding:20px 0 10px}
+.truc:before,.truc:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#4b4540}
+.truc:after{background:var(--sam);width:2px;margin-left:-.5px;transform-origin:top;scale:1 var(--l,1)}
+.le{position:relative;width:50%;padding:0 22px 44px 0;text-align:right}.le:nth-child(even){margin-left:50%;text-align:left;padding:0 0 44px 22px}
+.le:before{content:"";position:absolute;right:-5px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--den);border:1px solid #6b635b;transition:background .5s,border-color .5s;z-index:1}.le:nth-child(even):before{right:auto;left:-5px}
+.le.toi:before{background:var(--sam);border-color:var(--sam)}
+.le b{display:block;font:300 36px/1.15 var(--serif);color:var(--sam)}.le h3{font-weight:600;font-size:17px;margin:4px 0}.le p{text-wrap:balance;font-size:15px;line-height:1.55;color:var(--mo)}.le a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-underline-offset:5px;text-decoration-color:var(--sam)}
+
+/* ảnh */
+.anh{padding:0 14px 30px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.anh .but{grid-column:1/-1;text-align:right;padding:0 12px 6px;font-size:70px}
+.anh figure{aspect-ratio:3/4}.anh .n{grid-column:1/-1;aspect-ratio:4/3}.anh .d{margin-top:52px}
+
+.chuc{padding-top:70px;padding-bottom:84px;text-align:right}.chuc blockquote{margin:26px 0 0;padding:0 18px 0 0;border-right:1px solid var(--sam)}.chuc blockquote p{font-size:17px}.chuc cite{font-style:normal;color:var(--mo);font-size:15px}
+
+.ket{background:var(--than);text-align:center;padding-top:84px;padding-bottom:70px}.ket h2{font:300 min(40px,10vw)/1.25 var(--serif);white-space:nowrap}.ket h2 i{display:block;font:400 60px/1.1 var(--but);color:var(--sam)}
+.ket .nut{display:grid;gap:12px;max-width:280px;margin:34px auto 0}
+.cuoi{padding:44px 14px 0}.cuoi figure{aspect-ratio:3/4}.ky{text-align:center;font-size:14px;color:var(--mo);padding:20px 24px 34px}
+
+/* chuyển động */
+.song figure{--m:100%;transition:--m 1.9s cubic-bezier(.3,.1,.2,1)}.song figure img{scale:1.07;transition:scale 2.4s cubic-bezier(.2,.7,.2,1)}
+.song figure.in{--m:12%}.song figure.in img{scale:1}
+.song .fx{opacity:0;translate:26px 0;transition:opacity 1s .25s,translate 1.2s .25s cubic-bezier(.2,.75,.25,1)}.song .ai:not(.p) .fx,.song .le:nth-child(odd).fx{translate:-26px 0}.song #card .fx.in{opacity:1;translate:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:350px){.mo-dau h1{font-size:48px}.so b{font-size:128px}.so span{font-size:36px}.ngay-cuoi p{text-wrap:balance}.le{padding-right:16px}.le:nth-child(even){padding-left:16px}.ai .but{font-size:60px}}
+
+/* thanh thử ảnh, không thuộc thiệp */
+.thu{position:fixed;inset:auto 0 0;z-index:9;display:flex;justify-content:center;gap:6px;padding:9px;background:#fff;color:#221b1e;font-size:14px}.thu button{min-height:44px;padding:4px 13px;border:1px solid #d9d0d2;border-radius:99px;background:#fff}.thu [aria-pressed=true]{background:#221b1e;color:#fff}
+@media(max-width:400px){.thu button{padding:4px 9px;font-size:13px}}
+</style>
+</head>
+<body>
+<main id="card">
+  <section class="mo-dau">
+    <p>Trân trọng kính mời</p>
+    <figure><img data-a="bia" alt="Cô dâu và chú rể"></figure>
+    <h1><span>Thu Hà</span><span><i>và</i>Đức Minh</span></h1>
+    <p class="ngay">Thứ Bảy, 20 tháng 11, 2027</p>
+  </section>
+
+  <section class="loi">
+    <h2 class="but fx">Thân gửi bạn</h2>
+    <p class="fx">Sự hiện diện của bạn là niềm vui lớn của gia đình chúng tôi.</p>
+  </section>
+
+  <section class="ai"><figure><img data-a="dau" alt="Cô dâu"></figure><h2 class="but fx">Thu Hà</h2><p class="mo fx">Con gái của<br>Ông Nguyễn Văn An<br>Bà Trần Thị Bình</p></section>
+  <section class="ai p"><figure><img data-a="re" alt="Chú rể"></figure><h2 class="but fx">Đức Minh</h2><p class="mo fx">Con trai của<br>Ông Lê Quang Dũng<br>Bà Phạm Thu Lan</p></section>
+
+  <section class="ngay-cuoi">
+    <h2 class="fx">Thứ Bảy</h2>
+    <p class="so fx"><span>Tháng 11</span><b>20</b></p>
+    <p class="mo fx">Nhằm ngày 23 tháng 10 năm Đinh Mùi</p>
+    <div class="dem" role="timer" aria-label="Thời gian còn lại"><div><b id="d">0</b><span>ngày</span></div><div><b id="h">0</b><span>giờ</span></div><div><b id="p">0</b><span>phút</span></div><div><b id="s">0</b><span>giây</span></div></div>
+    <a class="btn o" id="lich" download="dam-cuoi-thu-ha-duc-minh.ics">Lưu vào lịch</a>
+  </section>
+
+  <section class="ct">
+    <h2 class="but fx">Ngày chung vui</h2>
+    <div class="truc">
+      <div class="le fx"><b>08:00</b><h3>Lễ vu quy</h3><p>Tư gia nhà gái<br>12 Lạch Tray, Hải Phòng</p><a href="#">Xem đường đi</a></div>
+      <div class="le fx"><b>11:00</b><h3>Lễ thành hôn</h3><p>Nhà hàng Hoa Sen<br>25 Trần Phú, Hải Phòng</p><a href="#">Xem đường đi</a></div>
+      <div class="le fx"><b>11:30</b><h3>Tiệc cưới</h3><p>Sảnh Hoa Sen, tầng 2<br>25 Trần Phú, Hải Phòng</p><a href="#">Xem đường đi</a></div>
+    </div>
+  </section>
+
+  <section class="anh">
+    <h2 class="but fx">Ảnh cưới</h2>
+    <figure class="n"><img data-a="ngang" alt=""></figure>
+    <figure><img data-a="tran" alt=""></figure>
+    <figure class="d"><img data-a="om" alt=""></figure>
+  </section>
+
+  <section class="chuc">
+    <h2 class="but fx">Lời chúc</h2>
+    <blockquote class="fx"><p>Chúc hai bạn trăm năm hạnh phúc.</p><cite>Minh Anh</cite></blockquote>
+    <blockquote class="fx"><p>Mong ngày gặp hai bạn ở Hải Phòng.</p><cite>Gia đình cô Lan</cite></blockquote>
+  </section>
+
+  <section class="ket">
+    <h2 class="fx"><i>Hẹn gặp bạn</i>ngày 20 tháng 11</h2>
+    <div class="nut fx"><button class="btn">Xác nhận tham dự</button><button class="btn o">Gửi mừng cưới</button></div>
+  </section>
+  <section class="cuoi"><figure><img data-a="bia" alt=""></figure></section>
+  <p class="ky">Thiệp do An Nhiên Studio thực hiện</p>
+</main>
+
+<div class="thu" role="group" aria-label="Thử với kiểu ảnh"><button data-set="vay">Váy cưới</button><button data-set="ao-dai">Áo dài đỏ</button><button data-set="sen">Đầm sen</button><button data-set="bien">Ngoài biển</button></div>
+
+<script>
+const $$ = (q) => [...document.querySelectorAll(q)];
+function show(set) {
+  $$("[data-a]").forEach((i) => (i.src = `assets/common/${set}-${i.dataset.a}.webp`));
+  $$("[data-set]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === set));
+}
+$$("[data-set]").forEach((b) => (b.onclick = () => show(b.dataset.set)));
+show(new URLSearchParams(location.search).get("anh") || "vay");
+
+const DAY = new Date("2027-11-20T11:00:00+07:00");
+const tick = () => {
+  const s = Math.max(0, Math.floor((DAY - Date.now()) / 1000));
+  [["d", s / 86400], ["h", (s / 3600) % 24], ["p", (s / 60) % 60], ["s", s % 60]].forEach(([id, v]) => (document.getElementById(id).textContent = Math.floor(v)));
+};
+tick(); setInterval(tick, 1000);
+
+const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Thiep cuoi//VI", "BEGIN:VEVENT", "UID:mau-nhung-den", "DTSTAMP:20270101T000000Z", "DTSTART:20271120T040000Z", "DTEND:20271120T070000Z", "SUMMARY:Đám cưới Thu Hà và Đức Minh", "LOCATION:Nhà hàng Hoa Sen\\, 25 Trần Phú\\, Hải Phòng", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+document.getElementById("lich").href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("song");
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.18 });
+  $$("figure,.fx").forEach((e) => io.observe(e));
+  const line = document.querySelector(".truc");
+  const draw = () => {
+    const r = line.getBoundingClientRect(), y = innerHeight * 0.62;
+    line.style.setProperty("--l", Math.min(1, Math.max(0, (y - r.top) / r.height)));
+    $$(".le").forEach((e) => e.classList.toggle("toi", e.getBoundingClientRect().top + 20 < y));
+  };
+  addEventListener("scroll", draw, { passive: true }); draw();
+} else $$(".le").forEach((e) => e.classList.add("toi"));
+</script>
+</body>
+</html>

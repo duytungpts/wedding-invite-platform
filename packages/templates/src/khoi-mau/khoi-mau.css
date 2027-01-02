@@ -1,0 +1,30 @@
+/* Mẫu Khối màu, bản 1. Chuyển từ docs/UI-UX/ban-mau/thiep.css đã duyệt. */
+.k .s{font-family:"Noto Serif Display",Georgia,serif;font-weight:400;line-height:1.08}
+.k .open{position:relative;height:var(--vh);min-height:620px;max-height:900px;display:grid;grid-template-rows:1fr auto}
+.k .open .bk{position:absolute;left:0;top:0;bottom:0;width:36%;background:var(--c);animation:down 1.2s .1s cubic-bezier(.6,0,.2,1) both}@keyframes down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.k .open .ng{position:absolute;left:20px;top:26px;color:#fff;font-size:62px;line-height:.98;animation:fade 1s 1s both}.k .open .ng small{display:block;font:500 14px/1.5 var(--sans);margin-top:12px}
+@keyframes fade{from{opacity:0}}
+.k .open figure{position:relative;margin:58px 0 0 27%;min-height:0;animation:down 1.2s .55s cubic-bezier(.6,0,.2,1) both}
+.k .open figure>*{position:absolute;inset:0}
+.k .open .nm{position:relative;margin-left:27%;background:#fff;padding:20px 16px 26px 20px;animation:fade 1s 1.4s both}
+.k .open h1{color:var(--c);font-weight:400}.k .open h1 span{display:block}.k .open h1 i{font-style:normal;font-size:.56em;margin-right:7px}
+.k .inv{padding:76px 24px 66px}.k .inv p{max-width:310px;white-space:pre-line}.k .inv .s{font-size:38px;margin-bottom:18px}
+.k .fam{display:grid;grid-template-columns:1fr 1fr;background:var(--c);color:#fff}.k .fam div{padding:34px 16px 38px 24px}.k .fam div+div{border-left:1px solid rgba(255,255,255,.35);padding-left:20px}.k .fam h3{font-size:27px;font-weight:400;margin-bottom:10px}
+.k .who{position:relative;padding:66px 0 0}.k .who figure{width:68%;aspect-ratio:3/4}.k .who figure>div{height:100%}.k .who .r{margin-left:auto}
+.k .who:before{content:"";position:absolute;background:var(--p);width:62%;height:78%;top:120px;right:0}.k .who.b:before{right:auto;left:0}
+.k .who figure,.k .who .t{position:relative}.k .who .t{padding:14px 24px 0;font-size:32px;color:var(--c)}.k .who .t small{display:block;font:400 15px/1.6 var(--sans);color:var(--k)}.k .who.b .t{margin-left:32%;padding-left:0}
+.k .date{margin-top:80px;background:var(--p);padding:54px 24px 60px;position:relative;overflow:hidden}
+.k .date .so{font-size:270px;line-height:.86;color:var(--c);letter-spacing:-.05em;margin-left:-8px;font-weight:300}
+.k .date .h{font-size:34px;margin:18px 0 6px}.k .cal{margin-top:34px;gap:2px 0}.k .cal span{height:42px;display:grid;place-items:center}.k .cal .x{background:var(--c);color:#fff;font-weight:600}
+.k .ev{padding:34px 24px 0}.k .ev h3{font-size:30px;font-weight:400;color:var(--c);margin-bottom:6px}.k .evs{padding:38px 0 26px}
+.k .alb{padding:44px 0 60px;display:grid;gap:12px}.k figcaption{font-size:14px;padding:7px 0 4px}
+.k .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.k .row .P>div{aspect-ratio:3/4}.k .row .L>div{aspect-ratio:4/3}.k .row .L{grid-column:1/-1}
+.k .row:nth-child(odd){margin-right:24px}.k .row:nth-child(even){margin-left:24px}
+.k .row.one .P{grid-column:1/-1;width:76%}.k .row.one:nth-child(even) .P{margin-left:auto}
+.k .row .P+.P{margin-top:56px}.k .row.PPL .L{margin-top:0}
+.k .wl{background:var(--p);padding:54px 24px}.k .wl h2{font-size:36px;color:var(--c);margin-bottom:8px}.k .wl p{padding:16px 0}
+.k .bye{background:var(--c);color:#fff;padding:70px 24px 60px}.k .bye .s{font-size:44px;margin-bottom:22px}.k .bye .btn{background:#fff;color:var(--c);border-color:#fff}.k .bye .btn.o{background:transparent;color:#fff}
+.k .st{background:var(--c);color:#fff;text-align:left;padding-top:0}
+.k .w>div{overflow:hidden}.live .k .w img{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1)}.live .k .w.r img{clip-path:inset(0 0 0 100%)}.live .k .w.in img{clip-path:inset(0)}
+.live .k .who:before{translate:calc(var(--q,0)*-70px) calc(var(--q,0)*50px)}.live .k .who.b:before{translate:calc(var(--q,0)*70px) calc(var(--q,0)*50px)}
+.live .k .so{translate:calc(var(--q,0)*110px) 0}

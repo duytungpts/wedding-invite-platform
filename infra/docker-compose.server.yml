@@ -1,0 +1,43 @@
+# Phần dùng chung của cả máy chủ: một cổng vào, một PostgreSQL. Chạy một lần:
+#   docker network create wedding
+#   POSTGRES_PASSWORD=... docker compose -p wedding-server -f infra/docker-compose.server.yml up -d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: wedding-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thieu POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [wedding]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: wedding-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${SITES_DIR:-/srv/wedding/sites}/caddy:/etc/caddy/sites:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [wedding]
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
+
+networks:
+  wedding:
+    external: true

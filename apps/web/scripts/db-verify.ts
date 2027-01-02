@@ -1,18 +1,19 @@
 import postgres from "postgres";
 
-// Kiểm chứng schema: đếm bảng trong DB public, kỳ vọng đủ 10 bảng M1.
+// Kiểm chứng schema: đếm bảng trong DB public, kỳ vọng đủ các bảng của site đại lý.
 const url = process.env.DATABASE_URL ?? "postgres://wedding:wedding@localhost:5433/wedding";
 const EXPECTED = [
   "agency_profile",
   "admin_users",
-  "couples",
   "invitations",
   "guests",
   "guest_responses",
   "view_events",
   "invitation_summary",
   "site_pages",
-  "licenses",
+  "contact_leads",
+  "media_assets",
+  "entitlement_snapshot",
 ];
 
 const sql = postgres(url, { prepare: false });

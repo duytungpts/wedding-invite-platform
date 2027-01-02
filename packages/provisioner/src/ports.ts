@@ -3,7 +3,7 @@ export interface TenantSpec {
   agencyName: string;
   subdomain: string;
   platformDomain: string;
-  plan: "standard" | "pro";
+  plan: "basic" | "pro" | "ultra";
   adminEmail: string;
   mediaQuotaGb: number;
   enabledTemplates: string[];

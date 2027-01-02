@@ -1,0 +1,1 @@
+ALTER TABLE "entitlement_snapshot" ADD COLUMN "owned" jsonb DEFAULT '{}'::jsonb NOT NULL;

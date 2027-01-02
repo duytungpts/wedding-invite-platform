@@ -12,6 +12,12 @@ export interface ContactLead {
   name: string;
   phone: string;
   message: string;
+  templateId: string | null;
+  /** Thiệp mang khách đến. Trống khi khách đến từ website. */
+  sourceInvitationId: string | null;
+  /** Trống ở khách hỏi có từ trước khi có ô đồng ý. */
+  consentText: string | null;
+  consentAt: Date | null;
   createdAt: Date;
 }
 

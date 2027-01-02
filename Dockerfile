@@ -15,7 +15,8 @@ FROM deps AS builder
 COPY packages ./packages
 COPY apps/web ./apps/web
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm --filter web build
+ENV NEXT_OUTPUT_STANDALONE=1
+RUN pnpm --filter web build && pnpm --filter web build:scripts
 
 FROM node:22-alpine AS runner
 WORKDIR /app
@@ -24,13 +25,16 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
+# Chữ trên ảnh chia sẻ cần có font trong máy chủ
+RUN apk add --no-cache fontconfig ttf-dejavu
+
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/static ./apps/web/.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/public ./apps/web/public
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/src/db/migrations ./apps/web/src/db/migrations
-COPY --chown=nextjs:nodejs infra/scripts/migrate-prod.mjs ./infra/scripts/migrate-prod.mjs
+COPY --from=builder --chown=nextjs:nodejs /app/apps/web/dist-scripts ./apps/web/scripts
 COPY --chown=nextjs:nodejs infra/docker-entrypoint.sh ./infra/docker-entrypoint.sh
 RUN chmod +x ./infra/docker-entrypoint.sh
 

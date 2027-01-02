@@ -1,0 +1,61 @@
+/* Mẫu Một nét, bản 1. Chuyển từ docs/UI-UX/ban-mau đã duyệt. */
+/* --u là 1/390 bề rộng khung. Khoảng cách co theo khung để nét vẽ luôn khớp, cỡ chữ giữ nguyên. */
+.n{--u:calc(min(100vw,430px)/390);position:relative;padding-bottom:26px}
+.n .h{font-family:"Imperial Script",cursive;font-weight:400;line-height:1;color:var(--c)}
+.n svg{position:absolute;left:0;top:0;width:100%;overflow:visible;z-index:0;pointer-events:none}
+.n path{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.n figure,.n .tx,.n .ev{position:relative;z-index:1}
+.n .cover,.n .fb,.n .fg,.n .row figure>div{overflow:hidden}
+.n .tip{fill:var(--c);stroke:none}
+.n .top{padding:44px 26px 0}.n .top>p{text-align:center;margin-bottom:26px}
+.n .top h1{display:block}.n .top h1+h1{text-align:right;margin-top:14px}
+.n .wr>u{display:block;text-decoration:none}.live .n .wr>u{clip-path:inset(-20px 100% -30px -20px);transition:clip-path 2s .15s cubic-bezier(.4,0,.4,1)}.live .n .wr+.wr>u{transition-delay:.9s}.live .n .wr.in>u{clip-path:inset(-20px -30px -30px -20px)}
+.n .cover{margin:calc(var(--u)*62) calc(var(--u)*60) 0;height:calc(var(--u)*360)}
+.n .msg{margin:calc(var(--u)*160) calc(var(--u)*34) 0 calc(var(--u)*40);text-align:center;white-space:pre-line}.n .msg .h{font-size:44px;margin-bottom:10px;white-space:normal}
+.n .pr{display:grid;grid-template-columns:calc(var(--u)*165) minmax(0,1fr);column-gap:calc(var(--u)*16);margin:calc(var(--u)*52) calc(var(--u)*26) 0 calc(var(--u)*34);font-size:14px}
+.n .pr .h{margin-bottom:6px}.n .pr .fb{height:calc(var(--u)*220)}.n .pr .tb{padding-bottom:62px}.n .pr .tb.full{padding:0;grid-column:1/-1}
+.n .pr .ring{height:calc(var(--u)*100);margin-top:calc(var(--u)*36)}.n .pr .fg{height:calc(var(--u)*232);margin-top:calc(var(--u)*-52)}.n .pr .tg{grid-column:1/-1;text-align:right;padding:calc(var(--u)*14) 0 0 calc(var(--u)*60)}.n .pr .tg.nofig{grid-column:2;padding:34px 0 0;text-align:right;min-height:186px}
+.n .gap{height:calc(var(--u)*84)}
+.n .dt{margin:0 calc(var(--u)*40)}.n .dt .h{font-size:54px;margin-bottom:8px}.n .cal{margin:calc(var(--u)*30) calc(var(--u)*40) 0;font-size:16px}.n .cal span{height:46px;display:grid;place-items:center}.n .cal .x{color:var(--c);font-weight:600}
+.n .ev{margin:calc(var(--u)*26) calc(var(--u)*40) 0}.n .ev .h{font-size:40px;margin-bottom:6px}
+.n .row{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*16);margin:0 calc(var(--u)*28);align-items:start}.n .row .P>div{aspect-ratio:3/4}.n .row .L>div{aspect-ratio:4/3}.n .row .L{grid-column:1/-1}.n .row.one .P{grid-column:1/-1;width:75%;margin:0 auto}.n .row .P+.P{margin-top:56px}
+.n figcaption{font-size:14px;padding:6px 0 0;text-align:center}
+.n .house{height:calc(var(--u)*170)}.n .end{text-align:center;margin:0 calc(var(--u)*26)}.n .end .h{font-size:50px;margin-bottom:22px}.n .end .btn{border-radius:99px}.n .acts{justify-content:center}
+.n .wl{margin:0 calc(var(--u)*40);text-align:center}.n .wl .h{font-size:44px}.n .wl p{padding-top:16px}
+.n .st{margin-top:16px}
+
+.n .top>p:first-child{padding-inline:34px}
+/* Trái tim rơi chậm phía sau, thay cho giấy màu của các mẫu khác */
+#card:has(.n) .fall.paper{display:none}
+.n .hearts{display:none}
+.live .n .hearts{display:block;position:sticky;top:0;height:0;z-index:0;pointer-events:none}
+.n .hearts div{position:absolute;left:0;right:0;top:0;height:var(--vh);overflow:hidden}
+.n .hearts i{position:absolute;top:-30px;left:var(--x);width:var(--w);height:var(--w);opacity:.4;color:var(--c);animation:fall var(--t) var(--dl) linear infinite}
+.n .hearts b{display:block;width:100%;height:100%;animation:sway 3.4s var(--dl) ease-in-out infinite alternate}
+.n .hearts svg{position:static;display:block;height:100%}
+
+/* Máy tính: --u là 1/1200 bề rộng khung. Chữ và ảnh nằm trong khoảng 90 đến 1110, hai mép chừa cho nét vẽ. */
+@media(min-width:900px){
+.n{--u:calc(min(100vw,1200px)/1200);width:calc(var(--u)*1200);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;align-items:start}
+.n>*{grid-column:1/-1;min-width:0}.n path{stroke-width:3}
+.live .n .hearts{position:fixed;left:0;right:0}
+.n .top{grid-area:1/2;padding:calc(var(--u)*110) calc(var(--u)*80) 0 calc(var(--u)*50)}.n .top>p,.n .top>p:first-child{text-align:left;padding:0;font-size:20px;margin-bottom:30px}
+.n .top h1+h1{margin-top:20px}
+.n .cover{grid-area:1/1/3/2;width:calc(var(--u)*480);height:calc(var(--u)*640);margin:calc(var(--u)*100) 0 calc(var(--u)*330) calc(var(--u)*90)}
+.n .msg{grid-area:2/2;margin:calc(var(--u)*70) calc(var(--u)*80) calc(var(--u)*120) calc(var(--u)*50);text-align:left;font-size:20px;line-height:1.75}.n .msg .h{font-size:76px;margin-bottom:18px}
+.n .pr{grid-template-columns:calc(var(--u)*320) 1fr calc(var(--u)*320);column-gap:0;margin:0 calc(var(--u)*90);font-size:18px;text-align:center}
+.n .pr .fb,.n .pr .fg{height:calc(var(--u)*427);margin:0}.n .pr .fb{grid-area:1/1}.n .pr .fg{grid-area:1/3}
+.n .pr .ring{grid-area:1/2;align-self:center;height:calc(var(--u)*200);margin:0}
+.n .pr :is(.tb,.tb.full){grid-area:2/1;padding:26px 0 0}.n .pr :is(.tg,.tg.nofig){grid-area:2/3;padding:26px 0 0;text-align:center;min-height:0}
+.n .pr .h{margin-bottom:10px}
+.n .gap{height:calc(var(--u)*290)}
+.n .dt{grid-column:2;margin:0 calc(var(--u)*90) 0 calc(var(--u)*70);font-size:20px}.n .dt .h{font-size:min(74px,6vw);margin-bottom:14px}
+.n .dt+.tx{grid-column:1;grid-row-end:span 4}.n .cal{margin:0 calc(var(--u)*10) 0 calc(var(--u)*90);font-size:20px}.n .cal b{font-size:16px}.n .cal span{height:calc(var(--u)*68)}
+.n .ev{grid-column:2;margin:38px calc(var(--u)*90) 0 calc(var(--u)*70);font-size:18px}.n .ev .h{font-size:60px;margin-bottom:10px}
+.n:not(:has(.dt)) .ev{grid-column:1/-1;text-align:center}
+.n .row{grid-template-columns:repeat(2,calc(var(--u)*440));justify-content:center;gap:calc(var(--u)*50);margin:0}.n .row .P+.P{margin-top:calc(var(--u)*120)}
+.n .row .L{width:calc(var(--u)*930)}.n .row.one .P{width:calc(var(--u)*500)}
+.n figcaption{font-size:16px}
+.n .wl{margin:0 calc(var(--u)*90);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 50px;font-size:18px}.n .wl .h{grid-column:1/-1;font-size:76px}
+.n .house{height:calc(var(--u)*275)}.n .end .h{font-size:92px;margin-bottom:30px}
+}

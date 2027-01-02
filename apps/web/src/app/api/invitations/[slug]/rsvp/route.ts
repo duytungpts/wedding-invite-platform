@@ -1,14 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { NotFoundError, PolicyBlockedError, SubmitRsvp } from "@wedding/core";
+import { SubmitRsvp } from "@wedding/core";
 import { getContainer } from "@web/composition";
+import { failure } from "@web/lib/api";
 import { hashIp } from "@web/lib/ip";
 
 const BodySchema = z.object({
-  senderName: z.string().min(1).max(80),
+  senderName: z.string().trim().min(1).max(80),
   attending: z.boolean(),
   partySize: z.number().int().min(0).max(10),
-  guestToken: z.string().nullable().optional(),
+  guestKey: z.string().max(40).nullable().default(null),
 });
 
 export async function POST(request: Request, { params }: { params: Promise<{ slug: string }> }) {
@@ -17,38 +18,16 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
   if (!parsed.success) {
     return NextResponse.json({ error: "Dữ liệu không hợp lệ" }, { status: 400 });
   }
-  const container = getContainer();
-  const submit = new SubmitRsvp({
-    responses: container.guestResponses,
-    invitations: container.invitations,
-    limiter: container.limiter,
-    summary: container.summary,
-    clock: container.clock,
-    makeId: () => crypto.randomUUID(),
-    guestSecret: container.guestSecret,
-    license: container.license,
-  });
+  const c = getContainer();
   try {
-    await submit.execute({
+    await new SubmitRsvp({ ...c, responses: c.guestResponses, makeId: () => crypto.randomUUID() }).execute({
       slug,
-      agencyId: container.agencyId,
-      guestToken: parsed.data.guestToken ?? null,
-      senderName: parsed.data.senderName,
-      attending: parsed.data.attending,
-      partySize: parsed.data.partySize,
+      agencyId: c.agencyId,
       ipHash: hashIp(request),
+      ...parsed.data,
     });
     return NextResponse.json({ ok: true });
   } catch (err) {
-    if (err instanceof NotFoundError) {
-      return NextResponse.json({ error: err.message }, { status: 404 });
-    }
-    if (err instanceof PolicyBlockedError) {
-      return NextResponse.json({ error: err.message }, { status: 403 });
-    }
-    if (err instanceof Error && err.name === "RateLimitError") {
-      return NextResponse.json({ error: err.message }, { status: 429 });
-    }
-    throw err;
+    return failure(err);
   }
 }

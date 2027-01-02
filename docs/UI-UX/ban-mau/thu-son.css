@@ -1,0 +1,66 @@
+/* Mẫu Thư son: hai cánh cửa mang chữ Song Hỷ mở ra ở đầu thiệp, hai nửa chữ khép lại ở cuối thiệp */
+.ts .s{font-family:Ephesis,cursive;font-weight:400;line-height:1.08}
+.ts svg{display:block;width:100%}
+.ts .op{min-height:var(--vh);background:var(--c);color:#fff;text-align:center;display:grid;grid-template:auto auto auto/minmax(0,1fr);align-content:center;gap:22px;padding:22px 20px 34px}
+.ts .op>p{padding-inline:40px;font-size:15px}
+.ts .op>p b{display:block;font-weight:600;font-size:19px;line-height:1.35}
+.ts .cua{position:relative;margin:0 auto;width:min(82%,calc((max(var(--vh),540px) - 300px)*.75));aspect-ratio:3/4;overflow:hidden;background:var(--p);border-radius:50% 50% 0 0/25% 25% 0 0}
+.ts .canh{position:absolute;top:0;bottom:0;width:50.2%;background:var(--p);color:var(--c);overflow:hidden;display:grid;align-items:center;left:0;translate:-101% 0}
+.ts .canh+.canh{left:auto;right:0;translate:101% 0;border-left:1px solid var(--m)}
+.ts .canh svg{width:120%;margin-left:40%}
+.ts .canh+.canh svg{margin-left:-60%}
+.live .ts .canh{animation:mo-t 1.7s 1.1s cubic-bezier(.7,0,.2,1) both}
+.live .ts .canh+.canh{animation-name:mo-p}
+@keyframes mo-t{from{translate:0 0}}
+@keyframes mo-p{from{translate:0 0}}
+.live .ts .cua figure{animation:lui 2.6s 1.1s cubic-bezier(.3,0,.2,1) both}
+.ts .cua figure{height:100%}
+@keyframes lui{from{scale:1.14}}
+.ts .op h1{line-height:1}
+.ts .op i{display:block;font:400 15px/1.7 "Be Vietnam Pro"}
+
+.ts .inv{padding:76px 28px 70px;text-align:center}
+.ts .hy{width:96px;margin:0 auto 26px;color:var(--c)}
+.ts .hy path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--t,1))}
+.ts .inv p{white-space:pre-line;font-size:18px;max-width:330px;margin:0 auto}
+.ts .fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 20px 78px;text-align:center;font-size:15px}
+.ts .fam figure{aspect-ratio:3/4;overflow:hidden;border-radius:50% 50% 0 0/25% 25% 0 0;margin-bottom:16px}
+.ts .fam h2{color:var(--c);margin-bottom:6px}
+
+.ts .date{background:var(--c);color:#fff;text-align:center;padding:66px 24px 70px}
+.ts .ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;margin:18px 0 16px}
+.ts .ba span{border-block:1px solid rgba(255,255,255,.55);padding:9px 0;white-space:nowrap;font-size:min(16px,4vw)}
+.ts .ba .so{font:400 min(132px,34vw)/.95 "Noto Serif Display",serif}
+.ts .date h2{font-size:44px}
+.ts .date .cal{margin-top:36px}
+.ts .cal b{opacity:.9}
+.ts .cal span{height:42px;display:grid;place-items:center}
+.ts .cal .x{background:#fff;color:var(--c);font-weight:600;border-radius:50%;width:42px;margin:auto}
+
+.ts .evs{padding:70px 24px;display:grid;gap:40px;text-align:center}
+.ts .ev h3{font-size:40px;color:var(--c);margin-bottom:8px}
+.ts .ev+.ev{border-top:1px solid var(--m);padding-top:38px}
+
+.ts .alb{background:var(--p);padding:56px 20px;display:grid;gap:16px}
+.ts .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ts .row .P>div,.ts .row .L>div{overflow:hidden}
+.ts .row .P>div{aspect-ratio:3/4;border-radius:50% 50% 0 0/25% 25% 0 0}
+.ts .row .L>div{aspect-ratio:4/3}
+.ts .row .L{grid-column:1/-1}
+.ts .row.one .P{grid-column:1/-1;width:74%;margin:0 auto}
+.ts figcaption{font-size:14px;text-align:center;padding-top:7px}
+
+.ts .wl{padding:70px 28px 60px;text-align:center}
+.ts .wl h2{font-size:44px;color:var(--c)}
+.ts .wl p{padding-top:18px}
+.ts .bye{background:var(--c);color:#fff;text-align:center;padding:74px 24px 40px;overflow:hidden}
+.ts .khep{display:flex;justify-content:center;margin-bottom:30px}
+.ts .khep span{width:75px;overflow:hidden;translate:calc((1 - var(--t,1))*-130px) 0}
+.ts .khep span+span{translate:calc((1 - var(--t,1))*130px) 0}
+.ts .khep svg{width:150px}
+.ts .khep span+span svg{margin-left:-75px}
+.ts .bye h2{font-size:42px;margin-bottom:26px}
+.ts .acts{justify-content:center}
+.ts .bye .btn{background:#fff;color:var(--c);border-color:#fff}
+.ts .bye .btn.o{background:transparent;color:#fff}
+.ts .st{padding:44px 0 0}

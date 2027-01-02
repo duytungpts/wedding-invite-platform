@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ContentError } from "./content.schema";
 
 export const SITE_PAGE_KEYS = ["home", "templates", "couples", "pricing", "contact"] as const;
 export type SitePageKey = (typeof SITE_PAGE_KEYS)[number];
@@ -11,15 +12,20 @@ export const SITE_PAGE_LABELS: Record<SitePageKey, string> = {
   contact: "Liên hệ",
 };
 
+export const MAX_SECTIONS = 4;
+
 export const SitePageSectionSchema = z.object({
-  heading: z.string().min(1),
-  body: z.string(),
+  heading: z.string().trim().max(120),
+  body: z.string().trim().max(1000),
 });
 
 export const SitePageContentSchema = z.object({
-  heroTitle: z.string().min(1),
-  heroSubtitle: z.string(),
-  sections: z.array(SitePageSectionSchema),
+  heroTitle: z.string().trim().min(1).max(160),
+  heroSubtitle: z.string().trim().max(400),
+  sections: z
+    .array(SitePageSectionSchema)
+    .max(MAX_SECTIONS)
+    .transform((list) => list.filter((s) => s.heading || s.body)),
 });
 
 export type SitePageSection = z.infer<typeof SitePageSectionSchema>;
@@ -30,51 +36,42 @@ export function isSitePageKey(raw: string): raw is SitePageKey {
 }
 
 export function parseSitePageContent(raw: unknown): SitePageContent {
-  return SitePageContentSchema.parse(raw);
+  const r = SitePageContentSchema.safeParse(raw);
+  if (!r.success) throw new ContentError(r.error.issues[0]!.path.join("."));
+  return r.data;
 }
 
 export const DEFAULT_SITE_PAGES: Record<SitePageKey, SitePageContent> = {
   home: {
-    heroTitle: "Thiệp cưới điện tử tinh tế cho ngày trọng đại",
-    heroSubtitle: "Thiết kế hiện đại, gửi mời nhanh qua Zalo/Facebook, quản lý RSVP & lời chúc trọn gói.",
+    heroTitle: "Thiệp cưới online của riêng hai bạn",
+    heroSubtitle: "Khách bấm link là thấy ảnh cưới, ngày giờ, đường đi và trả lời có đến được không. Hai bạn chọn mẫu, phần còn lại studio làm.",
     sections: [
-      {
-        heading: "Trải nghiệm di động mượt mà",
-        body: "Mỗi tấm thiệp được tối ưu cho điện thoại với hiệu ứng mượt, ảnh sắc nét và nhạc nền dịu êm.",
-      },
-      {
-        heading: "Cá nhân hóa từng khách mời",
-        body: "Tạo link mời riêng mang tên từng khách, theo dõi xác nhận tham dự và lời chúc theo thời gian thực.",
-      },
+      { heading: "Gửi ảnh và thông tin", body: "Hai bạn gửi ảnh cưới, tên hai bên, ngày giờ và địa điểm." },
+      { heading: "Soát thiệp", body: "Studio gửi link xem thử. Hai bạn đọc kỹ tên, ngày giờ rồi báo chỗ cần sửa." },
+      { heading: "Mời khách", body: "Hai bạn nhận một link, gửi chung cho mọi người qua Zalo, Messenger hay tin nhắn. Muốn mời đích danh thì có link riêng." },
     ],
   },
   templates: {
-    heroTitle: "Bộ sưu tập mẫu thiệp cưới",
-    heroSubtitle: "Lựa chọn phong cách phù hợp từ Cổ điển, Korea, Tối giản đến Hoàng gia và Thanh lịch Việt Nam.",
+    heroTitle: "Mẫu thiệp cưới",
+    heroSubtitle: "Mẫu nào cũng hợp với mọi kiểu ảnh cưới, màu thiệp lấy theo ảnh của hai bạn.",
     sections: [],
   },
   couples: {
-    heroTitle: "Các cặp đôi tiêu biểu",
-    heroSubtitle: "Những tấm thiệp đã được hoàn thiện và chia sẻ cùng bạn bè, người thân.",
+    heroTitle: "Những cặp đôi đã làm thiệp",
+    heroSubtitle: "Hình ảnh được giới thiệu khi cặp đôi đồng ý.",
     sections: [],
   },
   pricing: {
-    heroTitle: "Bảng giá dịch vụ thiệp cưới",
-    heroSubtitle: "Minh bạch, trọn gói từ khâu dựng nội dung đến ngày diễn ra lễ cưới.",
+    heroTitle: "Bảng giá",
+    heroSubtitle: "Studio tư vấn gói phù hợp với ngày cưới và số khách của hai bạn.",
     sections: [
-      {
-        heading: "Gói Tiêu Chuẩn — 490.000đ",
-        body: "Chọn mẫu có sẵn, đầy đủ RSVP, sổ lời chúc, bản đồ và link mời cá nhân hóa.",
-      },
-      {
-        heading: "Gói Cao Cấp — 890.000đ",
-        body: "Toàn bộ tính năng Tiêu Chuẩn + album ảnh chất lượng cao, nhạc nền, link cặp đôi tự chỉnh sửa nội dung.",
-      },
+      { heading: "Thiệp online", body: "Liên hệ để nhận báo giá.\nMột mẫu thiệp, một link gửi cho mọi người." },
+      { heading: "Chụp ảnh và thiệp", body: "Liên hệ để nhận báo giá.\nThiệp dùng ngay bộ ảnh vừa chụp." },
     ],
   },
   contact: {
-    heroTitle: "Liên hệ tư vấn",
-    heroSubtitle: "Để lại số điện thoại và yêu cầu, studio sẽ liên hệ lại trong vòng 30 phút.",
+    heroTitle: "Nhờ studio làm thiệp",
+    heroSubtitle: "Để lại số điện thoại, studio sẽ gọi lại để nhận thông tin và ảnh cưới.",
     sections: [],
   },
 };

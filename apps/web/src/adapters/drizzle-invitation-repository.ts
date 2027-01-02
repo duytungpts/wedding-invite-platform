@@ -1,212 +1,130 @@
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq, sql, type SQL } from "drizzle-orm";
 import type { Db } from "../db/client";
+import { invitations } from "../db/schema";
 import {
-  couples,
-  guests as guestsTable,
-  invitations,
-} from "../db/schema";
-import {
-  Couple,
-  EventInfo,
-  Guest,
-  Invitation,
-  parseInvitationConfig,
-  Slug,
-  WeddingDate,
+  statusOf,
   type AgencyId,
+  type Invitation,
   type InvitationAdminRow,
+  type InvitationContent,
   type InvitationRepository,
-  type ShowcaseInvitationRow,
+  type PublishedCard,
+  type ShowcaseRow,
 } from "@wedding/core";
 
-type EventJson = { label: string; datetime: string; location: string };
+type Row = typeof invitations.$inferSelect;
+
+const toEntity = (r: Row): Invitation => ({
+  id: r.id,
+  agencyId: r.agencyId,
+  slug: r.slug,
+  templateKey: r.templateKey,
+  draft: r.draft,
+  revision: r.revision,
+  published: r.published,
+  publishedAt: r.publishedAt,
+  review: r.reviewToken && r.reviewExpiresAt ? { token: r.reviewToken, expiresAt: r.reviewExpiresAt } : null,
+});
+
+export const coupleNames = (c: InvitationContent) => `${c.couple.bride.name || "Cô dâu"} và ${c.couple.groom.name || "Chú rể"}`;
 
 export class DrizzleInvitationRepository implements InvitationRepository {
   constructor(private readonly db: Db) {}
 
-  async bySlug(slug: string, agencyId: AgencyId): Promise<Invitation | null> {
-    const rows = await this.db.select().from(invitations).where(and(eq(invitations.slug, slug), eq(invitations.agencyId, agencyId))).limit(1);
-    const row = rows[0];
-    if (!row) return null;
-    return this.hydrate(row.id, row);
+  private async one(agencyId: AgencyId, where: SQL): Promise<Invitation | null> {
+    const rows = await this.db.select().from(invitations).where(and(eq(invitations.agencyId, agencyId), where)).limit(1);
+    return rows[0] ? toEntity(rows[0]) : null;
   }
 
-  async byId(id: string, agencyId: AgencyId): Promise<Invitation | null> {
-    const rows = await this.db.select().from(invitations).where(and(eq(invitations.id, id), eq(invitations.agencyId, agencyId))).limit(1);
-    const row = rows[0];
-    if (!row) return null;
-    return this.hydrate(id, row);
+  bySlug(slug: string, agencyId: AgencyId): Promise<Invitation | null> {
+    return this.one(agencyId, eq(invitations.slug, slug));
   }
 
-  async save(inv: Invitation): Promise<void> {
-    const eventsJson: EventJson[] = inv.events.map((e) => ({
-      label: e.fields.label,
-      datetime: e.fields.datetime.toISOString(),
-      location: e.fields.location,
-    }));
-    await this.db.transaction(async (tx) => {
-      await tx
-        .insert(couples)
-        .values({
-          id: inv.couple.fields.id,
-          agencyId: inv.agencyId,
-          brideName: inv.couple.brideName,
-          groomName: inv.couple.groomName,
-          weddingDate: inv.couple.weddingDate.valueOf(),
-          contact: inv.couple.fields.contact ?? null,
-          events: eventsJson,
-        })
-        .onConflictDoUpdate({
-          target: couples.id,
-          set: {
-            brideName: inv.couple.brideName,
-            groomName: inv.couple.groomName,
-            weddingDate: inv.couple.weddingDate.valueOf(),
-            contact: inv.couple.fields.contact ?? null,
-            events: eventsJson,
-          },
-        });
+  byId(id: string, agencyId: AgencyId): Promise<Invitation | null> {
+    return this.one(agencyId, eq(invitations.id, id));
+  }
 
-      await tx
-        .insert(invitations)
-        .values({
-          id: inv.id,
-          agencyId: inv.agencyId,
-          coupleId: inv.couple.fields.id,
-          slug: inv.slug.toString(),
-          templateId: inv.templateId,
-          config: inv.config,
-          status: inv.status,
-          showcase: inv.showcase,
-          publishedAt: inv.publishedAt,
-        })
-        .onConflictDoUpdate({
-          target: invitations.id,
-          set: {
-            slug: inv.slug.toString(),
-            templateId: inv.templateId,
-            config: inv.config,
-            status: inv.status,
-            showcase: inv.showcase,
-            publishedAt: inv.publishedAt,
-          },
-        });
+  byReviewToken(token: string, agencyId: AgencyId): Promise<Invitation | null> {
+    return this.one(agencyId, eq(invitations.reviewToken, token));
+  }
 
-      await tx.delete(guestsTable).where(eq(guestsTable.invitationId, inv.id));
-      if (inv.guests.length > 0) {
-        await tx.insert(guestsTable).values(
-          inv.guests.map((g) => ({
-            id: g.id,
-            agencyId: inv.agencyId,
-            invitationId: g.invitationId,
-            displayName: g.displayName,
-            sortOrder: g.sortOrder,
-            linkTokenHash: g.linkTokenHash,
-            firstOpenedAt: g.firstOpenedAt,
-          })),
-        );
-      }
+  async slugExists(slug: string, agencyId: AgencyId): Promise<boolean> {
+    return (await this.bySlug(slug, agencyId)) !== null;
+  }
+
+  async create(inv: Invitation): Promise<void> {
+    await this.db.insert(invitations).values({
+      id: inv.id,
+      agencyId: inv.agencyId,
+      slug: inv.slug,
+      templateKey: inv.templateKey,
+      weddingDate: inv.draft.couple.weddingDate,
+      draft: inv.draft,
+      revision: inv.revision,
+      published: inv.published,
+      publishedAt: inv.publishedAt,
+      firstPublishedAt: inv.publishedAt,
+      reviewToken: inv.review?.token ?? null,
+      reviewExpiresAt: inv.review?.expiresAt ?? null,
     });
   }
 
-  async listForAdmin(agencyId: AgencyId): Promise<InvitationAdminRow[]> {
+  async saveDraft(input: { id: string; agencyId: AgencyId; baseRevision: number; templateKey: string; draft: InvitationContent }): Promise<number | null> {
     const rows = await this.db
-      .select({
-        id: invitations.id,
-        slug: invitations.slug,
-        status: invitations.status,
-        weddingDate: couples.weddingDate,
-        brideName: couples.brideName,
-        groomName: couples.groomName,
+      .update(invitations)
+      .set({
+        draft: input.draft,
+        templateKey: input.templateKey,
+        weddingDate: input.draft.couple.weddingDate,
+        revision: sql`${invitations.revision} + 1`,
       })
-      .from(invitations)
-      .innerJoin(couples, eq(couples.id, invitations.coupleId))
-      .where(eq(invitations.agencyId, agencyId));
+      .where(and(eq(invitations.id, input.id), eq(invitations.agencyId, input.agencyId), eq(invitations.revision, input.baseRevision)))
+      .returning({ revision: invitations.revision });
+    return rows[0]?.revision ?? null;
+  }
+
+  async publish(input: { id: string; agencyId: AgencyId; card: PublishedCard; at: Date }): Promise<boolean> {
+    const rows = await this.db
+      .update(invitations)
+      .set({ published: input.card, publishedAt: input.at, firstPublishedAt: sql`coalesce(${invitations.firstPublishedAt}, ${input.at.toISOString()}::timestamptz)` })
+      .where(and(eq(invitations.id, input.id), eq(invitations.agencyId, input.agencyId), eq(invitations.revision, input.card.revision)))
+      .returning({ id: invitations.id });
+    return rows.length > 0;
+  }
+
+  async setReview(id: string, agencyId: AgencyId, review: { token: string; expiresAt: Date }): Promise<void> {
+    await this.db
+      .update(invitations)
+      .set({ reviewToken: review.token, reviewExpiresAt: review.expiresAt })
+      .where(and(eq(invitations.id, id), eq(invitations.agencyId, agencyId)));
+  }
+
+  async listForAdmin(agencyId: AgencyId): Promise<InvitationAdminRow[]> {
+    const rows = await this.db.select().from(invitations).where(eq(invitations.agencyId, agencyId)).orderBy(desc(invitations.createdAt));
     return rows.map((r) => ({
       id: r.id,
       slug: r.slug,
-      coupleNames: `${r.brideName} ${r.groomName}`.trim(),
-      status: r.status === "published" ? "published" : "draft",
+      coupleNames: coupleNames(r.draft),
+      status: statusOf(r),
       weddingDate: r.weddingDate,
     }));
   }
 
-  async listShowcase(agencyId: AgencyId): Promise<ShowcaseInvitationRow[]> {
-    const rows = await this.db
-      .select({
-        id: invitations.id,
-        slug: invitations.slug,
-        templateId: invitations.templateId,
-        config: invitations.config,
-        weddingDate: couples.weddingDate,
-        brideName: couples.brideName,
-        groomName: couples.groomName,
-      })
-      .from(invitations)
-      .innerJoin(couples, eq(couples.id, invitations.coupleId))
-      .where(
-        and(
-          eq(invitations.agencyId, agencyId),
-          eq(invitations.status, "published"),
-          eq(invitations.showcase, true),
-        ),
-      );
-    return rows.map((r) => {
-      const cfg = parseInvitationConfig(r.config);
-      const hero = cfg.sections.find((s) => s.kind === "hero");
-      return {
-        id: r.id,
-        slug: r.slug,
-        brideName: r.brideName,
-        groomName: r.groomName,
-        weddingDate: r.weddingDate,
-        templateId: r.templateId,
-        coverImage: hero && hero.kind === "hero" ? hero.coverImage : "https://placehold.co/1080x1620",
-      };
-    });
+  async setShowcase(id: string, agencyId: AgencyId, on: boolean): Promise<void> {
+    await this.db.update(invitations).set({ showcase: on }).where(and(eq(invitations.id, id), eq(invitations.agencyId, agencyId)));
   }
 
-  async slugExists(slug: string, agencyId: AgencyId): Promise<boolean> {
-    const rows = await this.db
-      .select({ id: invitations.id })
-      .from(invitations)
-      .where(and(eq(invitations.slug, slug), eq(invitations.agencyId, agencyId)))
-      .limit(1);
-    return rows.length > 0;
-  }
-
-  private async hydrate(_id: string, row: typeof invitations.$inferSelect): Promise<Invitation | null> {
-    const coupleRows = await this.db.select().from(couples).where(eq(couples.id, row.coupleId)).limit(1);
-    const c = coupleRows[0];
-    if (!c) return null;
-    const guestRows = await this.db.select().from(guestsTable).where(eq(guestsTable.invitationId, row.id)).orderBy(guestsTable.sortOrder);
-
-    const invitation = Invitation.create({
-      id: row.id,
-      agencyId: row.agencyId,
-      couple: new Couple({
-        id: c.id,
-        agencyId: c.agencyId,
-        brideName: c.brideName,
-        groomName: c.groomName,
-        weddingDate: WeddingDate.from(c.weddingDate),
-        contact: c.contact ?? undefined,
-      }),
-      slug: Slug.from(row.slug),
-      templateId: row.templateId,
-      config: parseInvitationConfig(row.config),
-    });
-    const events = ((c.events ?? []) as EventJson[])
-      .map((e) => EventInfo.from(e.label, e.datetime, e.location));
-    invitation.replaceEvents(events);
-    for (const g of guestRows) {
-      invitation.guests.push(new Guest(g.id, g.invitationId, g.displayName, g.sortOrder, g.linkTokenHash, g.firstOpenedAt));
-    }
-    if (row.status === "published") {
-      invitation.status = "published";
-      invitation.publishedAt = row.publishedAt;
-    }
-    invitation.showcase = row.showcase;
-    return invitation;
+  async listShowcase(agencyId: AgencyId): Promise<ShowcaseRow[]> {
+    const rows = await this.db.select().from(invitations).where(and(eq(invitations.agencyId, agencyId), eq(invitations.showcase, true)));
+    return rows.flatMap((r) =>
+      r.published
+        ? [{
+            id: r.id,
+            coupleNames: coupleNames(r.published.content),
+            weddingDate: r.published.content.couple.weddingDate,
+            coverAssetId: r.published.content.photos.find((p) => p.role === "cover")?.assetId ?? null,
+          }]
+        : [],
+    );
   }
 }

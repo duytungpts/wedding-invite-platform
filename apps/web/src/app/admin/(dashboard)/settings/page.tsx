@@ -1,73 +1,51 @@
-import { TEMPLATE_REGISTRY } from "@wedding/core";
+import { getQuotaBytes } from "@web/adapters/sharp-media-storage";
+import { BrandForm } from "@web/components/admin/brand-form";
 import { getContainer } from "@web/composition";
-import { updateAgencySettingsAction } from "./actions";
 
-export const dynamic = "force-dynamic";
+const GB = 1024 ** 3;
+const PLAN_NAMES: Record<string, string> = { basic: "Basic", pro: "Pro", ultra: "Ultra" };
 
-export default async function AdminSettingsPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | undefined>>;
-}) {
-  const query = await searchParams;
-  const container = getContainer();
-  const profile = await container.agencyProfile.get();
-  const enabledSet = new Set(profile?.enabledTemplates ?? []);
-
+export default async function SettingsPage() {
+  const c = getContainer();
+  const [profile, rights, used] = await Promise.all([c.agencyProfile.get(), c.license.entitlements(), c.mediaStore.totalBytes()]);
+  const quota = rights.quotaBytes ?? getQuotaBytes();
+  // Hạn dùng là thời điểm hết ngày cuối, lùi một chút để ra đúng ngày cuối
+  const lastDay = rights.expiresAt && new Date(rights.expiresAt.getTime() - 1).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric" });
   return (
-    <section>
-      <h1>Cài đặt thương hiệu & gói mẫu thiệp</h1>
-      {query.saved ? <p className="form-ok">Đã lưu cài đặt thương hiệu.</p> : null}
-      {query.error ? <p className="form-error">{query.error}</p> : null}
-
-      <form action={updateAgencySettingsAction} className="form-stack">
-        <label>
-          Tên studio / đại lý
-          <input name="name" required defaultValue={profile?.name ?? "Studio Thiệp Cưới"} />
-        </label>
-
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
-          <label>
-            Màu chính (hex #rrggbb)
-            <input name="primaryColor" required defaultValue={profile?.brand.primary ?? "#a63d5f"} />
-          </label>
-          <label>
-            Màu phụ (hex #rrggbb)
-            <input name="secondaryColor" required defaultValue={profile?.brand.secondary ?? "#221b1e"} />
-          </label>
+    <div className="adm cai">
+      <h1 style={{ marginBottom: 24 }}>Cài đặt</h1>
+      <BrandForm name={profile.name} color={profile.brand.primary} logo={profile.logoKey && `/media/${profile.logoKey}`} contact={profile.contact} />
+      <section className="sec">
+        <div>
+          <h2>Gói đang dùng</h2>
+          <p className="muted small">Muốn đổi gói hoặc gia hạn, liên hệ nền tảng.</p>
         </div>
-
-        <label>
-          Tên miền (subdomain hoặc custom domain)
-          <input name="domain" placeholder="studio.thiepcuoi.vn" defaultValue={profile?.domain ?? ""} />
-        </label>
-
-        <fieldset style={{ border: "1px solid #e5e5e5", borderRadius: 8, padding: "1rem" }}>
-          <legend style={{ fontWeight: 600, padding: "0 0.4rem" }}>
-            Mẫu thiệp được bật ({enabledSet.size}/{TEMPLATE_REGISTRY.length})
-          </legend>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "0.5rem" }}>
-            {TEMPLATE_REGISTRY.map((tpl) => (
-              <label
-                key={tpl.id}
-                style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: "0.5rem" }}
-              >
-                <input
-                  type="checkbox"
-                  name="enabledTemplates"
-                  value={tpl.id}
-                  defaultChecked={enabledSet.has(tpl.id)}
-                />
-                <span>
-                  {tpl.name} <small style={{ opacity: 0.65 }}>({tpl.id})</small>
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <button type="submit">Lưu cài đặt</button>
-      </form>
-    </section>
+        <div>
+        <table>
+          <tbody>
+            {rights.plan && (
+              <tr>
+                <td>Gói</td>
+                <td>{PLAN_NAMES[rights.plan] ?? rights.plan}</td>
+              </tr>
+            )}
+            {lastDay && (
+              <tr>
+                <td>Hạn dùng</td>
+                <td>{lastDay}</td>
+              </tr>
+            )}
+            <tr>
+              <td>Dung lượng ảnh</td>
+              <td>
+                {(used / GB).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} / {(quota / GB).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} GB
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        {used > quota && <p className="warn">Kho ảnh đã vượt hạn mức nên không tải thêm được. Ảnh cũ giữ nguyên.</p>}
+        </div>
+      </section>
+    </div>
   );
 }

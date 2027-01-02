@@ -1,48 +1,71 @@
 import Link from "next/link";
-import { DEFAULT_SITE_PAGES } from "@wedding/core";
+import { CoupleGrid, shownCouples } from "@web/components/site/couples";
+import { Included } from "@web/components/site/included";
+import { InviteCall } from "@web/components/site/invite-call";
+import { LivePhone } from "@web/components/site/live-phone";
+import { Questions } from "@web/components/site/questions";
+import { Sections } from "@web/components/site/sections";
+import { TemplateGrid } from "@web/components/site/template-grid";
 import { getContainer } from "@web/composition";
-import { Button } from "@web/components/ui/button";
+import { sitePage } from "@web/lib/site-page";
+import { siteTemplates } from "@web/lib/templates";
 
-export const dynamic = "force-dynamic";
+const HOME_TEMPLATES = 8;
+const HOME_COUPLES = 3;
 
 export default async function HomePage() {
-  const container = getContainer();
-  const content =
-    (await container.sitePages.get(container.agencyId, "home").catch(() => null)) ??
-    DEFAULT_SITE_PAGES.home;
-
+  const c = getContainer();
+  const [page, templates, couples, profile] = await Promise.all([sitePage("home"), siteTemplates(c), shownCouples(c), c.agencyProfile.get()]);
+  const first = templates[0];
   return (
-    <div className="space-y-12">
-      <section className="rounded-2xl border border-wed-line bg-white p-8 md:p-12 text-center space-y-5 shadow-xs">
-        <p className="text-xs uppercase tracking-[0.2em] text-wed-accent font-semibold">
-          Thiệp cưới điện tử
-        </p>
-        <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-wed-ink leading-tight">
-          {content.heroTitle}
-        </h1>
-        <p className="text-base md:text-lg text-wed-muted max-w-2xl mx-auto leading-relaxed">
-          {content.heroSubtitle}
-        </p>
-        <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <Link href="/mau-thiep">
-            <Button size="md">Khám phá mẫu thiệp</Button>
-          </Link>
-          <Link href="/lien-he">
-            <Button variant="outline" size="md">Nhận tư vấn ngay</Button>
-          </Link>
+    <>
+      <section className={first ? "hero" : "hero trong"}>
+        <div>
+          <h1 className="lead">{page.heroTitle}</h1>
+          <p className="intro">{page.heroSubtitle}</p>
+          <div className="nut">
+            {first && (
+              <Link className="btn" href="/mau-thiep">
+                Xem mẫu thiệp
+              </Link>
+            )}
+            <Link className={first ? "btn ghost" : "btn"} href="/lien-he">
+              Liên hệ studio
+            </Link>
+          </div>
         </div>
+        {first && <LivePhone id={first.id} name={first.name} />}
       </section>
-
-      {content.sections.length > 0 ? (
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {content.sections.map((sec, i) => (
-            <div key={i} className="rounded-xl border border-wed-line bg-white p-6 space-y-2">
-              <h2 className="text-lg font-semibold text-wed-ink">{sec.heading}</h2>
-              <p className="text-sm text-wed-muted leading-relaxed">{sec.body}</p>
-            </div>
-          ))}
+      {templates.length > 0 && (
+        <section>
+          <div className="dau">
+            <h2>Chọn một mẫu hai bạn thích</h2>
+            {templates.length > HOME_TEMPLATES && (
+              <Link className="link" href="/mau-thiep">
+                Xem cả {templates.length} mẫu
+              </Link>
+            )}
+          </div>
+          <TemplateGrid templates={templates.slice(0, HOME_TEMPLATES)} />
         </section>
-      ) : null}
-    </div>
+      )}
+      {templates.length > 0 && <Included templateId={templates.at(-1)!.id} />}
+      <Sections sections={page.sections} />
+      {couples.length > 0 && (
+        <section>
+          <div className="dau">
+            <h2>Cặp đôi đã chọn {profile.name}</h2>
+            {couples.length > HOME_COUPLES && (
+              <Link className="link" href="/cap-doi">
+                Xem thêm
+              </Link>
+            )}
+          </div>
+          <CoupleGrid couples={couples.slice(0, HOME_COUPLES)} />
+        </section>
+      )}
+      <Questions />
+      <InviteCall title="Hai bạn cưới ngày nào?" button="Để lại số điện thoại" />
+    </>
   );
 }

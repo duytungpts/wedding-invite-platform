@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Ba hướng mẫu thiệp dùng cho mọi kiểu ảnh</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=EB+Garamond:wght@400;600&family=Imperial+Script&family=Noto+Serif+Display:wght@300;400;500&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--c:#812625;--p:#fdf0ef;--m:#f4c8c4;--k:#26221f;--vh:100vh}
+@supports(height:1svh){:root{--vh:100svh}}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:#e6e6e4;color:var(--k);font:400 16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.bar{background:#fff;color:#222;font-size:14px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;border-bottom:1px solid #ccc}
+.bar fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bar legend{float:left;margin-right:4px;font-weight:600}
+.bar label{position:relative}.bar input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.bar span{display:block;padding:5px 11px;border:1px solid #aaa;border-radius:99px;line-height:1.4}.bar input:checked+span{background:#222;color:#fff;border-color:#222}.bar input:focus-visible+span{outline:2px solid #06c;outline-offset:2px}
+.bar .sw span{width:30px;height:30px;padding:0;border:3px solid #fff;box-shadow:0 0 0 1px #999}.bar .sw input:checked+span{box-shadow:0 0 0 2px #222}
+#card{position:relative;width:min(100%,430px);margin:0 auto;background:#fff;overflow:clip;min-height:var(--vh)}
+.btn{display:inline-block;border:0;background:var(--c);color:#fff;font-weight:600;padding:14px 26px;min-height:50px}
+.rv{transition:opacity .9s,transform 1s cubic-bezier(.2,.7,.2,1),clip-path 1.1s cubic-bezier(.6,0,.2,1)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.cal b{font-weight:500;font-size:13px;opacity:.75}
+
+/* ===== 1. Khối màu ===== */
+.k{font-family:"Be Vietnam Pro",sans-serif}
+.k .s{font-family:"Noto Serif Display",serif;font-weight:400;line-height:1.08}
+.k .open{position:relative;height:var(--vh);min-height:620px;max-height:900px;padding:0;display:grid;grid-template-rows:1fr auto}
+.k .open .bk{position:absolute;left:0;top:0;bottom:0;width:36%;background:var(--c);clip-path:inset(0 0 100% 0);animation:down 1.2s .1s cubic-bezier(.6,0,.2,1) forwards}@keyframes down{to{clip-path:inset(0)}}
+.k .open .ng{position:absolute;left:20px;top:26px;color:#fff;font-size:62px;line-height:.98;animation:fade 1s 1s both}.k .open .ng small{display:block;font:500 14px/1.5 "Be Vietnam Pro";margin-top:12px}
+@keyframes fade{from{opacity:0}}
+.k .open figure{position:relative;margin:58px 0 0 27%;min-height:0;clip-path:inset(0 0 0 100%);animation:down 1.2s .55s cubic-bezier(.6,0,.2,1) forwards}
+.k .open figure img{position:absolute;inset:0}
+.k .open .nm{position:relative;margin-left:27%;background:#fff;padding:20px 16px 26px 20px;animation:fade 1s 1.4s both}
+.k .open h1{font-size:43px;color:var(--c);font-weight:400}.k .open h1 i{font-style:normal;font-size:24px;margin-right:7px}
+.long .k .open h1{font-size:29px;line-height:1.2}.long .k .open h1 i{font-size:22px}
+.k .inv{padding:76px 24px 66px}.k .inv p{max-width:300px}.k .inv .s{font-size:38px;margin-bottom:18px}
+.k .fam{display:grid;grid-template-columns:1fr 1fr;background:var(--c);color:#fff}.k .fam div{padding:34px 18px 38px 24px}.k .fam div+div{border-left:1px solid rgba(255,255,255,.35);padding-left:20px}.k .fam h3{font-size:27px;font-weight:400;margin-bottom:10px}
+.k .who{position:relative;padding:66px 0 0}.k .who figure{width:68%;aspect-ratio:3/4}.k .who .r{margin-left:auto}
+.k .who:before{content:"";position:absolute;background:var(--p);width:62%;height:78%;top:120px;right:0}.k .who.b:before{right:auto;left:0}
+.k .who figure,.k .who .t{position:relative}.k .who .t{padding:14px 24px 0;font-size:34px;color:var(--c)}.k .who .t small{display:block;font:400 15px/1.6 "Be Vietnam Pro";color:var(--k)}.k .who.b .t{margin-left:32%;padding-left:0}
+.long .k .who .t{font-size:25px}
+.k .date{margin-top:80px;background:var(--p);padding:54px 24px 60px;position:relative;overflow:hidden}
+.k .date .so{font-size:270px;line-height:.86;color:var(--c);letter-spacing:-.05em;margin-left:-8px;font-weight:300}
+.k .date .h{font-size:34px;margin:18px 0 6px}.k .cal{margin-top:34px;gap:2px 0}.k .cal span{height:42px;display:grid;place-items:center}.k .cal .x{background:var(--c);color:#fff;font-weight:600}
+.k .alb{padding:80px 0 70px}.k .alb .lg{aspect-ratio:4/3;margin-right:24px;position:relative}.k .alb .g{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0 0 24px;align-items:start}.k .alb .g figure{aspect-ratio:3/4}.k .alb .g figure+figure{margin-top:64px}
+.k .bye{background:var(--c);color:#fff;padding:70px 24px 80px}.k .bye .s{font-size:44px;margin-bottom:22px}.k .bye .btn{background:#fff;color:var(--c)}
+.k .w img{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1)}.k .r.w img{clip-path:inset(0 0 0 100%)}.k .w.in img{clip-path:inset(0)}
+
+/* ===== 2. Một nét ===== */
+.n{position:relative;width:390px;height:3330px;transform-origin:0 0;color:var(--k)}
+.n .h{font-family:"Imperial Script",cursive;font-weight:400;line-height:1;color:var(--c)}
+.n>*{position:absolute}.n svg{left:0;top:0;width:390px;height:3330px;overflow:visible;z-index:2;pointer-events:none}
+.n svg.un{z-index:0}
+.n path{fill:none;stroke:var(--c);stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.n figure{z-index:1;opacity:0;transform:translateY(26px)}.n figure.in{opacity:1;transform:none}
+.n .tx{z-index:1}.n .cal{font-size:16px}.n .cal span{height:46px;display:grid;place-items:center}.n .cal .x{color:var(--c);font-weight:600}
+.n .wr>u{display:block;text-decoration:none;clip-path:inset(-20px 100% -30px -20px);transition:clip-path 2s .15s cubic-bezier(.4,0,.4,1)}.n .wr+.wr>u{transition-delay:.9s}.n .wr.in>u{clip-path:inset(-20px -30px -30px -20px)}
+
+/* ===== 3. Cuốn album ===== */
+.a{height:var(--vh);min-height:560px;background:linear-gradient(var(--p),var(--m));display:grid;grid-template-rows:1fr auto;perspective:1700px;overflow:hidden;font-family:"EB Garamond",serif;font-size:18px}
+.book{position:relative;align-self:center;justify-self:center;width:min(calc(100% - 44px),calc((var(--vh) - 128px)*.66));aspect-ratio:.66;transform-style:preserve-3d}
+.book:before{content:"";position:absolute;inset:7px -9px -7px 3px;border-radius:3px 6px 6px 3px;background:repeating-linear-gradient(90deg,#fff 0 1px,#cfcac3 1px 3px);box-shadow:0 26px 44px rgba(0,0,0,.28)}
+.lf{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.45,.05,.3,1),visibility 0s 1.15s;border-radius:2px 5px 5px 2px}
+.lf.go{transform:rotateY(-178deg);visibility:hidden}.lf:not(.go){transition:transform 1.15s cubic-bezier(.45,.05,.3,1)}
+.lf>div{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;border-radius:inherit;container-type:size;background:#fdfcfa;box-shadow:inset 22px 0 26px -20px rgba(0,0,0,.28)}
+.lf .bk{transform:rotateY(180deg);background:#f3f0eb}
+.lf .cv{background:linear-gradient(90deg,rgba(0,0,0,.34),transparent 5%,rgba(255,255,255,.12) 6.5%,transparent 9%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 1h6M0 4h6' stroke='%23fff' stroke-opacity='.09'/%3E%3Cpath d='M1 0v6M4 0v6' stroke='%23000' stroke-opacity='.1'/%3E%3C/svg%3E"),var(--c);color:#fff;text-align:center;border:0;width:100%;height:100%;padding:0}
+.cv figure{position:absolute;left:23%;right:23%;top:13%;aspect-ratio:3/4;box-shadow:inset 0 0 0 1px #fff;padding:7px;background:rgba(0,0,0,.16)}
+.cv h1{position:absolute;left:8%;right:4%;top:64%;font-weight:400;font-size:min(36px,11cqw);line-height:1.14}.long .cv h1{font-size:min(25px,7.4cqw)}.cv p{position:absolute;left:8%;right:4%;bottom:6%}
+.pt{position:absolute;background:#fff;padding:9px 9px 0;box-shadow:0 3px 9px rgba(0,0,0,.24)}.pt figcaption{font:400 19px/1.25 "Patrick Hand",cursive;text-align:center;padding:5px 0 8px;color:#33302c;min-height:38px}
+.pt .f{aspect-ratio:3/4}.pt.l .f{aspect-ratio:4/3}
+.pt:before,.pt:after{content:"";position:absolute;width:26px;height:26px;background:var(--c)}.pt:before{left:-6px;top:-6px;clip-path:polygon(0 0,100% 0,0 100%)}.pt:after{right:-6px;bottom:-6px;clip-path:polygon(100% 100%,0 100%,100% 0)}
+.a .pg{font-size:min(18px,5.6cqw)}.a h2{font-weight:400;font-size:min(36px,10.5cqw);line-height:1.12;color:var(--c)}.a .pg{padding:9% 8% 8% 11%;height:100%;display:flex;flex-direction:column;justify-content:center}
+.a .cal{font-size:min(17px,5.4cqw);margin-top:14px}.a .cal span{height:clamp(24px,7.4cqh,40px);display:grid;place-items:center}.a .cal .x{position:relative;color:#fff;z-index:1}.a .cal .x:before{content:"";position:absolute;z-index:-1;width:34px;height:34px;border-radius:50%;background:var(--c)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 22px 20px;min-height:74px;font:500 15px "Be Vietnam Pro"}.nav{white-space:nowrap}.nav button{min-height:46px;padding:0 12px;border:1.5px solid var(--c);background:#fff;color:var(--c);font-weight:600}.nav button:disabled{visibility:hidden}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<form class="bar" id="rv" aria-label="Tùy chọn xem mẫu">
+ <fieldset><legend>Mẫu</legend><label><input type="radio" name="mau" value="k" checked><span>Khối màu</span></label><label><input type="radio" name="mau" value="n"><span>Một nét</span></label><label><input type="radio" name="mau" value="a"><span>Cuốn album</span></label></fieldset>
+ <fieldset><legend>Bộ ảnh</legend><label><input type="radio" name="anh" value="ao-dai" checked><span>Áo dài đỏ</span></label><label><input type="radio" name="anh" value="vay"><span>Váy cưới, vest</span></label><label><input type="radio" name="anh" value="bien"><span>Bãi biển</span></label><label><input type="radio" name="anh" value="sen"><span>Áo dài sáng</span></label></fieldset>
+ <fieldset class="sw" id="sw"><legend>Màu</legend></fieldset>
+ <fieldset><label><input type="checkbox" name="dai"><span>Tên dài</span></label></fieldset>
+</form>
+<main id="card"></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],CALM=matchMedia('(prefers-reduced-motion:reduce)').matches
+// Màu tính sẵn từ ảnh bìa của từng bộ. Khi xây dựng, bước này chạy lúc studio tải ảnh lên.
+const M={'ao-dai':['#812625','#fdf0ef','#f4c8c4'],sen:['#3d5400','#f1f5eb','#cddbb7'],vay:['#3a3633','#f4f3f1','#d8d4ce'],bien:['#034e7d','#ecf5fd','#bad8f4']}
+const o={mau:'k',anh:'ao-dai',mm:'auto',dai:false};let pg=0
+const im=(n,alt='')=>`<img src="assets/common/${o.anh}-${n}.webp" alt="${alt}">`
+const N=()=>o.dai?['Công Tằng Tôn Nữ Thu Hà','Nguyễn Phước Đức Minh']:['Thu Hà','Đức Minh']
+const cal=()=>`<div class="cal">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<b>${x}</b>`).join('')}${Array.from({length:31},(_,i)=>`<span class="${i==19?'x':''}">${i+1}</span>`).join('')}</div>`
+const V={
+k(){const [d,r]=N();return `<div class="k"><section class="open"><div class="bk"></div><p class="ng s">20<br>03<small>Thứ Bảy<br>2027</small></p><figure>${im('bia','Cô dâu và chú rể')}</figure><div class="nm"><h1 class="s">${d}<br><i>và</i>${r}</h1></div></section>
+ <section class="inv"><h2 class="s">Kính mời<br>Mai Anh</h2><p>đến chung vui trong ngày chúng mình về chung một nhà. Có bạn, ngày ấy sẽ trọn vẹn hơn.</p></section>
+ <section class="fam"><div><h3 class="s">Nhà gái</h3>Ông Tôn Thất An<br>Bà Lê Thị Bình</div><div><h3 class="s">Nhà trai</h3>Ông Nguyễn Văn Cường<br>Bà Phạm Thị Dung</div></section>
+ <section class="who"><figure class="w rv">${im('dau','Cô dâu')}</figure><p class="t s">${d}<small>Cô dâu</small></p></section><section class="who b"><figure class="r w rv">${im('re','Chú rể')}</figure><p class="t s">${r}<small>Chú rể</small></p></section>
+ <section class="date"><p class="so s" aria-hidden="true">20</p><h2 class="h s">Thứ Bảy<br>20 tháng 3, 2027</h2><p>10 giờ 30 sáng, nhằm ngày 13 tháng 2 năm Đinh Mùi</p>${cal()}</section>
+ <section class="alb"><figure class="lg w rv">${im('ngang')}</figure><div class="g"><figure class="w rv">${im('tran')}</figure><figure class="r w rv">${im('om')}</figure></div></section>
+ <section class="bye"><h2 class="s">Hẹn gặp bạn<br>ngày 20 tháng 3</h2><button class="btn">Xác nhận tham dự</button></section></div>`},
+n(){const [d,r]=N(),f=o.dai?40:84,P='M-10 292 C60 332 150 262 230 288 S372 296 368 400 S374 640 344 700 C300 762 120 694 60 710 C8 726 16 650 44 654 C74 660 46 744 110 756 C150 762 172 790 195 810 C150 780 138 740 168 734 C184 731 194 746 195 756 C197 744 208 730 224 734 C252 742 238 780 195 810 C150 838 40 804 16 890 S8 1180 26 1240 C36 1290 60 1300 90 1300 A30 30 0 0 0 90 1240 A30 30 0 0 0 90 1300 L132 1300 A30 30 0 0 0 132 1240 A30 30 0 0 0 132 1300 C190 1300 60 1400 40 1476 S180 1540 300 1512 S386 1620 384 1710 S360 1804 330 1804 C312 1804 300 1804 284 1804 A25 25 0 0 0 284 1854 A25 25 0 0 0 284 1804 A26 27 0 0 0 284 1857 C310 1857 350 1856 366 1862 S388 1950 384 2040 S386 2300 380 2344 C370 2392 250 2358 180 2374 S8 2370 10 2460 S4 2640 40 2696 C76 2748 128 2690 100 2668 C70 2650 64 2716 112 2746 S330 2760 340 2790 C350 2840 40 2830 26 2920 C20 2990 80 2990 130 2990 V2900 L112 2914 L195 2846 L278 2914 L260 2900 V2990 H212 V2945 A17 17 0 0 0 178 2945 V2990 H400'
+ return `<div class="n"><svg viewBox="0 0 390 3330" aria-hidden="true" class="un"><path d="${P}"/></svg>
+ <p class="tx" style="left:0;right:0;top:44px;text-align:center">Trân trọng kính mời Mai Anh</p>
+ <h1 class="h tx wr rv" style="left:26px;top:96px;font-size:${f}px;margin:0"><u>${d}</u></h1><h1 class="h tx wr rv" style="right:26px;top:${o.dai?196:190}px;font-size:${f}px"><u>${o.dai?'':'<span style="font-size:.6em">và </span>'}${r}</u></h1>
+ <figure class="rv" style="left:60px;top:326px;width:270px;height:360px">${im('bia','Cô dâu và chú rể')}</figure>
+ <div class="tx" style="left:40px;right:30px;top:846px;text-align:center"><p class="h" style="font-size:44px">Chúng mình cưới</p><p style="margin-top:8px">Có bạn đến chung vui, ngày ấy sẽ trọn vẹn hơn.</p></div>
+ <figure class="rv" style="left:36px;top:982px;width:165px;height:220px">${im('dau','Cô dâu')}</figure><div class="tx" style="left:216px;top:986px;width:164px"><p class="h" style="font-size:${o.dai?28:42}px">${d}</p><p style="font-size:14px;margin-top:6px">Con gái của<br>Ông Tôn Thất An<br>Bà Lê Thị Bình</p></div>
+ <figure class="rv" style="left:196px;top:1150px;width:174px;height:232px">${im('re','Chú rể')}</figure><div class="tx" style="right:22px;top:1396px;width:270px;text-align:right"><p class="h" style="font-size:${o.dai?28:42}px">${r}</p><p style="font-size:14px;margin-top:4px">Con trai của ông Nguyễn Văn Cường<br>và bà Phạm Thị Dung</p></div>
+ <div class="tx" style="left:36px;right:40px;top:1566px"><p class="h" style="font-size:54px">Tháng Ba, 2027</p><p>Thứ Bảy, ngày 20, lúc 10 giờ 30 sáng</p></div><div class="tx" style="left:40px;width:310px;top:1688px">${cal()}</div>
+ <p class="tx" style="left:40px;top:1976px">Nhằm ngày 13 tháng 2 năm Đinh Mùi</p>
+ <figure class="rv" style="left:20px;top:2078px;width:350px;height:262px">${im('ngang')}</figure><figure class="rv" style="left:22px;top:2404px;width:166px;height:221px">${im('tran')}</figure><figure class="rv" style="left:204px;top:2486px;width:166px;height:221px">${im('om')}</figure>
+ <div class="tx" style="left:20px;right:20px;top:3022px;text-align:center"><p class="h" style="font-size:50px">Về chung một nhà</p><button class="btn" style="margin-top:22px;border-radius:99px">Xác nhận tham dự</button></div></div>`},
+a(){const [d,r]=N(),L=[`<button class="cv" data-d="1" aria-label="Mở album"><figure>${im('bia','Cô dâu và chú rể')}</figure><h1>${d}<br>và ${r}</h1><p>Chạm để mở</p></button>`,
+ `<div class="pg"><h2>Kính mời<br>Mai Anh</h2><p style="margin-top:18px">Đây là cuốn album đầu tiên của chúng mình, và trang sau vẫn còn trống để chờ bạn.</p><p style="margin-top:22px"><b>Nhà gái</b><br>Ông Tôn Thất An, bà Lê Thị Bình</p><p style="margin-top:12px"><b>Nhà trai</b><br>Ông Nguyễn Văn Cường, bà Phạm Thị Dung</p></div>`,
+ `<figure class="pt" style="left:8%;top:4%;width:46%;transform:rotate(-2.500deg)"><div class="f">${im('dau','Cô dâu')}</div><figcaption>${d}</figcaption></figure><figure class="pt" style="right:6%;bottom:4%;width:46%;transform:rotate(2deg)"><div class="f">${im('re','Chú rể')}</div><figcaption>${r}</figcaption></figure>`,
+ `<div class="pg"><h2>Thứ Bảy<br>20 tháng 3, 2027</h2><p style="margin-top:12px">10 giờ 30 sáng<br>Nhằm ngày 13 tháng 2 năm Đinh Mùi</p>${cal()}</div>`,
+ `<figure class="pt l" style="left:10%;top:6%;width:80%;transform:rotate(1.200deg)"><div class="f">${im('ngang')}</div><figcaption>Một ngày bình thường, có nhau</figcaption></figure><figure class="pt" style="left:12%;bottom:5%;width:43%;transform:rotate(-2deg)"><div class="f">${im('tran')}</div></figure><p style="position:absolute;right:7%;bottom:17%;width:33%;font:400 21px/1.35 'Patrick Hand',cursive">Rồi một hôm, mình quyết định đi cùng nhau.</p>`,
+ `<div class="pg" style="justify-content:flex-end;text-align:center"><figure class="pt" style="left:25%;top:7%;width:54%;transform:rotate(-1.500deg)"><div class="f">${im('om')}</div></figure><h2>Trang này<br>chờ ảnh có bạn</h2><p style="margin:10px 0 16px">Hẹn gặp bạn ngày 20 tháng 3</p><p><button class="btn">Xác nhận tham dự</button></p></div>`]
+ return `<div class="a"><div class="book">${L.map((h,i)=>`<div class="lf" style="z-index:${20-i}"><div>${h}</div><div class="bk"></div></div>`).join('')}</div><div class="nav"><button data-d="-1">Trang trước</button><span id="so" aria-live="polite"></span><button data-d="1">Trang sau</button></div></div>`}}
+function turn(p){const L=$$('.lf');pg=Math.max(0,Math.min(L.length-1,p));L.forEach((l,i)=>{l.classList.toggle('go',i<pg);l.inert=i!==pg;l.style.zIndex=i<pg?30+i:20-i});const [a,b]=$$('.nav button');a.disabled=!pg;b.disabled=pg===L.length-1;b.textContent=pg?'Trang sau':'Mở album';$('#so').textContent=pg?`${pg} / ${L.length-1}`:''}
+// Một nét: độ dài nét vẽ theo vị trí cuộn
+let ln,cur=0
+function prep(){ln=null;const p=$('.n path');if(!p)return;const T=p.getTotalLength(),K=Math.round(T/3),P=[],y=[];let m=0;for(let i=0;i<=K;i++){const q=p.getPointAtLength(T*i/K);P.push(q.x.toFixed(1)+' '+q.y.toFixed(1));m=Math.max(m,q.y);y.push(m)}
+ const S=60,g=[];for(let i=0;i<K;i+=S)g.push('M'+P.slice(i,Math.min(K,i+S)+1).join('L'));p.parentNode.innerHTML=g.map(d=>`<path d="${d}" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1" visibility="hidden"/>`).join('');ln={K,S,y,e:$$('.n path')};cur=0}
+function pen(){for(let i=0;i<ln.e.length;i++){const v=Math.max(0,Math.min(1,(cur-i*ln.S)/Math.min(ln.S,ln.K-i*ln.S)));if(ln.e[i].v!==v){ln.e[i].v=v;ln.e[i].setAttribute('stroke-dashoffset',1-v);ln.e[i].setAttribute('visibility',v?'visible':'hidden')}}}
+function fit(){const n=$('.n');if(!n)return;const z=$('#card').clientWidth/390;n.style.transform=`scale(${z})`;$('#card').style.height=3330*z+'px';n.z=z}
+function loop(){if(ln&&$('.n')){const n=$('.n'),Y=(innerHeight*.78-n.getBoundingClientRect().top)/n.z;let t=ln.y.findIndex(v=>v>Y);if(t<0||CALM)t=ln.K;const d=t-cur;if(Math.abs(d)>.3){cur=Math.abs(d)<1?t:cur+Math.sign(d)*Math.min(Math.abs(d),Math.max(2.5,Math.abs(d)*.05));pen()}}requestAnimationFrame(loop)}
+let io;function draw(keep){const y=scrollY,c=o.mm==='auto'?M[o.anh]:M[o.mm],R=document.documentElement.style;['--c','--p','--m'].forEach((v,i)=>R.setProperty(v,c[i]))
+ const k=$('#card');k.style.height='';k.className=o.dai?'long':'';k.innerHTML=V[o.mau]();$('#sw').innerHTML='<legend>Màu</legend>'+[['auto','Theo ảnh']].map(([v,t])=>`<label style="all:unset;position:relative"><input type="radio" name="mm" value="${v}" ${o.mm===v?'checked':''}><span style="width:auto;height:auto;padding:5px 11px;border:1px solid #aaa;box-shadow:none;${o.mm===v?'background:#222;color:#fff':''}">${t}</span></label>`).join('')+Object.entries(M).map(([v,c],i)=>`<label><input type="radio" name="mm" value="${v}" aria-label="${['Đỏ','Xanh lá','Trung tính','Xanh biển'][i]}" ${o.mm===v?'checked':''}><span style="background:${c[0]}"></span></label>`).join('')
+ fit();prep();if(o.mau==='a')turn(keep?pg:0);io?.disconnect();io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.18});$$('.rv').forEach(x=>io.observe(x));scrollTo(0,keep?y:0)}
+$('#rv').onchange=e=>{const t=e.target;o[t.name]=t.type==='checkbox'?t.checked:t.value;if(t.name==='anh')o.mm='auto';draw(t.name!=='mau')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)turn(pg+ +b.dataset.d)})
+let x0;document.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if($('.a')&&Math.abs(d)>45)turn(pg+(d<0?1:-1))})
+addEventListener('resize',fit);draw();loop()
+</script>
+</body>
+</html>

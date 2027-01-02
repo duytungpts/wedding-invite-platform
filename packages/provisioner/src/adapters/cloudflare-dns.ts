@@ -7,7 +7,7 @@ interface CloudflareApiResponse {
 }
 
 /**
- * Adapter thật gọi Cloudflare DNS v4 API để tạo A record proxied cho subdomain đại lý.
+ * Adapter thật gọi Cloudflare DNS v4 API để tạo A record cho subdomain đại lý.
  */
 export class CloudflareDnsProvider implements DnsProvider {
   constructor(
@@ -39,7 +39,7 @@ export class CloudflareDnsProvider implements DnsProvider {
         name: fqdn,
         content: this.opts.vpsIp,
         ttl: 1,
-        proxied: this.opts.proxied ?? true,
+        proxied: this.opts.proxied ?? false,
       }),
     });
 

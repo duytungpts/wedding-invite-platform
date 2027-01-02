@@ -1,0 +1,20 @@
+/** Lời giới thiệu từng mẫu, viết theo đúng những gì mẫu làm khi cuộn. Mẫu chưa có lời riêng thì dùng tagline. */
+export const STORY: Record<string, string> = {
+  "khoi-mau": "Ảnh cưới đứng cạnh những mảng màu lớn, màu lấy từ chính ảnh của hai bạn. Ngày cưới viết cỡ to ngay trang đầu, khách mở ra là nhớ.",
+  "thu-son": "Khách mở thiệp, hai cánh cửa Song Hỷ kéo sang hai bên và ảnh cưới hiện ra. Cuối thiệp, hai nửa chữ Hỷ khép lại thành một. Hợp với đám cưới muốn giữ nét truyền thống.",
+  "xep-lop": "Mỗi phần của thiệp là một lớp màu. Khách cuộn tới đâu, lớp mới trượt lên phủ lớp cũ tới đó. Chữ to, dễ đọc cho cả người lớn tuổi.",
+  "mot-net": "Một nét vẽ đi theo tay cuộn suốt tấm thiệp: vòng quanh ảnh cưới, uốn thành trái tim và cặp nhẫn, khoanh tròn ngày cưới rồi dừng lại thành một ngôi nhà.",
+  "song-hanh": "Ảnh cưới tách làm hai nửa rồi khớp lại theo tay cuộn. Tên cô dâu và chú rể đi song song cho tới khi gặp nhau.",
+  "nhung-den": "Ảnh cưới hiện dần ra từ nền đen, tên hai bạn viết bằng chữ champagne. Đồng hồ đếm ngược tới giờ lễ, và khách bấm một nút là lưu ngày cưới vào lịch điện thoại.",
+  "eternal-champagne": "Chữ lồng từ tên hai bạn mở đầu tấm thiệp, những nét vàng mảnh kẻ ra dưới từng tiêu đề khi khách cuộn. Bố cục cân đối, lịch sự, hợp với tiệc ở khách sạn và nhà hàng lớn.",
+  "seoul-in-love": "Lề rộng, ảnh để trần, lời mời viết như thư tay. Câu chuyện của hai bạn kể xen giữa những tấm ảnh so le, nhẹ và gần gũi.",
+  "wedding-editorial": "Tên hai bạn lớn như bìa tạp chí, từng phần đánh số như mục lục. Ảnh mở dần từ trên xuống, chồng lên nhau và lệch nhau có chủ ý.",
+  "hy-su": "Phong bì đỏ tự mở, chữ Song Hỷ vàng hiện ra cùng ảnh cưới trong khung vòm. Hai bên gia đình đứng ngang nhau, nghi lễ ghi rõ từng giờ.",
+  "secret-garden": "Ảnh cưới nằm trong vòm lá khẽ lay. Các phần bo tròn mềm, màu xanh vườn, trục chuyện tình dài ra theo tay cuộn.",
+  "la-vie-en-rose": "Hoa màu nước ôm quanh ảnh hai bạn, chữ uốn cong phía trên. Ảnh trong khung bầu dục hiện dần từ mờ sang rõ như màu loang trên giấy.",
+  "little-film": "Mở đầu như tựa phim, chuyện tình chia thành từng chương, ảnh chạy trên dải phim và cuối thiệp là danh sách cảm ơn như cuối bộ phim.",
+  "love-gazette": "Trang nhất một tờ báo chỉ in một số, đưa tin hai bạn cưới nhau. Ảnh lấy liền xếp nghiêng, dấu bưu điện đóng đúng ngày cưới.",
+  "mediterranean-summer": "Cổng vòm, mặt trời, cành ô liu và hàng gạch hoa. Màu đất nung và vàng nắng trải suốt tấm thiệp.",
+  "white-symphony": "Chữ khổng lồ trên nền trắng, mọi ảnh tự chuyển sang đen trắng. Rất ít chi tiết, nên ảnh và tên hai bạn là tất cả.",
+  cham: "Hai vòng tròn mang ảnh hai bạn tiến lại gần nhau khi khách cuộn. Lời mời sáng dần từng chữ, album trôi ngang như một cuộn phim.",
+};

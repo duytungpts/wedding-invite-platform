@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Thiệp cưới</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Ephesis&family=Fraunces:opsz,wght,SOFT@9..144,500..600,100&family=Imperial+Script&family=Josefin+Sans:wght@300&family=Noto+Serif+Display:wght@300;400;500&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="thiep.css">
+<link rel="stylesheet" href="cham.css">
+<link rel="stylesheet" href="thu-son.css">
+<link rel="stylesheet" href="xep-lop.css">
+<link rel="stylesheet" href="song-hanh.css">
+</head>
+<body>
+<div id="card"></div>
+<script src="thiep.js"></script>
+<script>
+/* Khung hiển thị thiệp. Trang mẹ gửi ảnh một lần, sau đó chỉ gửi nội dung. */
+const A={}
+addEventListener('message',({data:m,source})=>{if(source!==parent||!m)return
+ for(const a of m.assets||[])if(!A[a.id])A[a.id]={...a,url:a.blob?URL.createObjectURL(a.blob):a.url}
+ if(m.content)Thiep.mount(Thiep.compose({...m.content,photos:m.content.photos.filter(p=>A[p.id]).map(p=>({...p,a:A[p.id]}))},m.x),{reply:r=>parent.postMessage({reply:r},'*'),lead:r=>parent.postMessage({lead:r},'*')},m.still)
+ if(m.replay)Thiep.replay()
+ if(m.show)Thiep.show(m.show)})
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))parent.postMessage({esc:1},'*')})
+Thiep.boot();parent.postMessage({ready:1},'*')
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 // Token dạng self-contained: base64url(JSON{p, exp}).base64url(HMAC-SHA256(body))
-// Dùng cho: guest link (?g=), admin session cookie, license key. Không phụ thuộc framework.
+// Dùng cho: admin session cookie, license key. Không phụ thuộc framework.
 
 interface Envelope<T> {
   p: T;
@@ -45,18 +45,4 @@ export function verifyToken<T>(secret: string, token: string, nowMs = Date.now()
   }
   if (envelope.exp !== null && nowMs > envelope.exp) return null;
   return envelope.p;
-}
-
-export interface GuestLinkPayload {
-  invitationId: string;
-  guestId: string;
-  name: string;
-}
-
-export function signGuestLink(secret: string, payload: GuestLinkPayload): string {
-  return signToken(secret, payload);
-}
-
-export function verifyGuestLink(secret: string, token: string): GuestLinkPayload | null {
-  return verifyToken<GuestLinkPayload>(secret, token);
 }

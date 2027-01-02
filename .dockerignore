@@ -1,0 +1,11 @@
+**/node_modules
+**/.next
+**/.env*
+**/.media*
+**/.pgdata
+**/.ops-data
+**/public/media
+.git
+docs
+demo
+packages/templates/demo-cu

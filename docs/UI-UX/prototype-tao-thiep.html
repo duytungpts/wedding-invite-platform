@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Bản mẫu: tạo thiệp và gửi link</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#221b1e;--muted:#6e6167;--accent:#a63d5f;--accent-dark:#862f49;--soft:#f6e8ed;--line:#e3dad9;--paper:#faf7f5;--ok:#2f6b4a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #d98aa4;outline-offset:2px}
+h1{font-size:28px;line-height:1.25;font-weight:600;margin:0}
+h2{font-size:19px;line-height:1.35;font-weight:600;margin:0 0 4px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
+.side{border-right:1px solid var(--line);padding:24px 14px;background:#fff}
+.side strong{display:block;padding:0 12px 20px;font-size:17px}
+.side a,.side span{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--muted)}
+.side a.on{background:var(--soft);color:var(--accent-dark);font-weight:600}
+.side small{display:block;padding:24px 12px 0;color:var(--muted);line-height:1.5}
+main{padding:32px clamp(16px,4vw,48px) 110px;max-width:1240px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.btn{min-height:44px;padding:9px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;white-space:nowrap}
+.btn:hover{background:var(--accent-dark)}
+.btn.ghost{background:#fff;color:var(--accent-dark);border-color:#d5b9c3}
+.btn.ghost:hover{background:var(--soft)}
+.link{background:none;border:0;padding:8px 0;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;font-size:14px;color:var(--muted);padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td:last-child,th:last-child{text-align:right;padding-right:0}
+.tag{display:inline-block;border-radius:6px;padding:2px 9px;font-size:14px;font-weight:500;background:#eee7e6;color:#54494d;white-space:nowrap}
+.tag.live{background:#e0efe6;color:var(--ok)}
+label,.lab{display:block;font-weight:500;margin-bottom:6px}
+input:not([type=checkbox]):not([type=radio]),textarea,select{width:100%;min-height:46px;border:1px solid #b9a9ad;border-radius:9px;background:#fff;padding:10px 12px}
+textarea{resize:vertical;min-height:104px}
+.f{margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.err{color:#a3231f;font-size:14px;margin-top:5px}
+input[aria-invalid=true]{border-color:#a3231f!important}
+.hint{color:var(--muted);font-size:14px;margin-top:5px;overflow-wrap:anywhere}
+.tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border:0;padding:0;margin:0 0 26px}
+.tpl legend{font-weight:500;margin-bottom:8px;padding:0}
+.tpl label{position:relative;cursor:pointer;font-weight:500;font-size:15px}
+.tpl input{position:absolute;opacity:0}
+.tpl .pic{display:block;height:170px;border-radius:9px;border:1px solid var(--line);margin-bottom:8px;overflow:hidden}
+.tpl input:checked+.pic{outline:3px solid var(--accent);outline-offset:2px}
+.tpl input:focus-visible+.pic{outline:3px solid #d98aa4;outline-offset:4px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
+.sec{padding:26px 0;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0;padding-top:4px}
+.sec>p{margin-bottom:16px}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:26px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;min-height:46px;color:var(--muted);font-weight:500;white-space:nowrap}
+.tabs [aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.bar{position:fixed;left:216px;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px clamp(16px,4vw,48px);display:flex;gap:12px;align-items:center;justify-content:flex-end;z-index:5}
+.bar p{margin-right:auto}
+.phone{position:sticky;top:24px}
+.phone>div{border:9px solid #2b2427;border-radius:34px;background:#fff}
+.phone>p{text-align:center;margin-top:10px}.phone>p+p{margin-top:0}
+.empty{background:var(--soft);border-radius:12px;padding:26px}
+.empty .btn{margin-top:16px}
+.stats{display:flex;gap:44px;flex-wrap:wrap;margin-bottom:30px}
+.stats b{display:block;font-size:34px;line-height:1.15;font-weight:600}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.wish{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;justify-content:space-between;align-items:center}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;z-index:40;max-width:90vw}
+/* ảnh */
+.drop{border:2px dashed #c9b2ba;border-radius:12px;padding:20px;background:#fff}
+.drop.on{background:var(--soft);border-color:var(--accent)}
+.drop p{margin-top:10px}
+.sets{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:8px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:460px;margin:22px 0}
+.slot{padding:0;border:0;background:none;text-align:left;font-weight:500;font-size:15px;line-height:1.4}
+.slot span{display:grid;place-items:center;aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:#efe8e6;color:var(--muted);font-size:14px;font-weight:400;text-align:center;margin-bottom:7px}
+.slot img,.th img{width:100%;height:100%;object-fit:cover;display:block}
+.slot.none span{border:1px dashed #b9a9ad;background:#fff;padding:8px}
+.slot[aria-pressed=true] span,.th[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;margin-top:10px}
+.th{position:relative;padding:0;border:0;border-radius:7px;aspect-ratio:1;background:#efe8e6;overflow:hidden}
+.th img{object-fit:contain}
+.th em{position:absolute;left:0;right:0;bottom:0;background:rgba(34,27,30,.86);color:#fff;font:500 12px/1.4 "Be Vietnam Pro";padding:3px 5px}
+.th.over{outline:3px solid var(--accent)}
+.ed{margin:22px 0 4px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:22px;align-items:start}
+.pick{position:relative;display:block;width:fit-content;max-width:100%;padding:0;border:0;background:none;cursor:crosshair;margin:0 auto;touch-action:manipulation}
+.pick img{display:block;max-width:100%;max-height:330px;border-radius:6px}
+.pick i{position:absolute;width:46px;height:46px;margin:-23px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px var(--accent),inset 0 0 0 1px var(--accent);pointer-events:none}
+.pick.all{cursor:default}
+.sm{min-height:44px;padding:7px 13px;border-radius:9px;border:1px solid #d5b9c3;background:#fff;color:var(--accent-dark);font-weight:500;font-size:15px}
+.sm[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sm:disabled{opacity:.45;cursor:default}
+.warn{background:#fdf1d8;color:#59400b;border-radius:9px;padding:10px 14px;font-size:15px;margin-top:14px}
+.cols{display:flex;flex-wrap:wrap;gap:10px;border:0;margin:0;padding:0}
+.cols legend{font-weight:500;padding:0;margin-bottom:8px}
+.cols label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 13px;border:1px solid #b9a9ad;border-radius:9px;background:#fff;margin:0;cursor:pointer}
+.cols label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cols input[type=radio]{accent-color:var(--accent)}
+.cols i{width:20px;height:20px;border-radius:50%}
+.cols input[type=color]{width:34px;min-height:30px;height:30px;padding:2px}
+.evx{border-left:3px solid var(--line);padding-left:18px;margin-bottom:22px}
+/* thiệp trong khung */
+iframe{border:0;display:block;background:#fff}
+.phone .scr{width:330px;height:654px;padding:0;overflow:hidden}
+.phone iframe{width:390px;height:795px;transform:scale(.8);transform-origin:0 0}
+#guest{position:fixed;inset:0;background:#e6e6e4;z-index:20;display:flex;flex-direction:column;overflow:auto}
+#guest iframe{flex:1;width:100%;min-height:0;background:#e6e6e4}
+.gbar{position:sticky;top:0;background:var(--ink);color:#fff;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:60px;z-index:2}
+.gbar button{background:#fff;color:var(--ink);border:0;border-radius:8px;min-height:44px;padding:0 14px;font-weight:600;white-space:nowrap}
+.note{background:#fdf1d8;color:#59400b;padding:10px 16px;text-align:center;font-size:15px}
+.choose{background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center}
+.choose select{width:auto;min-height:44px}
+.choose label{margin:0;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.site{background:#fff;flex:1;padding:34px clamp(18px,6vw,80px) 70px}
+.site>*{max-width:1040px;margin-left:auto;margin-right:auto}
+.site h1{margin-bottom:8px}
+.kho{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:28px}
+.kho button{padding:0;border:0;background:none;text-align:left}
+.kho img{width:100%;aspect-ratio:1/2;object-fit:cover;object-position:top;display:block;border:1px solid var(--line)}
+.kho b{display:block;font-size:19px;font-weight:600;margin-top:12px}
+.tpl .pic{height:auto;aspect-ratio:3/4}.tpl .pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.tpl.mini{max-width:560px}
+/* quản trị thêm */
+.lock{background:#fdf1d8;color:#59400b;padding:14px clamp(16px,4vw,48px)}
+.mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 22px}
+.mine .pic{display:block;aspect-ratio:3/4;overflow:hidden;border-radius:9px;border:1px solid var(--line);background:#efe8e6;margin-bottom:10px}
+.mine .pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mine .pic.no{display:grid;place-items:center;color:var(--muted);text-align:center;padding:12px;font-size:15px}
+.mine h2{font-size:17px}
+.mine .check{margin:8px 0 2px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.out{color:var(--muted)}
+.logo{width:auto;max-width:220px;max-height:60px;display:block;margin-bottom:12px}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}.login form{width:min(100%,380px)}
+/* website studio */
+.whd{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px clamp(18px,6vw,80px);background:#fff;border-bottom:1px solid var(--line)}
+.whd b{margin-right:auto;font-size:19px;font-weight:600;padding:8px 0}.whd b img{max-height:44px;display:block}
+.whd button{background:none;border:0;min-height:44px;padding:0;color:var(--muted)}.whd [aria-current]{color:var(--w);font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.site{--accent:var(--w);--accent-dark:var(--w)}
+.site .lead{font-size:clamp(30px,5vw,50px);line-height:1.15;padding-right:max(0px,calc(100% - 15em))}
+.site .intro{max-width:36em;font-size:18px;margin:14px auto 24px;margin-left:max(0px,calc((100% - 1040px)/2))}
+.site h2{font-size:26px;margin-top:56px}
+.gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:30px 44px;padding-top:30px}
+.gs h3{font-size:20px;font-weight:600;margin:0 0 6px}.gs p{white-space:pre-line}
+.cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px;padding-top:28px}.cps img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;display:block;margin-bottom:10px}
+@media(max-width:1000px){.work{grid-template-columns:1fr}.phone{display:none}}
+@media(max-width:720px){
+ .shell{display:block}.side{display:flex;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}.side strong,.side small,.side span{display:none}.side a{white-space:nowrap}
+ .bar{left:0;flex-wrap:wrap}.bar p{width:100%}.bar .btn{flex:1}
+ main{padding-top:22px;padding-bottom:150px}.two{grid-template-columns:1fr;gap:0}
+ .mine{grid-template-columns:1fr 1fr;gap:26px 14px}.hide-s{display:none}.ed{grid-template-columns:1fr}.kho{grid-template-columns:1fr 1fr;gap:20px 14px}.kho b{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+ <nav class="side" aria-label="Quản trị">
+  <strong id="brand">An Nhiên Studio</strong>
+  <a href="#" data-act="list" data-nav="list">Thiệp</a>
+  <a href="#" data-act="mine" data-nav="mine">Mẫu thiệp</a>
+  <a href="#" data-act="leads" data-nav="leads">Khách hỏi</a>
+  <a href="#" data-act="report" data-nav="report">Báo cáo</a>
+  <a href="#" data-act="web" data-nav="web">Website</a>
+  <a href="#" data-act="settings" data-nav="settings">Cài đặt</a>
+  <a href="#" data-act="home">Xem website</a>
+  <a href="#" data-act="logout">Đăng xuất</a>
+  <small>Bản mẫu dùng dữ liệu giả. Ảnh bạn tải lên chỉ nằm trong máy này và mất khi tải lại trang.</small>
+ </nav>
+ <div><p class="lock" id="lock" hidden></p><main id="app" tabindex="-1"></main></div>
+</div>
+<div id="guest" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="ban-mau/thiep.js"></script>
+<script src="ban-mau/trung-tam.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)]
+const esc=Thiep.esc,TPL=Thiep.TPL,MUSIC=Thiep.MUSIC,ME=()=>TT.ag('an-nhien')
+const brand={name:'An Nhiên Studio',color:'#a63d5f',logo:''}
+/* mẫu đại lý được dùng, và mẫu hiện trên website */
+const mine=()=>TT.usable(ME()).filter(k=>TPL[k]),onsite=()=>mine().filter(k=>!ME().hidden.includes(k))
+const DESC={'khoi-mau':'Mảng màu lớn, ngày cưới cỡ to','mot-net':'Một nét vẽ chạy suốt tấm thiệp','thu-son':'Hai cánh cửa Song Hỷ mở ra ảnh cưới','xep-lop':'Mỗi phần là một lớp màu trượt lên nhau','song-hanh':'Ảnh tách đôi rồi khớp lại khi cuộn','cham':'Hai vòng tròn tiến lại gần nhau theo tay cuộn'}
+const HOST='annhienstudio.vn/thiep/'
+const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('')
+const slugify=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+const vnDate=d=>d?Thiep.day(d).dow+', '+d.split('-').reverse().join('/'):''
+
+/* ảnh: thông tin tệp tách khỏi nội dung thiệp */
+const assets={},SETS={'ao-dai':['Áo dài đỏ',['#812625','#fdf0ef','#f4c8c4']],vay:['Váy cưới, phim trường',['#3a3633','#f4f3f1','#d8d4ce']],bien:['Ngoài biển',['#034e7d','#ecf5fd','#bad8f4']],sen:['Đầm sen',['#3d5400','#f1f5eb','#cddbb7']]}
+const ROLE={cover:'Ảnh bìa',bride:'Cô dâu',groom:'Chú rể'}
+const setPhotos=s=>[['bia','cover'],['dau','bride'],['re','groom'],['ngang'],['tran'],['om']].map(([k,role])=>({id:s+'-'+k,role}))
+const ready=Promise.all(Object.keys(SETS).flatMap(s=>setPhotos(s).map(p=>new Promise(ok=>{const m=new Image,url=new URL('assets/common/'+p.id+'.webp',location.href).href;m.onload=m.onerror=()=>{if(m.naturalWidth)assets[p.id]={id:p.id,url,w:m.naturalWidth,h:m.naturalHeight,pal:p.role==='cover'?SETS[s][1]:null,demo:1};ok()};m.src=url}))))
+function pal(cv){const c=document.createElement('canvas');c.width=60;c.height=80;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(cv,0,0,60,80);return Thiep.palette(x.getImageData(0,0,60,80).data)}
+async function readFile(f){const b=await createImageBitmap(f,{imageOrientation:'from-image'}),ow=b.width,oh=b.height,k=Math.min(1,1600/Math.max(ow,oh)),c=document.createElement('canvas');c.width=Math.round(ow*k);c.height=Math.round(oh*k)
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);b.close();const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86)),id='up-'+rand(8)
+ assets[id]={id,blob,url:URL.createObjectURL(blob),w:c.width,h:c.height,pal:pal(c),low:Math.min(ow,oh)<800};return id}
+
+const blank=o=>Object.assign({bride:'',groom:'',date:'',bF:'',bM:'',gF:'',gM:'',tpl:'khoi-mau',style:'photo',tail:rand(4),slug:'',pub:null,events:[{label:'Lễ thành hôn',date:'',time:'',venue:'',addr:''}],words:'Sự hiện diện của bạn là niềm vui lớn của gia đình chúng tôi.',photos:[],music:'auto',gift:{on:false,bank:'',num:'',name:''},studioOn:true,guests:[],replies:[],wishes:[]},o)
+const KEYS=['bride','groom','date','bF','bM','gF','gM','tpl','style','events','words','photos','music','gift','studioOn']
+const snap=i=>JSON.parse(JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,i[k]]))))
+const dirty=i=>i.pub&&JSON.stringify(snap(i))!==JSON.stringify(i.pub)
+const invs=[
+ blank({bride:'Khánh Linh',groom:'Quốc Bảo',slug:'khanh-linh-quoc-bao',date:'2027-02-28',bF:'Nguyễn Văn Thành',bM:'Lê Thu Hương',gF:'Trần Quốc Việt',gM:'Phạm Ngọc Hoa',tpl:'khoi-mau',events:[{label:'Lễ thành hôn',date:'2027-02-28',time:'10:30',venue:'Trung tâm tiệc cưới Hương Cau',addr:'12 Lê Lợi, Huế'}],photos:setPhotos('sen'),guests:[{name:'Anh Tú',key:rand(8),opened:true},{name:'Chị Ngân',key:rand(8)}],replies:[{key:null,name:'Anh Tú',yes:true,n:2}]}),
+ blank({bride:'Phương Thảo',groom:'Minh Quân',slug:'phuong-thao-minh-quan',date:'2027-04-11',events:[{label:'Lễ thành hôn',date:'2027-04-11',time:'',venue:'',addr:''}],tpl:'mot-net'})
+]
+invs[0].replies[0].key=invs[0].guests[0].key;invs[0].pub=snap(invs[0])
+const asks=[]
+let moved=false,cur=null,tab='content',draft=null,sel=null,saving
+const couple=i=>i.bride+' và '+i.groom
+const path=i=>HOST+(i.slug||slugify(i.bride+' '+i.groom)||'ten-hai-ban')+'-'+i.tail
+const glink=(i,g)=>'https://'+path(i)+'?k='+g.key
+
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3600)}
+async function copy(text,msg){
+ try{await navigator.clipboard.writeText(text)}
+ catch{const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+ toast(msg)
+}
+function show(html,nav='list'){$('#app').innerHTML=html;$$('[data-nav]').forEach(a=>{const on=a.dataset.nav===nav;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0);$('#app').focus({preventScroll:true})
+ const x=TT.expired(ME());$('#lock').hidden=!x;$('#lock').textContent=x?'Site đã hết hạn nên tạm khóa phần chỉnh sửa. Thiệp đã gửi vẫn mở được bình thường. Liên hệ nền tảng để gia hạn.':'';$('#app').inert=x&&!['list','leads','report'].includes(nav)}
+
+/* khung thiệp: gửi ảnh một lần, sau đó chỉ gửi nội dung */
+const frames=new Map
+function frame(el,get){frames.set(el,{get,sent:new Set,ok:false});el.src='ban-mau/thiep.html'}
+async function push(el,extra={}){const f=frames.get(el);if(!f?.ok)return;await ready;const m=f.get(),a=m.content.photos.map(p=>assets[p.id]).filter(a=>a&&!f.sent.has(a.id));a.forEach(x=>f.sent.add(x.id))
+ el.contentWindow?.postMessage({...m,...extra,assets:a.map(({url,...r})=>r.blob?r:{...r,url})},'*')}
+addEventListener('message',e=>{for(const[el,f]of frames){if(!el.isConnected){frames.delete(el);continue}if(el.contentWindow!==e.source)continue
+ if(e.data.ready){f.ok=true;f.sent.clear();push(el)}
+ if(e.data.reply)f.reply?.(e.data.reply)
+ if(e.data.lead)asks.unshift({...e.data.lead,src:f.src||'Thiệp',date:TT.today()})
+ if(e.data.esc&&!$('#guest').hidden)act.back()}})
+const data=(c,mode,x={})=>({content:{...c,studio:c.studioOn&&brand.name},x:{mode,...x}})
+
+function list(){cur=null
+ show(`<div class="top"><h1>Thiệp cưới</h1><button class="btn" data-act="new">Tạo thiệp</button></div>
+ <table><thead><tr><th>Cặp đôi</th><th class="hide-s">Ngày cưới</th><th>Trạng thái</th><th><span class="hide-s">Phản hồi</span></th></tr></thead><tbody>
+ ${invs.map((i,n)=>`<tr><td><button class="link" data-act="open" data-n="${n}">${esc(couple(i))}</button></td><td class="hide-s">${vnDate(i.date)}</td><td>${tag(i)}</td><td><span class="hide-s">${i.replies.length}</span></td></tr>`).join('')}
+ </tbody></table>`)}
+const tag=i=>`<span class="tag ${i.pub?'live':''}">${i.pub?'Đã xuất bản':'Nháp'}</span>`
+
+function leads(){cur=null
+ show(`<h1 style="margin-bottom:24px">Khách hỏi</h1>${asks.length?`<table><thead><tr><th>Khách</th><th>Đến từ</th><th></th></tr></thead><tbody>${asks.map((a,n)=>`<tr><td><b style="font-weight:500">${esc(a.name)}</b><br><span class="muted small">${esc(a.phone)}${a.note?'<br>'+esc(a.note):''}</span></td><td>${esc(a.src)}<br><span class="muted small">${TT.vn(a.date)}${a.tpl?', chọn mẫu '+TPL[a.tpl].name:''}</span></td><td><button class="btn ghost" data-act="fromask" data-n="${n}">Tạo thiệp</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty"><h2>Chưa có khách hỏi</h2><p>Người gửi liên hệ từ website hoặc từ cuối thiệp sẽ hiện ở đây.</p><button class="btn" data-act="home">Xem website</button></div>`}`,'leads')}
+
+const pics=(name,on,cls='')=>`<fieldset class="tpl ${cls}"><legend>Mẫu thiệp</legend>${[...new Set([...mine(),...(name==='etpl'?[on]:[])])].map(k=>[k,TPL[k]]).map(([k,t])=>`<label><input type="radio" name="${name}" value="${k}" ${k===on?'checked':''}><span class="pic"><img src="assets/common/mau-${k}.jpg" alt=""></span>${t.name}</label>`).join('')}</fieldset>`
+function create(t){if(!mine().length)return show('<div class="empty"><h2>Chưa có mẫu thiệp nào</h2><p>Liên hệ nền tảng để được mở mẫu theo gói.</p></div>');draft=blank({tpl:mine().includes(t)?t:mine()[0]})
+ show(`<div style="max-width:720px"><button class="link" data-act="list">Về danh sách</button><h1 style="margin-bottom:24px">Tạo thiệp</h1>
+ <form id="fnew" novalidate>
+ <div class="two"><div class="f"><label for="bride">Tên cô dâu</label><input id="bride" name="bride" autocomplete="off"></div>
+ <div class="f"><label for="groom">Tên chú rể</label><input id="groom" name="groom" autocomplete="off"></div></div>
+ <div class="f" style="max-width:260px"><label for="date">Ngày cưới</label><input id="date" name="date" type="date"></div>
+ <div class="f"><span class="lab">Đường dẫn thiệp</span><p id="path">${path(draft)}</p><p class="hint">Bốn ký tự cuối được thêm tự động để người lạ khó đoán ra thiệp.</p></div>
+ ${pics('tpl',draft.tpl)}<p class="hint" style="margin:-14px 0 24px">Đổi mẫu lúc nào cũng được, nội dung và ảnh giữ nguyên.</p>
+ <button class="btn">Tạo bản nháp</button></form></div>`)}
+
+function edit(){const i=cur
+ const t=(k,l)=>`<button role="tab" aria-selected="${tab===k}" data-act="tab" data-k="${k}">${l}</button>`
+ show(`<button class="link" data-act="list">Về danh sách</button>
+ <div class="top" style="margin-bottom:14px"><h1 id="cp">${esc(couple(i))}</h1>${tag(i)}</div>
+ <div class="tabs" role="tablist">${t('content','Nội dung')}${t('guests','Khách và link mời')}${t('replies','Phản hồi')}</div>
+ ${tab==='content'?content(i):tab==='guests'?guests(i):replies(i)}`)
+ if(tab==='content'){const p=$('#pv');if(p)frame(p,()=>data(cur,'preview'));photos();bar();nghe()}}
+const nghe=()=>{const k=cur.music==='none'?null:cur.music==='auto'?TPL[cur.tpl].music:cur.music,b=$('#nghe');if(b.dataset.t===String(k))return;b.dataset.t=k;b.innerHTML=k?`<p class="small" style="margin-bottom:6px">Nghe thử: ${MUSIC[k]}</p><audio controls preload="none" src="assets/nhac/${k}.mp3" style="width:100%;max-width:320px"></audio>`:''}
+const get=k=>k.split('.').reduce((o,x)=>o[x],cur)
+const put=(k,v)=>{const a=k.split('.'),l=a.pop();a.reduce((o,x)=>o[x],cur)[l]=v}
+const inp=(k,l,x='')=>`<div class="f"><label for="${k}">${l}</label><input id="${k}" data-k="${k}" value="${esc(get(k))}" ${x}></div>`
+const evf=i=>i.events.map((e,n)=>`<div class="${i.events.length>1?'evx':''}">${inp(`events.${n}.label`,'Tên lễ')}<div class="two">${inp(`events.${n}.date`,'Ngày','type="date"')}${inp(`events.${n}.time`,'Giờ','type="time"')}</div>${inp(`events.${n}.venue`,'Địa điểm','placeholder="Tên nhà hàng hoặc tư gia"')}${inp(`events.${n}.addr`,'Địa chỉ chỉ đường')}${i.events.length>1?`<button class="link" data-act="evdel" data-n="${n}">Bỏ lễ này</button>`:''}</div>`).join('')+(i.events.length<3?'<button class="btn ghost" data-act="evadd">Thêm một lễ</button>':'')
+function content(i){return `<div class="work"><div>
+ <section class="sec">${pics('etpl',i.tpl,'mini')}<div id="colors"></div></section>
+ <section class="sec"><h2>Ảnh cưới</h2><p class="muted small">Cần một ảnh bìa để xuất bản. Các ảnh khác thêm bao nhiêu cũng được.</p>
+ <div class="drop" id="drop"><input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple hidden><button class="btn" data-act="pickfiles">Tải ảnh lên</button><p class="muted small">Chọn nhiều ảnh cùng lúc, hoặc kéo ảnh vào đây. Nhận ảnh JPG, PNG, WebP.</p></div>
+ <div class="sets small"><span class="muted">Chưa có ảnh? Thử bộ ảnh mẫu:</span>${Object.entries(SETS).map(([k,s])=>`<button class="link" data-act="useset" data-k="${k}">${s[0]}</button>`).join('')}</div>
+ <div id="photos"></div></section>
+ <section class="sec"><h2>Cô dâu và chú rể</h2><p class="muted small">Bỏ trống tên cha mẹ thì thiệp không hiện mục đó.</p>
+ <div class="two">${inp('bride','Tên cô dâu')}${inp('groom','Tên chú rể')}${inp('bF','Cha cô dâu')}${inp('gF','Cha chú rể')}${inp('bM','Mẹ cô dâu')}${inp('gM','Mẹ chú rể')}</div><div style="max-width:260px">${inp('date','Ngày cưới','type="date"')}</div></section>
+ <section class="sec"><h2>Buổi lễ</h2><p class="muted small">Cần đủ tên lễ, ngày giờ và địa điểm để xuất bản.</p><div id="evs">${evf(i)}</div></section>
+ <section class="sec"><h2>Lời mời</h2><p class="muted small">Nhập theo thông tin cặp đôi gửi.</p><textarea id="words" data-k="words" aria-label="Lời mời">${esc(i.words)}</textarea></section>
+ <section class="sec"><h2>Nhạc nền</h2><p class="muted small">Nhạc phát sau khi khách chạm vào thiệp. Khách tắt được bất cứ lúc nào.</p>
+ <div class="f" style="max-width:320px"><label for="music">Bản nhạc</label><select id="music" data-k="music">${[['auto','Theo mẫu thiệp'],...Object.entries(MUSIC),['none','Không có nhạc']].map(([k,l])=>`<option value="${k}" ${k===i.music?'selected':''}>${l}</option>`).join('')}</select></div><div id="nghe"></div></section>
+ <section class="sec"><h2>Mừng cưới</h2><p class="muted small">Khách bấm nút mới thấy số tài khoản.</p>
+ <label class="check"><input type="checkbox" data-c="gift.on" ${i.gift.on?'checked':''}>Cho phép gửi mừng cưới</label>
+ <div style="margin-top:14px" ${i.gift.on?'':'hidden'} id="bankf"><div class="two">${inp('gift.bank','Ngân hàng')}${inp('gift.num','Số tài khoản','inputmode="numeric"')}</div>${inp('gift.name','Tên chủ tài khoản')}</div></section>
+ <section class="sec"><h2>Tên studio</h2><p class="muted small">Tắt khi cặp đôi yêu cầu.</p><label class="check"><input type="checkbox" data-c="studioOn" ${i.studioOn?'checked':''}>Hiện “Thiệp do ${esc(brand.name)} thực hiện” ở cuối thiệp</label></section>
+ <section class="sec"><h2>Cặp đôi soát thiệp</h2><p class="muted small">Gửi trước khi mời khách. Cặp đôi chỉ xem, không sửa được. Link dùng trong 30 ngày.</p>
+ <div class="row"><button class="btn ghost" data-act="couple">Chép link xem thử</button><button class="link" data-act="ascouple">Mở thử như cặp đôi</button></div></section>
+ </div><aside class="phone"><div class="scr"><iframe id="pv" title="Xem trước thiệp"></iframe></div><p class="muted small" id="pvn"></p><p><button class="link" data-act="replay">Phát lại hiệu ứng</button></p></aside></div>
+ <div class="bar" id="bar"></div>`}
+function bar(){const i=cur,d=dirty(i),b=$('#bar');if(!b)return
+ b.innerHTML=`<p class="muted small" role="status">${d?'Đã lưu nháp. Khách vẫn thấy bản cũ.':'Đã lưu'}</p><button class="btn ghost" data-act="preview">Xem trước</button>${d?'<button class="btn" data-act="publish">Cập nhật thiệp</button>':i.pub?'<button class="btn" data-act="tab" data-k="guests">Gửi cho khách</button>':'<button class="btn" data-act="publish">Xuất bản</button>'}`
+ $('#pvn').textContent=i.pub?d?'Bản nháp, chưa gửi tới khách':'Khách đang thấy bản này':'Bản nháp, khách chưa xem được'}
+function changed(){clearTimeout(saving);saving=setTimeout(()=>{if(!cur||tab!=='content')return;const p=$('#pv');if(p)push(p,{still:!moved});moved=false;bar()},180)}
+
+/* ---- ảnh trong màn hình biên tập ---- */
+const RN=['cover','bride','groom'],byRole=r=>cur.photos.find(p=>p.role===r),album=()=>cur.photos.filter(p=>!p.role)
+function colors(){const i=cur,cv=byRole('cover'),c=cv&&assets[cv.id]?.pal,own=i.style[0]==='#'
+ $('#colors').innerHTML=`<fieldset class="cols"><legend>Màu của thiệp</legend>${[['photo','Theo ảnh bìa',c?.[0]||'#3a3633'],...Object.entries(Thiep.PRE).map(([k,[n,p]])=>[k,n,p[0]])].map(([k,n,h])=>`<label><input type="radio" name="style" value="${k}" ${i.style===k?'checked':''}><i style="background:${h}"></i>${n}</label>`).join('')}<label><input type="radio" name="style" value="own" ${own?'checked':''}>Tự chọn<input type="color" id="own" aria-label="Màu tự chọn" value="${own?i.style:'#7a3b5e'}"></label></fieldset>`}
+function photos(){const i=cur,box=$('#photos');if(!box)return;colors()
+ if(!i.photos.length){box.innerHTML='';return}
+ const al=album(),max=TPL[i.tpl].max,s=i.photos.find(p=>p.id===sel),low=i.photos.filter(p=>assets[p.id]?.low).length
+ box.innerHTML=`<div class="roles">${RN.map(r=>{const p=byRole(r);return`<button class="slot ${p?'':'none'}" data-act="${p?'sel':'needrole'}" data-id="${p?.id||''}" data-r="${r}" aria-pressed="${!!p&&p.id===sel}"><span>${p?`<img src="${assets[p.id].url}" alt="" style="object-position:${(p.focus?.x??.5)*100}% ${(p.focus?.y??.3)*100}%">`:'Chưa chọn'}</span>${ROLE[r]}</button>`}).join('')}</div>
+ ${s?editor(s,al):''}
+ ${al.length?`<h2 style="margin-top:22px">Album (${al.length})</h2><p class="muted small">Bấm vào ảnh để chỉnh. Kéo để đổi thứ tự.</p><div class="grid">${al.map((p,n)=>`<button class="th" draggable="true" data-act="sel" data-id="${p.id}" aria-pressed="${p.id===sel}" aria-label="Ảnh ${n+1}"><img src="${assets[p.id].url}" alt="" draggable="false">${n>=max?'<em>Chưa hiện</em>':assets[p.id].low?'<em>Ảnh nhỏ</em>':''}</button>`).join('')}</div>`:''}
+ ${al.length>max?`<p class="warn">Mẫu ${TPL[i.tpl].name} hiện tối đa ${max} ảnh album. ${al.length-max} ảnh cuối chưa hiện trên thiệp. Bạn bỏ bớt, đổi thứ tự hoặc đổi mẫu.</p>`:''}
+ ${low?`<p class="warn">${low} ảnh có kích thước nhỏ nên có thể bị mờ. Xin cặp đôi gửi ảnh gốc, tránh ảnh đã bị Zalo nén.</p>`:''}`}
+function editor(p,al){const n=al.indexOf(p),f={x:p.focus?.x??.5,y:p.focus?.y??(assets[p.id].w>assets[p.id].h?.4:.3)},all=p.fit==='contain'
+ return`<div class="ed" id="ed"><div><button class="pick ${all?'all':''}" id="pick" aria-label="Ảnh đang chỉnh. Bấm vào phần cần giữ, hoặc dùng phím mũi tên"><img src="${assets[p.id].url}" alt="" draggable="false">${all?'':`<i style="left:${f.x*100}%;top:${f.y*100}%"></i>`}</button></div>
+ <div><p style="margin-bottom:14px">${all?'Ảnh này hiện trọn vẹn, có thể chừa viền hai bên.':'Bấm vào phần cần giữ khi ảnh bị cắt. Ảnh một người thì bấm vào mặt, ảnh đôi thì bấm giữa hai khuôn mặt.'}</p>
+ <div class="row" style="margin-bottom:14px">${RN.map(r=>`<button class="sm" data-act="role" data-r="${r}" aria-pressed="${p.role===r}">${ROLE[r]}</button>`).join('')}<button class="sm" data-act="role" data-r="" aria-pressed="${!p.role}">Album</button></div>
+ <label class="check" style="margin-bottom:14px"><input type="checkbox" id="fitall" ${all?'checked':''}>Hiện trọn ảnh, không cắt</label>
+ ${p.role?'':`<div class="f"><label for="cap">Chú thích, không bắt buộc</label><input id="cap" value="${esc(p.cap||'')}" maxlength="60"></div>
+ <div class="row"><button class="sm" data-act="mv" data-d="-1" ${n===0?'disabled':''}>Lên trước</button><button class="sm" data-act="mv" data-d="1" ${n===al.length-1?'disabled':''}>Ra sau</button></div>`}
+ <div class="row"><button class="link" data-act="delphoto">Bỏ ảnh này</button><button class="link" data-act="unsel">Xong</button></div></div></div>`}
+const selP=()=>cur.photos.find(p=>p.id===sel)
+function pick(id){sel=id;photos();const p=$('#pv');if(p)push(p,{show:id,still:true})}
+function focusAt(x,y){const p=selP();if(!p||p.fit==='contain')return;p.focus={x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))};const m=$('#pick i');m.style.left=p.focus.x*100+'%';m.style.top=p.focus.y*100+'%';const s=$(`.slot[data-id="${p.id}"] img`);if(s)s.style.objectPosition=p.focus.x*100+'% '+p.focus.y*100+'%';changed()}
+function setRole(p,r){const old=r&&byRole(r);if(old&&old!==p)delete old.role;if(r)p.role=r;else delete p.role}
+function move(from,to){const al=album(),a=al.splice(from,1)[0];al.splice(to,0,a);cur.photos=[...cur.photos.filter(p=>p.role),...al]}
+async function upload(fs){const i=cur,all=[...fs];if(!all.length)return;const bad=[],n0=i.photos.length;let k=0
+ for(const f of all){toast(`Đang xử lý ảnh ${++k}/${all.length}`);try{i.photos.push({id:await readFile(f)})}catch{bad.push(f)}}
+ const add=i.photos.length-n0;let auto=false;if(add&&!i.photos.some(p=>p.role==='cover')){const p=i.photos.find(p=>!p.role&&assets[p.id].h>assets[p.id].w)||i.photos.find(p=>!p.role);if(p){p.role='cover';auto=true}}
+ if(cur===i&&tab==='content'){photos();$$('.err.ph').forEach(e=>e.remove());changed()}
+ const heic=bad.some(f=>/\.hei[cf]$/i.test(f.name))
+ toast((add?`Đã thêm ${add} ảnh.`:'Chưa thêm được ảnh nào.')+(auto?' Ảnh bìa đang lấy tạm, bấm ảnh khác để đổi.':'')+(bad.length?` ${bad.length} tệp không mở được${heic?', ảnh HEIC của iPhone cần đổi sang JPG':''}.`:''))}
+
+function guests(i){
+ if(!i.pub)return `<div class="empty"><h2>Xuất bản thiệp để lấy link mời</h2><p>Khi còn là nháp, khách mở link sẽ không thấy gì.</p><button class="btn" data-act="publish">Xuất bản</button></div>`
+ return `<div style="max-width:860px"><section class="sec"><h2>Thêm khách</h2><p class="muted small">Dán danh sách từ Zalo hoặc Excel, mỗi dòng một tên. Mỗi người có một link riêng, thiệp hiện đúng tên người đó.</p>
+ <label for="names">Tên khách</label><textarea id="names" placeholder="Mai Anh&#10;Bác Hùng&#10;Cô Lan"></textarea><button class="btn" style="margin-top:12px" data-act="add">Thêm khách</button></section>
+ <section class="sec"><div class="top" style="margin-bottom:8px"><h2>Khách mời (${i.guests.length})</h2>${i.guests.length?'<button class="btn" data-act="copyall">Chép tất cả link</button>':''}</div>
+ ${i.guests.length?`<table><tbody>${i.guests.map((g,n)=>`<tr><td><b style="font-weight:500">${esc(g.name)}</b><br><span class="muted small">${g.opened?'Đã mở thiệp':'Chưa mở'}</span></td><td><button class="link" data-act="asguest" data-n="${n}">Mở thử</button>&emsp;<button class="btn ghost" data-act="copy1" data-n="${n}">Chép link</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">Chưa có khách nào. Dán danh sách tên ở trên để tạo link.</p>'}</section>
+ <section class="sec"><h2>Link chung</h2><p class="muted small">Dùng cho nhóm chat. Thiệp không hiện tên riêng, và mỗi lần trả lời được tính là một người mới.</p><div class="row"><button class="btn ghost" data-act="copyshared">Chép link chung</button><button class="link" data-act="asshared">Mở thử</button></div></section></div>`}
+
+function replies(i){
+ const yes=i.replies.filter(r=>r.yes),ppl=yes.reduce((a,r)=>a+r.n,0),miss=i.guests.filter(g=>!i.replies.some(r=>r.key===g.key)),wait=i.wishes.filter(w=>!w.ok)
+ if(!i.pub)return `<div class="empty"><h2>Chưa có phản hồi</h2><p>Phản hồi xuất hiện ở đây sau khi thiệp được xuất bản và gửi cho khách.</p></div>`
+ return `<div style="max-width:860px"><div class="stats"><p><b>${ppl}</b>người sẽ đến</p><p><b>${yes.length}</b>lời nhận tham dự</p><p><b>${i.replies.length-yes.length}</b>lời báo vắng</p><p><b>${miss.length}</b>khách chưa trả lời</p></div>
+ <section class="sec"><h2>Lời chúc chờ duyệt (${wait.length})</h2>${wait.length?wait.map(w=>`<div class="wish"><p>“${esc(w.text)}”<br><span class="muted small">${esc(w.name)}</span></p><button class="btn" data-act="approve" data-n="${i.wishes.indexOf(w)}">Duyệt</button></div>`).join(''):'<p class="muted">Không có lời chúc nào đang chờ.</p>'}</section>
+ <section class="sec"><h2>Khách đã trả lời (${i.replies.length})</h2>${i.replies.length?`<table><tbody>${i.replies.map(r=>`<tr><td>${esc(r.name)}${r.key?'':'<br><span class="muted small">Từ link chung</span>'}</td><td>${r.yes?'Đến, '+r.n+' người':'Không đến được'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">Chưa có ai trả lời.</p>'}</section>
+ <section class="sec"><h2>Khách chưa trả lời (${miss.length})</h2>${miss.length?`<p class="muted small">Chép tin nhắn rồi tự gửi qua Zalo.</p><table><tbody>${miss.map(g=>`<tr><td>${esc(g.name)}<br><span class="muted small">${g.opened?'Đã mở thiệp':'Chưa mở'}</span></td><td><button class="btn ghost" data-act="remind" data-n="${i.guests.indexOf(g)}">Chép tin nhắn nhắc</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">Mọi khách trong danh sách đã trả lời.</p>'}</section></div>`}
+/* ---- lớp phủ: khách mời, cặp đôi, website ---- */
+let pick0=null
+function over(bar,html){const box=$('#guest');$('#toast').hidden=true;box.innerHTML=`<div class="gbar"><span>${bar}</span><button data-act="back">Về quản trị</button></div>${html}`;box.hidden=false;box.scrollTop=0;$('.shell').inert=true;$('.gbar button').focus()}
+function cardView(bar,note,get,reply,foot=''){over(bar,`${note?`<p class="note">${note}</p>`:''}<iframe id="gf" title="Thiệp cưới"></iframe>${foot}`);const f=$('#gf');frame(f,get);Object.assign(frames.get(f),{reply,src:cur&&'Thiệp '+couple(cur)})}
+function guestView(person){const i=cur;i.views=(i.views||0)+1;if(person)person.opened=true
+ const old=person&&i.replies.find(r=>r.key===person.key)
+ cardView(person?'Đang xem như '+esc(person.name):'Đang xem bằng link chung','',()=>data(i.pub,'guest',{guest:person?.name,old:old&&{yes:old.yes,n:old.n},wishes:i.wishes.filter(w=>w.ok)}),r=>{const key=person?person.key:null,o=key&&i.replies.find(x=>x.key===key);o?Object.assign(o,{yes:r.yes,n:r.n}):i.replies.push({key,name:r.name,yes:r.yes,n:r.n});if(r.wish)i.wishes.push({name:r.name,text:r.wish,ok:false})})}
+
+const SAMPLE=(tpl,set)=>blank({bride:'Thu Hà',groom:'Đức Minh',date:'2027-03-20',bF:'Nguyễn Văn An',bM:'Trần Thị Bình',gF:'Lê Quang Dũng',gM:'Phạm Thu Lan',tpl,events:[{label:'Lễ thành hôn',date:'2027-03-20',time:'11:00',venue:'Nhà hàng Hoa Sen',addr:'25 Trần Phú, Hải Phòng'}],photos:setPhotos(set)})
+function kho(){pick0=null;site('kho',`<h1>Chọn mẫu thiệp cưới</h1><p class="muted">Bấm vào mẫu để xem thiệp hoàn chỉnh. Ảnh và tên sẽ được thay bằng của hai bạn.</p>${onsite().length?khoGrid(onsite()):'<div class="empty" style="margin-top:28px"><h2>Đang cập nhật mẫu</h2><p>Để lại số điện thoại, studio sẽ gửi mẫu cho hai bạn.</p><button class="btn" data-act="lienhe">Liên hệ studio</button></div>'}`)}
+const khoGrid=l=>`<div class="kho">${l.map(k=>`<button data-act="mau" data-k="${k}"><img src="assets/common/mau-${k}.jpg" alt=""><b>${TPL[k].name}</b><span class="muted small">${DESC[k]}</span></button>`).join('')}</div>`
+const START={'khoi-mau':'ao-dai','mot-net':'vay','cham':'sen','thu-son':'ao-dai','xep-lop':'bien','song-hanh':'vay'}
+function mau(k){pick0={tpl:k,set:START[k]};cardView('Thiệp mẫu '+TPL[k].name,'',()=>data(SAMPLE(pick0.tpl,pick0.set),'sample'),null,`<div class="choose"><label>Xem với ảnh <select id="cset">${Object.entries(SETS).map(([s,v])=>`<option value="${s}" ${s===pick0.set?'selected':''}>${v[0]}</option>`).join('')}</select></label><button class="btn ghost" data-act="kho">Mẫu khác</button><button class="btn" data-act="lienhe">Chọn mẫu này</button></div>`)}
+function lienhe(){const t=pick0&&TPL[pick0.tpl];site('lienhe',`<div style="max-width:480px;margin-left:max(0px,calc((100% - 1040px)/2))"><h1>${esc(pages.lienhe.title)}</h1><p class="muted" style="margin-bottom:22px">${esc(pages.lienhe.intro)}</p><form id="fask" novalidate>${t?`<div class="row" style="margin-bottom:20px"><img src="assets/common/mau-${pick0.tpl}.jpg" alt="" style="width:64px;height:88px;object-fit:cover;object-position:top"><p>Mẫu đã chọn<br><b style="font-weight:600">${t.name}</b><br><button type="button" class="link" data-act="kho">Đổi mẫu</button></p></div>`:''}<div class="f"><label for="an">Tên của bạn</label><input id="an" autocomplete="name"></div><div class="f"><label for="ap">Số điện thoại</label><input id="ap" type="tel" inputmode="tel" autocomplete="tel"></div><div class="f"><label for="at">Lời nhắn, không bắt buộc</label><textarea id="at" placeholder="Ví dụ: cưới tháng 3, cần thiệp trước Tết"></textarea></div><button class="btn">Gửi cho studio</button></form></div>${secs('lienhe')}`)}
+
+function publish(){const i=cur;const miss=[];if(!byRole('cover'))miss.push(['drop','Chọn ảnh bìa']);if(!i.bride.trim())miss.push(['bride','Nhập tên cô dâu']);if(!i.groom.trim())miss.push(['groom','Nhập tên chú rể']);if(!i.date)miss.push(['date','Chọn ngày cưới'])
+ i.events.forEach((e,n)=>[['label','Nhập tên lễ'],['date','Chọn ngày'],['time','Chọn giờ'],['venue','Nhập địa điểm']].forEach(([k,t])=>{if(!e[k].trim())miss.push([`events.${n}.${k}`,t])}))
+ if(miss.length){if(tab!=='content'){tab='content';edit()}
+  $$('.err').forEach(e=>e.remove())
+  miss.forEach(([k,t])=>{const e=document.getElementById(k);if(k!=='drop')e.setAttribute('aria-invalid','true');e.insertAdjacentHTML('afterend',`<p class="err ${k==='drop'?'ph':''}">${t} để xuất bản.</p>`)})
+  const f=document.getElementById(miss[0][0]);(miss[0][0]==='drop'?$('.btn',f):f).focus();f.scrollIntoView({block:'center'});toast(`Còn ${miss.length} chỗ cần bổ sung.`);return}
+ const again=!!i.pub;i.pub=snap(i);if(again){bar();return toast('Đã cập nhật. Khách mở lại thiệp sẽ thấy bản mới.')}
+ tab='guests';edit();toast('Đã xuất bản. Giờ bạn có thể lấy link mời.')}
+
+const act={
+ list,leads,new:()=>create(),open:e=>{cur=invs[e.dataset.n];tab='content';sel=null;edit()},tab:e=>{tab=e.dataset.k;edit()},publish,
+ fromask:e=>create(asks[e.dataset.n].tpl),
+ pickfiles:()=>$('#files').click(),
+ useset:async e=>{await ready;const k=e.dataset.k,keep=cur.photos.filter(p=>!assets[p.id].demo);const add=setPhotos(k).filter(p=>assets[p.id]);add.forEach(p=>{if(keep.some(q=>q.role&&q.role===p.role))delete p.role});cur.photos=[...keep,...add];sel=null;photos();$$('.err.ph').forEach(x=>x.remove());changed();toast('Đã dùng bộ ảnh '+SETS[k][0]+'.')},
+ replay:()=>$('#pv').contentWindow.postMessage({replay:1},'*'),
+ sel:e=>pick(e.dataset.id),needrole:e=>toast(`Bấm vào một ảnh trong album rồi chọn “${ROLE[e.dataset.r]}”.`),unsel:()=>{sel=null;photos()},
+ role:e=>{setRole(selP(),e.dataset.r);photos();changed()},
+ mv:e=>{const n=album().indexOf(selP());move(n,n+ +e.dataset.d);photos();changed()},
+ delphoto:()=>{cur.photos=cur.photos.filter(p=>p.id!==sel);sel=null;photos();changed();toast('Đã bỏ ảnh khỏi thiệp.')},
+ evadd:()=>{cur.events.push({label:'',date:cur.date,time:'',venue:'',addr:''});$('#evs').innerHTML=evf(cur);document.getElementById(`events.${cur.events.length-1}.label`).focus();changed()},
+ evdel:e=>{cur.events.splice(+e.dataset.n,1);$('#evs').innerHTML=evf(cur);changed()},
+ preview:()=>cardView('Xem trước, chỉ studio thấy','',()=>data(cur,'preview')),
+ couple:()=>copy('https://annhienstudio.vn/xem-thu/'+rand(16),'Đã chép link xem thử, gửi cho cặp đôi qua Zalo.'),
+ ascouple:()=>cardView('Đang xem như cặp đôi','Bản xem thử, chưa gửi khách. Hai bạn soát giúp tên, ngày giờ và địa chỉ, cần sửa thì nhắn studio.',()=>data(cur,'review')),
+ add:()=>{const seen=new Set(cur.guests.map(x=>x.name.toLowerCase()));let n=0,d=0
+  for(const l of $('#names').value.split('\n')){const s=l.trim().replace(/\s+/g,' ');if(!s)continue;if(seen.has(s.toLowerCase())){d++;continue}seen.add(s.toLowerCase());cur.guests.push({name:s,key:rand(8)});n++}
+  if(!n&&!d)return toast('Nhập ít nhất một tên.')
+  edit();toast('Đã thêm '+n+' khách.'+(d?' Bỏ qua '+d+' tên trùng.':''))},
+ copy1:e=>{const x=cur.guests[e.dataset.n];copy(glink(cur,x),'Đã chép link của '+x.name+'.')},
+ copyall:()=>copy(cur.guests.map(x=>x.name+': '+glink(cur,x)).join('\n'),'Đã chép '+cur.guests.length+' link kèm tên.'),
+ copyshared:()=>copy('https://'+path(cur),'Đã chép link chung.'),
+ asguest:e=>guestView(cur.guests[e.dataset.n]),asshared:()=>guestView(),
+ remind:e=>{const x=cur.guests[e.dataset.n];copy(`Chào ${x.name}, ${couple(cur)} mong nhận được câu trả lời của bạn để chuẩn bị tiệc chu đáo. Bạn mở thiệp tại đây nhé: ${glink(cur,x)}`,'Đã chép tin nhắn cho '+x.name+'.')},
+ approve:e=>{cur.wishes[e.dataset.n].ok=true;edit();toast('Đã duyệt. Lời chúc hiện trên thiệp.')},
+ kho,mau:e=>mau(e.dataset.k),lienhe,
+ back:()=>{const y=scrollY;$('#guest').hidden=true;$('#guest').innerHTML='';$('.shell').inert=false;if(cur){if(tab!=='content')edit();scrollTo(0,y)}else if($('[data-nav=leads]').classList.contains('on'))leads();else if($('[data-nav=report]').classList.contains('on'))report()}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b){e.preventDefault();act[b.dataset.act](b)}
+ const k=e.target.closest('#pick');if(k&&e.detail){const r=$('img',k).getBoundingClientRect();focusAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#guest').hidden)act.back()
+ if(e.target.id==='pick'&&e.key.startsWith('Arrow')){e.preventDefault();const p=selP(),m=$('#pick i');if(m)focusAt(parseFloat(m.style.left)/100+({ArrowLeft:-.04,ArrowRight:.04}[e.key]||0),parseFloat(m.style.top)/100+({ArrowUp:-.04,ArrowDown:.04}[e.key]||0))}})
+const clear=t=>{t.removeAttribute('aria-invalid');if(t.nextElementSibling?.classList.contains('err'))t.nextElementSibling.remove()}
+document.addEventListener('input',e=>{const t=e.target
+ if(t.form?.id==='fnew'&&t.name in draft){draft[t.name]=t.value;$('#path').textContent=path(draft);clear(t)}
+ if(t.form?.id==='fask')clear(t)
+ if(t.dataset.k&&cur){const old=cur.date;put(t.dataset.k,t.value);clear(t)
+  if(t.dataset.k==='date')cur.events.forEach((v,n)=>{if(!v.date||v.date===old){v.date=t.value;const x=document.getElementById(`events.${n}.date`);x.value=t.value;clear(x)}})
+  if(/^(bride|groom)$/.test(t.dataset.k))$('#cp').textContent=couple(cur);if(t.dataset.k==='music')nghe();changed()}
+ if(t.dataset.c&&cur){put(t.dataset.c,t.checked);if(t.dataset.c==='gift.on')$('#bankf').hidden=!t.checked;changed()}
+ if(t.name==='etpl'){cur.tpl=t.value;moved=true;photos();nghe();changed()}
+ if(t.name==='style'){cur.style=t.value==='own'?$('#own').value:t.value;changed()}
+ if(t.id==='own'){cur.style=t.value;$('[name=style][value=own]').checked=true;changed()}
+ if(t.id==='fitall'){const p=selP();t.checked?p.fit='contain':delete p.fit;photos();$('#fitall').focus();changed()}
+ if(t.id==='cap'){selP().cap=t.value;changed()}
+ if(t.id==='cset'){pick0.set=t.value;push($('#gf'))}
+})
+document.addEventListener('change',e=>{if(e.target.id==='files'){upload(e.target.files);e.target.value=''}})
+/* kéo ảnh từ máy vào, và kéo để đổi thứ tự */
+let drag=null
+document.addEventListener('dragstart',e=>{const t=e.target.closest?.('.th');if(t){drag=t.dataset.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag)}})
+document.addEventListener('dragover',e=>{const t=e.target.closest?.('.th'),d=$('#drop');if(drag){if(t){e.preventDefault();$$('.th.over').forEach(x=>x.classList.remove('over'));t.classList.add('over')}}else if(d&&e.dataTransfer.types.includes('Files')){e.preventDefault();d.classList.add('on')}})
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('#drop')?.classList.remove('on')})
+document.addEventListener('drop',e=>{const t=e.target.closest?.('.th');if(drag&&t){e.preventDefault();const ids=album().map(p=>p.id);move(ids.indexOf(drag),ids.indexOf(t.dataset.id));photos();changed()}else if(!drag&&e.dataTransfer.files.length){e.preventDefault();if($('#drop')){$('#drop').classList.remove('on');upload(e.dataTransfer.files)}}})
+document.addEventListener('dragend',()=>{drag=null;$$('.th.over').forEach(x=>x.classList.remove('over'))})
+function check(list){let first;$$('.err').forEach(x=>x.remove());for(const[id,ok,m]of list)if(!ok){const x=$('#'+id);x.setAttribute('aria-invalid','true');x.insertAdjacentHTML('afterend','<p class="err">'+m+'</p>');first??=x}first?.focus();return!first}
+document.addEventListener('submit',e=>{e.preventDefault()
+ if(e.target.id==='fnew'){if(!check([['bride',draft.bride.trim(),'Nhập tên cô dâu.'],['groom',draft.groom.trim(),'Nhập tên chú rể.'],['date',draft.date,'Chọn ngày cưới.']]))return
+  draft.bride=draft.bride.trim();draft.groom=draft.groom.trim();draft.slug=slugify(draft.bride+' '+draft.groom);draft.events[0].date=draft.date;invs.unshift(draft);cur=draft;tab='content';sel=null;edit();toast('Đã tạo bản nháp. Thêm ảnh, giờ và địa điểm để xuất bản.')}
+ if(e.target.id==='fask'){const n=$('#an').value.trim(),p=$('#ap').value.replace(/[\s.]/g,'');if(!check([['an',n,'Nhập tên của bạn.'],['ap',/^(0|\+84)\d{9}$/.test(p),'Nhập số điện thoại đủ 10 số.']]))return
+  asks.unshift({name:n,phone:$('#ap').value.trim(),note:$('#at').value.trim(),tpl:pick0?.tpl,src:'Website',date:TT.today()});site('lienhe',`<div style="max-width:480px;margin-left:max(0px,calc((100% - 1040px)/2))"><h1>Đã gửi cho studio</h1><p style="margin-bottom:22px">Cảm ơn ${esc(n)}. Studio sẽ gọi tới số ${esc($('#ap').value)}.</p><button class="btn ghost" data-act="kho">Xem các mẫu khác</button></div>`)}
+})
+</script>
+<script src="ban-mau/quan-tri.js"></script>
+</body>
+</html>

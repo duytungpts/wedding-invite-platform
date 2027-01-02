@@ -1,36 +1,30 @@
-import Link from "next/link";
-import { DEFAULT_SITE_PAGES } from "@wedding/core";
-import { getContainer } from "@web/composition";
-import { Button } from "@web/components/ui/button";
-
-export const dynamic = "force-dynamic";
+import { IncludedList } from "@web/components/site/included";
+import { InviteCall } from "@web/components/site/invite-call";
+import { sitePage } from "@web/lib/site-page";
 
 export default async function PricingPage() {
-  const container = getContainer();
-  const page =
-    (await container.sitePages.get(container.agencyId, "pricing").catch(() => null)) ??
-    DEFAULT_SITE_PAGES.pricing;
-
+  const page = await sitePage("pricing");
   return (
-    <div className="space-y-8">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold text-wed-ink">{page.heroTitle}</h1>
-        <p className="text-wed-muted max-w-2xl">{page.heroSubtitle}</p>
-      </header>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {page.sections.map((sec, i) => (
-          <div key={i} className="rounded-xl border border-wed-line bg-white p-6 flex flex-col justify-between gap-4">
-            <div className="space-y-2">
-              <h2 className="text-xl font-semibold text-wed-ink">{sec.heading}</h2>
-              <p className="text-sm text-wed-muted leading-relaxed">{sec.body}</p>
-            </div>
-            <Link href="/lien-he">
-              <Button className="w-full">Đăng ký tư vấn</Button>
-            </Link>
-          </div>
-        ))}
-      </div>
-    </div>
+    <>
+      <h1>{page.heroTitle}</h1>
+      <p className="intro">{page.heroSubtitle}</p>
+      {page.sections.length > 0 && (
+        <div className="gia">
+          {page.sections.map((s, i) => {
+            // Dòng đầu là giá, các dòng sau là mô tả. Trang Website của studio có ghi rõ cách viết này
+            const [price, ...rest] = s.body.split("\n");
+            return (
+              <section key={i}>
+                <h2>{s.heading}</h2>
+                <p className="tien">{price}</p>
+                {rest.length > 0 && <p>{rest.join("\n")}</p>}
+              </section>
+            );
+          })}
+        </div>
+      )}
+      <IncludedList />
+      <InviteCall title="Chưa biết chọn gói nào?" button="Nhờ studio tư vấn" />
+    </>
   );
 }

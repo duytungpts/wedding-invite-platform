@@ -1,155 +1,89 @@
 import { describe, expect, it } from "vitest";
-import { Couple, Guest, Invitation } from "../invitation/entities";
-import { EventInfo, Slug, WeddingDate } from "../invitation/value-objects";
 import { NotFoundError, PolicyBlockedError } from "../invitation/errors";
-import { RateLimitError, RecordView, SubmitRsvp, SubmitWish } from "./use-cases";
 import {
-  FixedClock,
-  InMemoryGuestResponseRepository,
-  InMemoryInvitationRepository,
-  InMemoryRateLimiter,
-  InMemorySummaryStore,
-  InMemoryViewStore,
-  makeSequentialIdFactory,
-  StaticLicenseVerifier,
+  FixedClock, fullContent, InMemoryGuestRepository, InMemoryGuestResponseRepository, InMemoryInvitationRepository, InMemoryRateLimiter,
+  InMemorySummaryStore, InMemoryViewStore, invitationRow, makeSequentialIdFactory, publishedRow, StaticLicenseVerifier,
 } from "../testing/in-memory";
-import { signGuestLink } from "../shared-kernel/tokens";
-import type { InvitationConfig } from "../shared-kernel/template-config.schema";
+import { RateLimitError, RecordView, RevealGift, SubmitRsvp, SubmitWish } from "./use-cases";
 
-const clock = new FixedClock(new Date("2026-04-01T09:00:00Z"));
-const config: InvitationConfig = {
-  theme: { primary: "#a63d5f", secondary: "#111111", fontTitle: "T", fontBody: "B" },
-  musicKey: null,
-  sections: [{ kind: "hero", title: "", subtitle: "", coverImage: "https://example.com/c.jpg" }],
-};
+const SLUG = "thu-ha-duc-minh-ab12";
+const HUNG = { id: "g-1", invitationId: "inv-1", name: "Bác Hùng", key: "khoa-hung", firstOpenedAt: null };
 
-const GUEST_SECRET = "guest-secret";
-
-async function seedPublished(weddingIso = "2026-05-18T08:00:00Z") {
-  const repo = new InMemoryInvitationRepository();
-  const inv = Invitation.create({
-    id: "inv-1",
-    agencyId: "local",
-    couple: new Couple({ id: "c-1", agencyId: "local", brideName: "Hương", groomName: "Minh", weddingDate: WeddingDate.from("2026-05-18") }),
-    slug: Slug.from("minh-huong"),
-    templateId: "classic",
-    config,
-  });
-  inv.replaceEvents([EventInfo.from("Lễ Vu Quy", weddingIso, "Nhà trai")]);
-  inv.publish({ now: () => new Date("2026-01-05T00:00:00Z") });
-  await repo.save(inv);
-  return repo;
-}
-
-function makeDeps(repo = new InMemoryInvitationRepository(), license = new StaticLicenseVerifier("active")) {
+async function setup(row = publishedRow(), status: "active" | "lapsed" = "active", at = "2027-03-01T00:00:00Z") {
+  const clock = new FixedClock(new Date(at));
+  const invitations = new InMemoryInvitationRepository();
+  await invitations.create(row);
+  const guests = new InMemoryGuestRepository();
+  await guests.add("local", [HUNG]);
   const responses = new InMemoryGuestResponseRepository();
   const summary = new InMemorySummaryStore(responses);
-  const deps = {
-    responses,
-    invitations: repo,
-    limiter: new InMemoryRateLimiter(clock),
-    summary,
-    clock,
-    makeId: makeSequentialIdFactory(),
-    guestSecret: GUEST_SECRET,
-    license,
-  };
-  return { deps, responses, summary };
+  const deps = { responses, invitations, guests, summary, clock, limiter: new InMemoryRateLimiter(clock), makeId: makeSequentialIdFactory(), license: new StaticLicenseVerifier(status) };
+  const rsvp = (o: { guestKey?: string | null; attending?: boolean; senderName?: string; partySize?: number; ipHash?: string } = {}) =>
+    new SubmitRsvp(deps).execute({ slug: SLUG, agencyId: "local", guestKey: null, senderName: "Khách", attending: true, partySize: 1, ipHash: "ip", ...o });
+  return { ...deps, deps, rsvp };
 }
 
-describe("SubmitRsvp", () => {
-  it("guest gửi 2 lần → latest-wins, summary đếm 1 (Review Focus 1)", async () => {
-    const repo = await seedPublished();
-    const { deps, responses, summary } = makeDeps(repo);
-    const token = signGuestLink(GUEST_SECRET, { invitationId: "inv-1", guestId: "g-1", name: "Bác Hùng" });
-    const uc = new SubmitRsvp(deps);
-    await uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: token, senderName: "Bác Hùng", attending: true, partySize: 2, ipHash: "ip1" });
-    await uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: token, senderName: "Bác Hùng", attending: false, partySize: 0, ipHash: "ip1" });
-    const rows = await responses.listByInvitation("inv-1");
-    expect(rows).toHaveLength(1);
-    expect(rows[0]?.attending).toBe(false);
-    await summary.recount("inv-1");
-    expect(await summary.get("inv-1")).toEqual({ rsvpYes: 0, rsvpNo: 1, wishes: 0 });
+describe("xác nhận tham dự", () => {
+  it("khách có link riêng đổi ý thì tính lần cuối, dùng đúng tên trong danh sách", async () => {
+    const s = await setup();
+    await s.rsvp({ guestKey: "khoa-hung", senderName: "Ai đó", partySize: 2 });
+    await s.rsvp({ guestKey: "khoa-hung", attending: false, partySize: 0 });
+    expect(await s.responses.listByInvitation("inv-1")).toMatchObject([{ senderName: "Bác Hùng", attending: false }]);
+    expect(await s.summary.get("inv-1")).toMatchObject({ rsvpYes: 0, rsvpNo: 1 });
   });
-
-  it("anonymous gửi 2 lần → 2 hàng nhãn khách lạ", async () => {
-    const repo = await seedPublished();
-    const { deps, responses } = makeDeps(repo);
-    const uc = new SubmitRsvp(deps);
-    await uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: null, senderName: "Khách lạ", attending: true, partySize: 1, ipHash: "ip2" });
-    await uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: null, senderName: "Khách lạ 2", attending: true, partySize: 1, ipHash: "ip3" });
-    const rows = await responses.listByInvitation("inv-1");
-    expect(rows).toHaveLength(2);
-    expect(rows.every((r) => r.source.kind === "anonymous")).toBe(true);
+  it("link chung ghi từng lần, mã sai coi như link chung", async () => {
+    const s = await setup();
+    await s.rsvp();
+    await s.rsvp({ guestKey: "khong-co" });
+    expect((await s.responses.listByInvitation("inv-1")).map((r) => r.source.kind)).toEqual(["anonymous", "anonymous"]);
   });
-
-  it("token giả mạo → xử lý như anonymous, không crash (Review Focus 2)", async () => {
-    const repo = await seedPublished();
-    const { deps, responses } = makeDeps(repo);
-    const uc = new SubmitRsvp(deps);
-    await uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: "fake.sig", senderName: "Ai đó", attending: true, partySize: 1, ipHash: "ip4" });
-    const rows = await responses.listByInvitation("inv-1");
-    expect(rows[0]?.source.kind).toBe("anonymous");
+  it("quá 5 lần mỗi phút thì chặn", async () => {
+    const s = await setup();
+    for (let i = 0; i < 5; i++) await s.rsvp();
+    await expect(s.rsvp()).rejects.toThrow(RateLimitError);
+    await s.rsvp({ ipHash: "khac" });
   });
-
-  it("burst 6 request/1 phút → lần 6 throw RateLimitError (Review Focus 4)", async () => {
-    const repo = await seedPublished();
-    const { deps } = makeDeps(repo);
-    const uc = new SubmitRsvp(deps);
-    for (let i = 0; i < 5; i++) {
-      await uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: null, senderName: `Khách ${i}`, attending: true, partySize: 1, ipHash: "same-ip" });
-    }
-    await expect(
-      uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: null, senderName: "Khách 6", attending: true, partySize: 1, ipHash: "same-ip" }),
-    ).rejects.toThrow(RateLimitError);
+  it("nháp thì không gửi được", async () => {
+    await expect((await setup(invitationRow())).rsvp()).rejects.toThrow(NotFoundError);
   });
-
-  it("slug không tồn tại → NotFoundError", async () => {
-    const { deps } = makeDeps();
-    const uc = new SubmitRsvp(deps);
-    await expect(
-      uc.execute({ slug: "khong-co", agencyId: "local", guestToken: null, senderName: "X", attending: true, partySize: 1, ipHash: "ip" }),
-    ).rejects.toThrow(NotFoundError);
-  });
-
-  it("lapsed + lễ đã qua cửa sổ +7 ngày → PolicyBlockedError", async () => {
-    const repo = await seedPublished("2026-02-01T08:00:00Z");
-    const { deps } = makeDeps(repo, new StaticLicenseVerifier("lapsed"));
-    const uc = new SubmitRsvp(deps);
-    await expect(
-      uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: null, senderName: "X", attending: true, partySize: 1, ipHash: "ip" }),
-    ).rejects.toThrow(PolicyBlockedError);
+  it("site hết hạn quá 7 ngày sau lễ thì đóng", async () => {
+    await expect((await setup(publishedRow(), "lapsed", "2027-03-28T00:00:00Z")).rsvp()).rejects.toThrow(PolicyBlockedError);
   });
 });
 
-describe("SubmitWish", () => {
-  it("wish vào hàng chờ duyệt, không hiện ngay", async () => {
-    const repo = await seedPublished();
-    const { deps, responses, summary } = makeDeps(repo);
-    const uc = new SubmitWish(deps);
-    await uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: null, senderName: "Bác Ba", message: "Trăm năm hạnh phúc!", ipHash: "ip5" });
-    const rows = await responses.listByInvitation("inv-1");
-    expect(rows[0]?.approved).toBe(false);
-    await summary.recount("inv-1");
-    expect((await summary.get("inv-1")).wishes).toBe(0);
-  });
+it("lời chúc vào hàng chờ duyệt", async () => {
+  const s = await setup();
+  await new SubmitWish(s.deps).execute({ slug: SLUG, agencyId: "local", guestKey: "khoa-hung", senderName: "", message: "Trăm năm hạnh phúc!", ipHash: "ip" });
+  expect(await s.responses.listByInvitation("inv-1")).toMatchObject([{ approved: false, senderName: "Bác Hùng" }]);
+  expect((await s.summary.get("inv-1")).wishes).toBe(0);
 });
 
-describe("RecordView", () => {
-  it("mở 2 lần: firstOpenedAt giữ lần đầu, counter ngày = 2", async () => {
-    const repo = await seedPublished();
-    const invSeed = (await repo.byId("inv-1", "local"))!;
-    invSeed.guests.push(new Guest("g-1", "inv-1", "Bác Hùng", 0));
-    const { deps } = makeDeps(repo);
+describe("ghi lượt mở", () => {
+  it("giữ giờ mở đầu tiên, đếm theo ngày Việt Nam", async () => {
+    const s = await setup();
     const viewStore = new InMemoryViewStore();
-    const uc = new RecordView({ ...deps, viewStore });
-    const token = signGuestLink(GUEST_SECRET, { invitationId: "inv-1", guestId: "g-1", name: "Bác Hùng" });
-    await uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: token });
-    clock.setTo(new Date("2026-04-02T09:00:00Z"));
-    await uc.execute({ slug: "minh-huong", agencyId: "local", guestToken: token });
-    const inv = (await repo.byId("inv-1", "local"))!;
-    expect(inv.guests.find((g) => g.id === "g-1")?.firstOpenedAt?.toISOString()).toBe("2026-04-01T09:00:00.000Z");
-    expect(viewStore.days.get("local::inv-1::2026-04-02")).toBe(1);
-    expect(viewStore.days.get("local::inv-1::2026-04-01")).toBe(1);
+    const open = async () => new RecordView({ ...s.deps, viewStore }).execute({ invitationId: "inv-1", agencyId: "local", guest: (await s.guests.byKey("inv-1", "khoa-hung"))! });
+    s.clock.setTo(new Date("2027-03-01T16:59:00Z"));
+    await open();
+    s.clock.setTo(new Date("2027-03-01T17:00:00Z"));
+    await open();
+    expect(s.guests.rows[0]?.firstOpenedAt?.toISOString()).toBe("2027-03-01T16:59:00.000Z");
+    expect([...viewStore.days]).toEqual([["local::inv-1::2027-03-01", 1], ["local::inv-1::2027-03-02", 1]]);
   });
+  it("khách mở link không làm mất nội dung studio vừa lưu", async () => {
+    const s = await setup();
+    const opening = await s.invitations.bySlug(SLUG, "local"); // khách đã đọc bản cũ
+    await s.invitations.saveDraft({ id: "inv-1", agencyId: "local", baseRevision: 1, templateKey: "khoi-mau@1", draft: fullContent({ message: "Vừa sửa" }) });
+    await new RecordView({ ...s.deps, viewStore: new InMemoryViewStore() }).execute({ invitationId: opening!.id, agencyId: "local", guest: HUNG });
+    expect(await s.invitations.byId("inv-1", "local")).toMatchObject({ revision: 2, draft: { message: "Vừa sửa" } });
+  });
+});
+
+it("số tài khoản lấy từ bản đã xuất bản, có giới hạn lượt", async () => {
+  const gift = [{ bank: "VCB", number: "012", holder: "HA" }];
+  const s = await setup(publishedRow(fullContent({ gift })));
+  const reveal = () => new RevealGift(s.deps).execute({ slug: SLUG, agencyId: "local", ipHash: "ip" });
+  expect((await reveal()).gift).toEqual(gift);
+  for (let i = 0; i < 9; i++) await reveal();
+  await expect(reveal()).rejects.toThrow(RateLimitError);
 });

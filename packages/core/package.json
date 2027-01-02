@@ -5,6 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./album": "./src/card/album.ts",
+    "./client": "./src/client.ts",
     "./testing": "./src/testing/in-memory.ts"
   },
   "scripts": {

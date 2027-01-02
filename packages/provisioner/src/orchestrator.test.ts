@@ -78,7 +78,7 @@ const baseSpec: TenantSpec = {
   plan: "pro",
   adminEmail: "owner@studiohoa.vn",
   mediaQuotaGb: 40,
-  enabledTemplates: ["classic", "modern", "korea", "royal", "vietnam"],
+  enabledTemplates: ["khoi-mau"],
 };
 
 describe("Provisioner F1 (7 bước) & F5 (archive/restore)", () => {
@@ -107,7 +107,7 @@ describe("Provisioner F1 (7 bước) & F5 (archive/restore)", () => {
       /Subdomain/,
     );
     await expect(
-      provisionTenant({ ...baseSpec, enabledTemplates: ["classic", "khong-ton-tai"] }, deps),
+      provisionTenant({ ...baseSpec, enabledTemplates: ["khoi-mau", "khong-ton-tai"] }, deps),
     ).rejects.toThrow(/Template/);
   });
 

@@ -1,101 +1,70 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import sharp from "sharp";
-import type { Invitation } from "@wedding/core";
+import sharp, { type OverlayOptions } from "sharp";
+import { defaultFocus, describeDay, type MediaAsset, type PublishedCard } from "@wedding/core";
 import { resolveMediaRoot, resolveSafeMediaPath } from "./sharp-media-storage";
 
-function escapeXml(input: string): string {
-  return input
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;");
-}
+// Ảnh hiện khi gửi link qua Zalo, Facebook: ảnh bìa một bên, tên và ngày trên khối màu một bên.
+
+const W = 1200, H = 630, HALF = 600;
+
+const escapeXml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export function resolveOgImagePath(slug: string, rootDir = resolveMediaRoot()): string | null {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
   return resolveSafeMediaPath(rootDir, ["og", `${slug}.png`]);
 }
 
-export async function hasOgImage(slug: string, rootDir = resolveMediaRoot()): Promise<boolean> {
-  const filePath = resolveOgImagePath(slug, rootDir);
-  if (!filePath) return false;
-  try {
-    await fs.access(filePath);
-    return true;
-  } catch {
-    return false;
-  }
+/** Ngắt tên quá dài thành hai dòng rồi chọn cỡ chữ vừa khung. */
+function nameLines(name: string): string[] {
+  if (name.length <= 16) return [name];
+  const words = name.split(" ");
+  let first = "";
+  while (words.length > 1 && (first + words[0]).length < name.length / 2) first += (first ? " " : "") + words.shift();
+  return first ? [first, words.join(" ")] : [name];
 }
 
-export async function generateOgImage(input: {
-  invitation: Invitation;
-  rootDir?: string;
-}): Promise<string> {
+export async function generateOgImage(input: { slug: string; card: PublishedCard; cover: MediaAsset | null; rootDir?: string }): Promise<void> {
   const rootDir = input.rootDir ?? resolveMediaRoot();
-  const slug = input.invitation.slug.toString();
-  const outPath = resolveOgImagePath(slug, rootDir);
-  if (!outPath) {
-    throw new Error(`Slug không hợp lệ cho og-image: ${slug}`);
+  const outPath = resolveOgImagePath(input.slug, rootDir);
+  if (!outPath) throw new Error(`Đường dẫn không hợp lệ: ${input.slug}`);
+  const { content, colors } = input.card;
+
+  const layers: OverlayOptions[] = [];
+  if (input.cover) {
+    const { width, height, variants } = input.cover;
+    const scale = Math.max(HALF / width, H / height);
+    const w = Math.max(HALF, Math.round(width * scale)), h = Math.max(H, Math.round(height * scale));
+    const focus = content.photos.find((p) => p.role === "cover")?.focus ?? defaultFocus({ width, height });
+    const at = (c: number, size: number, frame: number) => Math.round(Math.max(0, Math.min(size - frame, c * size - frame / 2)));
+    layers.push({
+      input: await sharp(await fs.readFile(path.join(rootDir, variants[variants.length - 1]!.key)))
+        .resize(w, h, { fit: "fill" })
+        .extract({ left: at(focus.x, w, HALF), top: at(focus.y, h, H), width: HALF, height: H })
+        .toBuffer(),
+      left: 0,
+      top: 0,
+    });
   }
+
+  const day = describeDay(content.couple.weddingDate);
+  const bride = nameLines(content.couple.bride.name), groom = nameLines(`và ${content.couple.groom.name}`);
+  const lines = [...bride, ...groom];
+  const size = Math.min(76, 500 / (0.56 * Math.max(...lines.map((l) => l.length))), 330 / lines.length / 1.2);
+  const top = 300 - ((lines.length - 1) * size * 1.2) / 2;
+  const name = 'font-family="Noto Serif Display, DejaVu Serif, Georgia, serif"', body = 'font-family="Be Vietnam Pro, DejaVu Sans, Segoe UI, sans-serif"';
+  layers.push({
+    input: Buffer.from(
+      `<svg width="${HALF}" height="${H}" xmlns="http://www.w3.org/2000/svg"><g fill="#ffffff">
+      ${lines.map((l, i) => `<text x="50" y="${top + i * size * 1.2}" ${name} font-size="${size}">${escapeXml(l)}</text>`).join("")}
+      <text x="50" y="${H - 100}" ${body} font-size="30">${escapeXml(day.weekday)}</text>
+      <text x="50" y="${H - 58}" ${body} font-size="30">${content.couple.weddingDate.split("-").reverse().join("/")}</text></g></svg>`,
+    ),
+    left: HALF,
+    top: 0,
+  });
+
+  const png = await sharp({ create: { width: W, height: H, channels: 3, background: colors.dark } }).composite(layers).png().toBuffer();
   await fs.mkdir(path.dirname(outPath), { recursive: true });
-
-  const { groomName, brideName, weddingDate } = input.invitation.couple;
-  const primary = input.invitation.config.theme.primary || "#8b3a4c";
-  const secondary = input.invitation.config.theme.secondary || "#24191e";
-
-  const hero = input.invitation.config.sections.find((s) => s.kind === "hero");
-  const coverUrl = hero && hero.kind === "hero" ? hero.coverImage : "";
-
-  let baseBuffer: Buffer | null = null;
-  if (coverUrl.startsWith("/media/")) {
-    const keySegments = coverUrl.slice("/media/".length).split("/").filter(Boolean);
-    const localCover = resolveSafeMediaPath(rootDir, keySegments);
-    if (localCover) {
-      try {
-        const raw = await fs.readFile(localCover);
-        baseBuffer = await sharp(raw).resize(1200, 630, { fit: "cover" }).png().toBuffer();
-      } catch {
-        baseBuffer = null;
-      }
-    }
-  }
-
-  const titleText = escapeXml(`${groomName} & ${brideName}`);
-  const dateText = escapeXml(weddingDate.toString());
-
-  const bgSvg = Buffer.from(
-    `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${escapeXml(primary)}" />
-          <stop offset="100%" stop-color="${escapeXml(secondary)}" />
-        </linearGradient>
-      </defs>
-      <rect width="1200" height="630" fill="url(#g)" />
-      <circle cx="180" cy="120" r="220" fill="#ffffff" fill-opacity="0.06" />
-      <circle cx="1040" cy="520" r="260" fill="#ffffff" fill-opacity="0.05" />
-    </svg>`,
-  );
-
-  const overlaySvg = Buffer.from(
-    `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-      <rect width="1200" height="630" fill="rgba(18, 12, 16, 0.42)" />
-      <rect x="44" y="44" width="1112" height="542" rx="18" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
-      <text x="600" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="6" fill="#f7e7dc">THIỆP MỜI CƯỚI</text>
-      <text x="600" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="72" font-weight="bold" fill="#ffffff">${titleText}</text>
-      <line x1="460" y1="380" x2="740" y2="380" stroke="rgba(255,255,255,0.6)" stroke-width="2" />
-      <text x="600" y="445" text-anchor="middle" font-family="sans-serif" font-size="32" letter-spacing="3" fill="#f5ebe4">${dateText}</text>
-    </svg>`,
-  );
-
-  const canvas = baseBuffer ? sharp(baseBuffer) : sharp(bgSvg);
-  const png = await canvas
-    .composite([{ input: overlaySvg, top: 0, left: 0 }])
-    .png({ compressionLevel: 6 })
-    .toBuffer();
-
   await fs.writeFile(outPath, png);
-  return `og/${slug}.png`;
 }

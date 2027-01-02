@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { CloudflareDnsProvider } from "./cloudflare-dns";
-import { WorkerLicenseIssuer } from "./worker-license";
 
 describe("Provisioner real HTTP adapters", () => {
   it("CloudflareDnsProvider gửi đúng payload A record + Bearer token", async () => {
@@ -34,7 +33,7 @@ describe("Provisioner real HTTP adapters", () => {
       type: "A",
       name: "hoa.thiepcuoi.vn",
       content: "203.0.113.10",
-      proxied: true,
+      proxied: false,
     });
     expect(detail).toContain("rec-1");
   });
@@ -53,36 +52,5 @@ describe("Provisioner real HTTP adapters", () => {
     await expect(
       dns.createSubdomainRecord({ subdomain: "hoa", platformDomain: "thiepcuoi.vn" }),
     ).rejects.toThrow(/Invalid token/);
-  });
-
-  it("WorkerLicenseIssuer gọi POST /v1/licenses với Bearer token và ném lỗi khi 401", async () => {
-    let called = 0;
-    const issuer = new WorkerLicenseIssuer({
-      workerUrl: "https://lic.thiepcuoi.vn/",
-      adminApiToken: "adm-secret",
-      fetchImpl: async (url, init) => {
-        called++;
-        expect(String(url)).toBe("https://lic.thiepcuoi.vn/v1/licenses");
-        expect((init?.headers as Record<string, string>)["Authorization"]).toBe("Bearer adm-secret");
-        return new Response("{}", { status: 201 });
-      },
-    });
-
-    await issuer.issueLicense({
-      key: "lic_1",
-      agencyId: "hoa",
-      plan: "pro",
-      expiresAt: "2027-01-01T00:00:00Z",
-    });
-    expect(called).toBe(1);
-
-    const unauthorized = new WorkerLicenseIssuer({
-      workerUrl: "https://lic.thiepcuoi.vn",
-      adminApiToken: "wrong",
-      fetchImpl: async () => new Response("Unauthorized", { status: 401 }),
-    });
-    await expect(
-      unauthorized.setLicenseStatus({ key: "lic_1", status: "archived" }),
-    ).rejects.toThrow(/401/);
   });
 });

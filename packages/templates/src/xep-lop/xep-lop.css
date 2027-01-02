@@ -1,0 +1,52 @@
+/* Mẫu Xếp lớp, bản 1. Chuyển từ docs/UI-UX/ban-mau đã duyệt. */
+.xl h1,.xl h2,.xl h3,.xl .so{font-family:Fraunces,serif;font-weight:600;line-height:1.1;letter-spacing:-.015em;font-variation-settings:"SOFT" 100}
+.xl .lp{position:relative;border-radius:34px 34px 0 0;margin-top:-34px;min-height:var(--vh);background:var(--bg);color:var(--fx);display:grid;grid-template-columns:minmax(0,1fr);align-content:center;overflow:hidden}
+.xl .lp:first-of-type{margin-top:0;border-radius:0}
+.xl .l0{--bg:var(--p);--hd:var(--c);--fx:var(--k)}
+.xl .l1{--bg:var(--c);--hd:#fff;--fx:#fff}
+.xl .l2{--bg:#fff;--hd:var(--c);--fx:var(--k)}
+.xl .l3{--bg:var(--m);--hd:var(--c);--fx:var(--k)}
+.xl .ruot{padding:56px 22px 78px;min-width:0}
+.xl h1,.xl h2,.xl h3{color:var(--hd)}
+/* chừa một quãng cuộn để đọc hết lớp trước khi lớp sau che lên */
+.live .xl .lp{position:sticky;top:var(--top,0)}
+.live .xl .lp+.lp{margin-top:calc(var(--vh)*.24)}
+.live .xl .ruot{scale:calc(1 - var(--cv,0)*.1);opacity:calc(1 - var(--cv,0)*.75)}
+
+.xl .op .ruot{padding:20px 16px 50px}
+.xl .op h1{padding:0 52px 0 4px}
+.xl .op h1+h1{padding:0 4px}
+.xl .op figure{width:min(100%,calc((max(var(--vh),540px) - 215px)*.75));aspect-ratio:3/4;border-radius:26px;overflow:hidden;margin:16px 0 0}
+.live .xl .op figure{animation:len 1.2s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes len{from{translate:0 70%}}
+
+.xl .inv h2{font-size:25px;margin-bottom:22px}
+.xl .inv p{font:500 31px/1.32 Fraunces,serif;white-space:pre-line}
+.xl .inv p.dai{font-size:22px;line-height:1.45}
+.xl .ng figure{width:min(100%,calc((max(var(--vh),540px) - 270px)*.75));aspect-ratio:3/4;border-radius:26px;overflow:hidden;margin-bottom:22px}
+.xl .ng.r figure{margin-left:auto}
+.xl .ng.r{text-align:right}
+.xl .ng h2+p{margin-top:8px}
+.xl .ng>div+div{margin-top:48px}
+.xl .date .so{font-size:clamp(150px,30vh,236px);line-height:.86;margin-left:-.05em;color:var(--hd)}
+.xl .date h2{font-size:29px;margin:16px 0 6px}
+.xl .cal{margin-top:22px}
+.xl .cal span{height:clamp(36px,5.4vh,44px);display:grid;place-items:center}
+.xl .cal .x{background:var(--hd);color:var(--bg);border-radius:12px;font-weight:600}
+.xl .evs{display:grid;gap:36px}
+.xl .ev h3{font-size:35px;margin-bottom:10px}
+.xl .alb .ruot{padding-inline:16px}
+.xl .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,calc((max(var(--vh),540px) - 150px)*var(--f)));margin:0 auto}
+.xl .row.P{--f:.75}.xl .row.L{--f:1.33}.xl .row.PP{--f:1.4}.xl .row.LL{--f:.65}.xl .row.LPP,.xl .row.PPL{--f:.68}
+.xl .row .L,.xl .row.P .P{grid-column:1/-1}
+.xl .row figure>div{border-radius:22px;overflow:hidden}
+.xl .row .P>div{aspect-ratio:3/4}
+.xl .row .L>div{aspect-ratio:4/3}
+.xl figcaption{font-size:14px;padding:7px 4px 0}
+.xl .wl h2{font-size:35px}
+.xl .wl p{padding-top:18px}
+.xl .bye h2{font-size:45px;margin-bottom:28px}
+.xl .btn{border-radius:14px;background:var(--hd);color:var(--bg);border-color:var(--hd)}
+.xl .btn.o{background:transparent;color:var(--hd)}
+.xl .st{text-align:left;padding:46px 0 0}
+#card:has(.xl) .fall i{height:var(--w);border-radius:4px}

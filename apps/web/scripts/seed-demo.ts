@@ -1,127 +1,87 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import {
+  AddGuests,
+  AddInvitationMedia,
   AgencyProfile,
   BrandTokens,
+  CreateAdminUser,
   CreateInvitation,
-  EventInfo,
+  emptyContent,
   PublishInvitation,
-  SlugTakenError,
-  getTemplateDef,
-  parseInvitationConfig,
-  signGuestLink,
+  SaveDraft,
+  toPhotoAssets,
+  type InvitationContent,
 } from "@wedding/core";
+import { generateOgImage } from "../src/adapters/og-image";
 import { getContainer } from "../src/composition";
+import { randomCode } from "../src/lib/code";
+import { loadEnvLocal } from "./load-env";
 
-function loadEnvLocal() {
-  try {
-    const text = readFileSync(new URL("../.env.local", import.meta.url), "utf8");
-    for (const line of text.split(/\r?\n/)) {
-      const match = line.match(/^([A-Z0-9_]+)=(.*)$/);
-      if (match && process.env[match[1]!] === undefined) {
-        process.env[match[1]!] = match[2]!;
-      }
-    }
-  } catch {
-    // chưa có .env.local
-  }
-}
+// Dữ liệu để thử trên máy: một studio, tài khoản quản trị trong .env.local, một thiệp đã xuất bản.
+// Chạy lại nhiều lần được: đã có thiệp thì không tạo thêm. Không dùng cho site thật.
 
-// Seed 3 thiệp demo (3 template) qua use cases — idempotent (slug tồn tại → bỏ qua tạo, vẫn in link).
+const PHOTOS = new URL("../../../docs/UI-UX/assets/common/", import.meta.url);
+
 async function main() {
   loadEnvLocal();
-  const container = getContainer();
+  const c = getContainer();
   const makeId = () => crypto.randomUUID();
-  const guestLinks: string[] = [];
+  const agencyId = c.agencyId;
 
-  // Đảm bảo agency_profile luôn có đúng 5/12 mẫu mặc định (idempotent cho E2E Review Focus 4)
-  const existingProfile = await container.agencyProfile.get();
-  await container.agencyProfile.save(
+  await c.agencyProfile.save(
     AgencyProfile.from({
-      agencyId: container.agencyId,
-      name: existingProfile?.name ?? "Studio Thiệp Cưới Demo",
-      logoKey: existingProfile?.logoKey ?? null,
-      brand: existingProfile?.brand ?? BrandTokens.from("#a63d5f", "#221b1e"),
-      enabledTemplates: ["classic", "modern", "korea", "floral", "vietnam"],
-      domain: existingProfile?.domain ?? null,
+      agencyId,
+      name: "An Nhiên Studio",
+      logoKey: null,
+      brand: BrandTokens.from("#a63d5f", "#221b1e"),
+      hiddenTemplates: [],
+      domain: null,
+      contact: { phone: "0900 000 000", zalo: "0900 000 000", address: "12 Trần Phú, Hải Phòng", facebook: "" },
     }),
   );
 
-  const targets = [
-    { slug: "minh-huong", templateId: "classic" },
-    { slug: "minh-huong-modern", templateId: "modern" },
-    { slug: "minh-huong-korea", templateId: "korea" },
-  ];
-
-  for (const target of targets) {
-    const template = getTemplateDef(target.templateId)!;
-    const create = new CreateInvitation({
-      repo: container.invitations,
-      makeId,
-      license: container.license,
-      clock: container.clock,
-    });
-    try {
-      await create.execute({
-        agencyId: container.agencyId,
-        brideName: "Hương",
-        groomName: "Minh",
-        weddingDateIso: "2026-05-18",
-        templateId: target.templateId,
-        slugRaw: target.slug,
-        defaultConfig: template.defaultConfig,
-      });
-      console.log(`Seed ${target.slug} OK`);
-    } catch (err) {
-      if (!(err instanceof SlugTakenError)) throw err;
-      console.log(`${target.slug} đã tồn tại — cập nhật lại nội dung`);
-    }
-
-    // Luôn cập nhật nội dung + publish (idempotent, cả invitation đã tồn tại)
-    const invitation = (await container.invitations.bySlug(target.slug, container.agencyId))!;
-    invitation.replaceEvents([
-      EventInfo.from("Lễ Vu Quy", "2026-05-18T08:00:00Z", "Nhà trai — 38 Võ Nguyên Giáp, Bắc Giang"),
-      EventInfo.from("Lễ Tân Hôn", "2026-05-18T11:00:00Z", "Nhà gái — Trung tâm hội nghị Hoa Sen"),
-    ]);
-    invitation.addGuests(["Bác Hùng", "Cô Ba", "Chú Tùng"], makeId);
-    invitation.config = parseInvitationConfig({
-      theme: invitation.config.theme,
-      musicKey: null,
-      sections: [
-        { kind: "hero", title: "Minh & Hương", subtitle: "Trân trọng kính mời", coverImage: "https://placehold.co/1080x1620" },
-        { kind: "couple-info", brideName: "Hương", groomName: "Minh", intro: "Với niềm vui này, chúng tôi trân trọng kính mời bạn đến chung vui trong ngày trọng đại của hai chúng tôi." },
-        { kind: "events", heading: "Thời gian & địa điểm" },
-        { kind: "story", heading: "Câu chuyện của hai bạn", paragraphs: ["Chúng tôi gặp nhau vào một chiều mưa.", "Và từ đó, mọi ngày đều đáng để chờ đợi."] },
-        { kind: "gallery", images: ["https://placehold.co/600x800", "https://placehold.co/600x800?text=2"] },
-        { kind: "wishes", heading: "Lời chúc" },
-        { kind: "rsvp", heading: "Xác nhận tham dự" },
-      ],
-    });
-    await container.invitations.save(invitation);
-    if (invitation.status !== "published") {
-      await new PublishInvitation({
-        repo: container.invitations,
-        clock: container.clock,
-        license: container.license,
-      }).execute({
-        invitationId: invitation.id,
-        agencyId: container.agencyId,
-      });
-    }
-
-    for (const g of invitation.guests.slice(0, 1)) {
-      const token = signGuestLink(container.guestSecret, {
-        invitationId: invitation.id,
-        guestId: g.id,
-        name: g.displayName,
-      });
-      const link = `/thiep/${target.slug}?g=${token}`;
-      guestLinks.push(link);
-      console.log(`  ${target.slug} guest link: ${link}`);
-    }
+  const { ADMIN_EMAIL: email, ADMIN_PASSWORD: password } = process.env;
+  if (email && password && !(await c.adminUsers.findByEmail(email))) {
+    await new CreateAdminUser({ users: c.adminUsers, hasher: c.hasher, makeId }).execute({ agencyId, email, password });
   }
 
-  writeFileSync(new URL("../.seed-links.txt", import.meta.url), guestLinks.join("\n"), "utf8");
-  await container.sql.end();
+  if ((await c.invitations.listForAdmin(agencyId)).length === 0) {
+    const names = { brideName: "Thu Hà", groomName: "Đức Minh", weddingDate: "2027-03-20" };
+    const { invitationId, slug } = await new CreateInvitation({ ...c, repo: c.invitations, makeId, makeCode: randomCode }).execute({
+      agencyId,
+      templateId: "khoi-mau",
+      ...names,
+    });
+    const add = new AddInvitationMedia({ ...c, store: c.mediaStore, makeId, quotaBytes: 1e9 });
+    const photos: InvitationContent["photos"] = [];
+    for (const [file, role] of [["bia", "cover"], ["dau", "bride"], ["re", "groom"], ["ngang"], ["tran"], ["om"]] as const) {
+      const asset = await add.execute({ invitationId, agencyId, buffer: await readFile(new URL(`sen-${file}.webp`, PHOTOS)) });
+      photos.push(role ? { assetId: asset.id, role } : { assetId: asset.id });
+    }
+    const base = emptyContent({ bride: names.brideName, groom: names.groomName, weddingDate: names.weddingDate });
+    const content: InvitationContent = {
+      ...base,
+      couple: {
+        weddingDate: names.weddingDate,
+        bride: { name: names.brideName, father: "Nguyễn Văn An", mother: "Trần Thị Bình" },
+        groom: { name: names.groomName, father: "Lê Quang Dũng", mother: "Phạm Thu Lan" },
+      },
+      events: [{ label: "Lễ thành hôn", date: names.weddingDate, time: "11:00", venue: "Nhà hàng Hoa Sen", address: "25 Trần Phú, Hải Phòng" }],
+      photos,
+      gift: [{ bank: "Ngân hàng thử", number: "0000000000", holder: "NGUYEN THU HA" }],
+      show: { countdown: true, wishes: true, studio: true },
+    };
+    const { revision } = await new SaveDraft({ ...c, repo: c.invitations }).execute({ invitationId, agencyId, baseRevision: 1, templateId: "khoi-mau", content });
+    const assets = await c.mediaStore.listByInvitation(invitationId);
+    const card = await new PublishInvitation({ ...c, repo: c.invitations, assets: async () => toPhotoAssets(assets) }).execute({ invitationId, agencyId, revision });
+    await generateOgImage({ slug, card, cover: assets.find((a) => a.id === photos[0]!.assetId) ?? null });
+    await new AddGuests({ ...c, repo: c.invitations, makeId, makeCode: randomCode }).execute({ invitationId, agencyId, names: ["Mai Anh", "Bác Hùng", "Cô Lan"] });
+    console.log(`Đã tạo thiệp mẫu: /thiep/${slug}`);
+    for (const g of await c.guests.list(invitationId)) console.log(`  ${g.name}: /thiep/${slug}?k=${g.key}`);
+  } else {
+    console.log("Đã có thiệp, không tạo thêm.");
+  }
+  await c.sql.end();
 }
 
 main().catch((err) => {

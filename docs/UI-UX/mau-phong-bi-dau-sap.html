@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Phong bì dấu sáp: ba hướng</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Ephesis&family=Cormorant:ital,wght@0,400;0,500;0,600;1,500&family=Old+Standard+TT:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#e6e7e9;color:#24262a;font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+p,h1,h2,h3{margin:0}
+:focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}
+.page{max-width:1300px;margin:auto;padding:36px 20px 70px}
+.page>h1{font-size:30px;line-height:1.2;font-weight:600}
+.lead{max-width:66ch;margin:10px 0 22px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;margin-bottom:28px}
+.ctl label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.ctl input{width:20px;height:20px;accent-color:#24262a}
+.ctl button{min-height:44px;border:1px solid #24262a;background:none;border-radius:8px;padding:0 16px;font-weight:500}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,390px));gap:34px;justify-content:center}
+.dir>h2{font-size:21px;font-weight:600;margin-bottom:12px}
+.note{padding-top:18px}
+.note dt{font-weight:600}.note dd{margin:0 0 10px}
+.note dl{margin:0}
+/* khung điện thoại */
+.ph{position:relative;height:720px;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 0 0 8px #24262a;isolation:isolate}
+.cover,.in{position:absolute;inset:0}
+.cover{z-index:3;transition:opacity .6s 1.75s,visibility 0s 2.35s;perspective:1300px}
+.open .cover{opacity:0;visibility:hidden}
+.in{overflow:auto;overflow-wrap:anywhere;visibility:hidden;scrollbar-width:none}
+.open .in{visibility:visible}
+.seal{position:absolute;z-index:9;width:104px;height:104px;border:0;background:none;padding:0;border-radius:50%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.38))}
+.seal svg,.stamped svg{display:block;width:100%;height:100%}
+.seal .h{position:absolute;inset:0;transition:transform .7s cubic-bezier(.5,0,.8,.4),opacity .5s .3s}
+.seal .l{clip-path:polygon(0 0,54% 0,45% 28%,56% 52%,46% 76%,52% 100%,0 100%)}
+.seal .r{clip-path:polygon(100% 0,54% 0,45% 28%,56% 52%,46% 76%,52% 100%,100% 100%)}
+.open .seal .l{transform:translate(-34px,60px) rotate(-26deg);opacity:0}
+.open .seal .r{transform:translate(38px,70px) rotate(30deg);opacity:0}
+.seal:active{transform:scale(.96)}
+.tap{position:absolute;z-index:6;left:0;right:0;text-align:center;transition:opacity .2s}
+.open .tap{opacity:0}
+.go{min-height:50px;border-radius:0;padding:0 26px;font-size:17px}
+.reply{position:relative;min-height:176px;display:grid;place-items:center;align-content:center;gap:12px}
+.stamped{width:112px;height:112px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));animation:press .42s cubic-bezier(.3,0,.2,1)}
+@keyframes press{0%{transform:scale(1.9) rotate(-14deg);opacity:0}70%{transform:scale(.94);opacity:1}100%{transform:none}}
+.photo{display:grid;place-items:center;font:14px "Be Vietnam Pro",sans-serif}
+.foot{font-size:15px;opacity:.85}
+u{text-underline-offset:3px}
+
+/* Hướng 1. Thư son: cả màn hình là phong bì */
+.a{--c:#a01522;font-size:17px;color:#3a2023;background:#fff}
+.a .cover{background:#a01522}
+.a .pocket{position:absolute;inset:0;background:#a81a27;clip-path:polygon(0 17%,50% 53%,100% 17%,100% 100%,0 100%);transition:transform 1s .95s cubic-bezier(.6,0,.4,1)}
+.a .pocket:after{content:"";position:absolute;inset:0;background:linear-gradient(28deg,rgba(0,0,0,.2),transparent 34%),linear-gradient(-28deg,rgba(0,0,0,.2),transparent 34%)}
+.a .back{position:absolute;inset:0;background:#7d0f1a}
+.a .letter{position:absolute;left:18px;right:18px;top:20%;bottom:-10px;background:#fff;transition:transform 1s .95s cubic-bezier(.3,0,.2,1)}
+.a .flapw{position:absolute;inset:0 0 auto;height:58%;transform-origin:top;transition:transform .9s .35s cubic-bezier(.5,0,.3,1);filter:drop-shadow(0 6px 7px rgba(50,0,5,.42));z-index:5}
+.a .flap{position:absolute;inset:0;background:linear-gradient(#a01522,#b7202f);clip-path:polygon(0 0,100% 0,100% 38%,53% 98%,50% 100%,47% 98%,0 38%)}
+.a .flap p{position:absolute;top:58px;left:20px;right:20px;text-align:center;color:#ffe9e2;font-size:18px}
+.a .flap b{display:block;font:400 34px/1.2 Ephesis;margin-top:4px}
+.a .seal{top:calc(58% - 66px);left:calc(50% - 52px)}
+.a .tap{bottom:44px;color:#ffe9e2}
+.a.open .flapw{transform:rotateX(-178deg)}
+.a.open .letter{transform:translateY(-22%)}
+.a.open .pocket{transform:translateY(80%)}
+.a .in{text-align:center;padding:58px 26px 34px}
+.a .names{font:400 66px/1.02 Ephesis;color:var(--c);margin:24px 0 26px}
+.a .names span{display:block}.a .names i{font-style:normal;font-size:38px}
+.a.long .names{font-size:42px;line-height:1.12}
+.a .photo{height:430px;margin:0 -26px 34px;background:linear-gradient(170deg,#ead8d2,#b98d86);color:#532b2b}
+.a table{margin:14px auto 34px;border-collapse:collapse;width:100%;font-size:16px}
+.a td,.a th{height:44px;width:14.28%;text-align:center;font-weight:400;padding:0}
+.a th{color:#8a6a6c;font-size:14px}
+.a td.d{position:relative;color:#ffe9e2;font-size:19px}
+.a td.d span{position:relative;z-index:1}
+.a td.d svg{position:absolute;width:56px;height:56px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.a h3{font:400 36px/1.2 Ephesis;color:var(--c)}
+.a .ev{padding:24px 0 6px}
+.a .go{background:var(--c);color:#fff;border:0}
+.a .reply{margin:28px -26px 26px;background:#fbeeea;padding:22px}
+
+/* Hướng 2. Vườn thư: giấy can khép như hai cánh cửa */
+.b{--c:#3d5230;background:#f3f5ea;color:#34402b;font:500 20px/1.45 Cormorant,serif}
+.b .cover{background:#f3f5ea}
+.b .door{position:absolute;top:0;bottom:0;width:50%;background:rgba(222,229,204,.94);transition:transform 1.25s .5s cubic-bezier(.6,0,.25,1);overflow:hidden;z-index:4}
+.b .door svg{position:absolute;top:0;height:100%;width:200%}
+.b .dl{left:0;transform-origin:left;box-shadow:1px 0 0 #b9c3a0}.b .dl svg{left:0}
+.b .dr{right:0;transform-origin:right}.b .dr svg{right:0}
+.b.open .dl{transform:rotateY(-104deg)}.b.open .dr{transform:rotateY(104deg)}
+.b .cord{position:absolute;left:0;right:0;top:calc(50% - 3px);height:5px;background:repeating-linear-gradient(115deg,#a78a57 0 5px,#d2b986 5px 9px);z-index:5;transition:opacity .3s .15s}
+.b.open .cord{opacity:0}
+.b .seal{top:calc(50% - 52px);left:calc(50% - 52px)}
+.b .tap{top:calc(50% + 66px)}
+.b .tap span{background:#f3f5ea;padding:3px 14px 5px}
+.b .to{position:absolute;z-index:6;top:26%;left:14%;right:14%;text-align:center;background:#f3f5ea;padding:16px 12px 20px;transition:opacity .3s .2s}
+.b .to b{display:block;font-size:31px;line-height:1.15;font-weight:600}
+.b.open .to{opacity:0}
+.b .in{padding:54px 26px 34px 74px}
+.b .stem{position:absolute;left:6px;top:0;width:66px;height:1500px;pointer-events:none}
+.b .names{font-size:56px;line-height:.98;font-weight:500;color:var(--c);letter-spacing:-.02em;margin:0 0 22px}
+.b .names span{display:block}.b .names i{font-weight:500;font-size:36px}
+.b.long .names{font-size:38px;line-height:1.08}
+.b .photo{height:360px;margin:26px -26px 30px 0;background:linear-gradient(200deg,#cfd8b9,#8b9b74);color:#26321d;border-radius:170px 0 0 0}
+.b h3{font-size:27px;font-weight:600;line-height:1.15;color:var(--c);margin-bottom:4px}
+.b .ev{margin:34px 0}
+.b .go{background:var(--c);color:#fff;border:0;border-radius:26px;font-size:20px}
+.b .reply{place-items:start;margin:10px 0}
+
+/* Hướng 3. Thư phương xa: mặt trước ghi tên khách, lật lại có dấu sáp */
+.c{--c:#1e3a66;background:#eaf1f4;color:#22304a;font:17px/1.6 "Old Standard TT",serif}
+.c .cover{background:#274a7a;display:grid;place-items:center}
+.c .flip{position:relative;width:calc(100% - 28px);height:262px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.5,0,.2,1)}
+.c.turned .flip{transform:rotateY(180deg)}
+.c .face{position:absolute;inset:0;backface-visibility:hidden;border:0;padding:0;text-align:left;width:100%;box-shadow:0 14px 26px rgba(5,18,40,.35)}
+.air{background:linear-gradient(#f4f1e8,#f4f1e8) padding-box,repeating-linear-gradient(-45deg,#b52a35 0 13px,#f4f1e8 13px 22px,#1e3a66 22px 35px,#f4f1e8 35px 44px) border-box;border:11px solid transparent!important}
+.c .front .hand{position:absolute;left:26px;bottom:26px;right:20px;font:25px/1.3 "Patrick Hand",cursive;color:#22304a}
+.c .front .hand{background:none}
+.c .front small{display:block;font:15px "Old Standard TT",serif}
+.stampbox{position:absolute;right:12px;top:12px;width:78px;height:92px}
+.c .pm{position:absolute;right:52px;top:14px;width:112px;opacity:.8;color:#22304a}
+.c .rear{transform:rotateY(180deg)}
+.c .rear .fl{position:absolute;inset:0 0 auto;height:64%;background:#e6e0d1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s .35s}
+.c .rear .fs{position:absolute;inset:0;background:linear-gradient(20deg,transparent 49.7%,#d5cdb9 50%,transparent 50.4%),linear-gradient(-20deg,transparent 49.7%,#d5cdb9 50%,transparent 50.4%)}
+.c.open .rear .fl{transform:rotateX(180deg)}
+.c .seal{top:calc(64% - 62px);left:calc(50% - 52px)}
+.c .tap{bottom:92px;color:#fff;font-size:18px}
+.c .in{padding:0 24px 34px}
+.c .in:before{content:"";display:block;height:12px;margin:0 -24px 30px;background:repeating-linear-gradient(-45deg,#b52a35 0 13px,#eaf1f4 13px 22px,#1e3a66 22px 35px,#eaf1f4 35px 44px)}
+.c .names{font-size:41px;line-height:1.1;font-weight:700;color:var(--c);margin:22px 0}
+.c .names span{display:block}.c .names i{font:31px "Patrick Hand",cursive;color:#b52a35}
+.c.long .names{font-size:30px}
+.c .hand{font-family:"Patrick Hand",cursive;font-size:22px;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,#b9cbd6 31px 32px)}
+.c .stamps{position:relative;height:330px;margin:34px 0 22px}
+.st{position:absolute;background:#fff;padding:12px;--r:5px;-webkit-mask:radial-gradient(circle at 50% 50%,transparent 4px,#000 4.4px) -7px -7px/14px 14px,linear-gradient(#000 0 0) center/calc(100% - 13px) calc(100% - 13px) no-repeat;mask:radial-gradient(circle at 50% 50%,transparent 4px,#000 4.4px) -7px -7px/14px 14px,linear-gradient(#000 0 0) center/calc(100% - 13px) calc(100% - 13px) no-repeat}
+.st .photo{height:100%;background:linear-gradient(160deg,#c9d6dd,#7f97a8);color:#1a2c40}
+.st.s1{width:216px;height:270px;left:0;top:0}.st.s2{width:154px;height:182px;right:0;bottom:0}.st.s2 .photo{background:linear-gradient(200deg,#ead2c6,#c08376);color:#481e18}
+.c .stamps .pm{right:6px;top:6px;width:136px}
+.c .noph{display:grid;place-items:center;margin:20px 0}.c .noph .pm{position:static;width:190px}
+.c h3{font-size:21px;color:var(--c);line-height:1.3}
+.c .ev{border-top:2px solid var(--c);padding:18px 0 24px}
+.c .go{background:var(--c);color:#fff;border:0;border-radius:4px}
+.c .reply{border:2px dashed #7f97a8;margin:12px 0 26px}
+@media(max-width:1080px){.dirs{grid-template-columns:minmax(0,390px);gap:56px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+ <h1>Phong bì dấu sáp: ba hướng</h1>
+ <p class="lead">Chạm vào dấu sáp để mở thiệp, rồi cuộn xuống và bấm “Nhận lời”. Ảnh, hoa lá và dấu sáp đang là hình tạm để chọn hướng, chưa phải bản hoàn thiện.</p>
+ <div class="ctl"><label><input type="checkbox" id="long">Thử tên dài</label><label><input type="checkbox" id="nop">Thử khi không có ảnh</label><button id="again">Đóng lại cả ba</button></div>
+ <div class="dirs" id="dirs"></div>
+</div>
+<script>
+const sealSvg=(bg,hi,lo,letters,ink)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><path fill="${bg}" d="M61 4c13-1 19 6 30 11s19 13 21 26-1 17 2 29-5 22-15 29-15 15-29 16-20-5-32-5-21-9-26-19S6 73 5 61s4-20 9-30 13-17 24-20S50 5 61 4z"/><path fill="none" stroke="${hi}" stroke-width="3" opacity=".55" d="M20 36C28 20 42 11 60 10c14 0 24 6 32 11"/><circle cx="60" cy="60" r="38" fill="${lo}"/><circle cx="60" cy="61.500" r="36" fill="${bg}"/><circle cx="60" cy="60" r="31" fill="none" stroke="${lo}" stroke-width="1.500"/><text x="60" y="${ink==='s'?69:71}" text-anchor="middle" font-size="${ink==='s'?29:29}" font-family="${ink==='s'?'Ephesis':ink==='m'?'Cormorant':'Old Standard TT'}" font-weight="${ink==='s'?400:600}" fill="${lo}">${letters}</text><text x="60" y="${(ink==='s'?69:71)+1.4}" text-anchor="middle" font-size="${ink==='s'?29:29}" font-family="${ink==='s'?'Ephesis':ink==='m'?'Cormorant':'Old Standard TT'}" font-weight="${ink==='s'?400:600}" fill="${hi}" opacity=".6">${letters}</text></svg>`
+const blob=c=>`<svg viewBox="0 0 120 120" aria-hidden="true"><path fill="${c}" d="M61 4c13-1 19 6 30 11s19 13 21 26-1 17 2 29-5 22-15 29-15 15-29 16-20-5-32-5-21-9-26-19S6 73 5 61s4-20 9-30 13-17 24-20S50 5 61 4z"/></svg>`
+const S={a:sealSvg('#c9a253','#fff0c4','#8d6722','H M','s'),b:sealSvg('#ecdfc2','#ffffff','#8f7a4b','H M','m'),c:sealSvg('#b52a35','#ff9d94','#741520','H M','o')}
+const seal=k=>`<button class="seal" data-open aria-label="Mở thiệp"><span class="h l">${S[k]}</span><span class="h r">${S[k]}</span></button>`
+const leaf=(x,y,r,s,c)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${c}" d="M0 0C10-14 32-20 54-8 38 8 14 12 0 0z"/>`
+const sprig=(x,y,r,s,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0C6-60 4-120 26-190" fill="none" stroke="${c}" stroke-width="2.500"/>${[0,1,2,3,4,5].map(i=>leaf(2+i*3,-22-i*28,-28-i*4,.95-i*.09,c)+leaf(2+i*3,-32-i*28,206+i*4,.9-i*.09,c)).join('')}${leaf(26,-188,-75,.6,c)}</g>`
+const garden=`<svg viewBox="0 0 390 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sprig(40,740,-6,1.5,'#7d9163')}${sprig(120,750,8,1.15,'#a3b388')}${sprig(210,760,-12,1.35,'#8fa274')}${sprig(300,745,4,1.55,'#6d8254')}${sprig(370,750,-8,1.1,'#a3b388')}${sprig(20,-20,172,1.05,'#a3b388')}${sprig(120,-40,186,.9,'#8fa274')}${sprig(300,-30,170,1,'#7d9163')}${sprig(385,-20,190,1.15,'#a3b388')}<g fill="#fff" stroke="#c9cfae"><circle cx="86" cy="560" r="15"/><circle cx="262" cy="592" r="18"/><circle cx="330" cy="520" r="12"/><circle cx="170" cy="640" r="13"/></g><g fill="#d8b65e"><circle cx="86" cy="560" r="5"/><circle cx="262" cy="592" r="6"/><circle cx="330" cy="520" r="4"/><circle cx="170" cy="640" r="4"/></g></svg>`
+const sx=y=>+(33+7*Math.sin(y/130)).toFixed(1)
+const stem=`<svg class="stem" viewBox="0 0 66 1500" aria-hidden="true"><path d="M${Array.from({length:76},(_,i)=>sx(i*20)+' '+i*20).join('L')}" fill="none" stroke="#7d9163" stroke-width="2"/>${Array.from({length:25},(_,i)=>leaf(sx(40+i*58),40+i*58,i%2?205:-25,.52,i%3?'#8fa274':'#a3b388')).join('')}</svg>`
+let pid=0
+const pm=()=>{const n='pm'+pid++;return `<svg class="pm" viewBox="0 0 190 120" aria-hidden="true"><defs><path id="${n}" d="M18 60a42 42 0 1 1 84 0"/><path id="${n}b" d="M12 62a48 48 0 0 0 96 0"/></defs><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="60" r="55"/><circle cx="60" cy="60" r="35"/><path d="M116 38q12-9 24 0t24 0 24 0M118 52q12-9 24 0t24 0 24 0M118 66q12-9 24 0t24 0 24 0M116 80q12-9 24 0t24 0 24 0"/></g><g fill="currentColor" font-family="Old Standard TT" text-anchor="middle"><text font-size="13"><textPath href="#${n}" startOffset="50%">Ngày cưới</textPath></text><text font-size="13"><textPath href="#${n}b" startOffset="50%" >Hà Nội</textPath></text><text x="60" y="59" font-size="21" font-weight="700">20.3</text><text x="60" y="76" font-size="16">2027</text></g></svg>`}
+const cal=()=>{let h='<table aria-label="Lịch tháng 3 năm 2027"><thead><tr>'+['T2','T3','T4','T5','T6','T7','CN'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'
+ for(let w=0;w<5;w++){h+='<tr>';for(let d=1;d<8;d++){const n=w*7+d;h+=n>31?'<td></td>':n===20?`<td class="d">${blob('#a01522')}<span>20</span></td>`:'<td>'+n+'</td>'}h+='</tr>'}return h+'</tbody></table>'}
+const st={a:'closed',b:'closed',c:'closed'}
+const nm=()=>long.checked?['Công Tằng Tôn Nữ Thu Hà','Nguyễn Phước Đức Minh']:['Thu Hà','Đức Minh']
+const names=()=>{const n=nm();return `<p class="names"><span>${n[0]}</span><i>và</i><span>${n[1]}</span></p>`}
+const venue='Nhà hàng Hoa Sen, sảnh Ngọc Lan'
+const reply=k=>`<div class="reply" data-k="${k}"><button class="go" data-yes>Nhận lời</button></div>`
+const foot='<p class="foot">Thiệp do <u>An Nhiên Studio</u> thực hiện</p>'
+const V={
+a:()=>`<div class="in"><p>Trân trọng kính mời<br><b style="font-weight:600">Mai Anh</b></p>${names()}${nop.checked?'':'<div class="photo">Ảnh cưới dọc, tràn màn hình</div>'}<p>Sự hiện diện của bạn là niềm vui lớn của gia đình chúng tôi.</p><div class="ev"><h3>Tháng 3, 2027</h3>${cal()}</div><h3>Lễ thành hôn</h3><p>11 giờ, Thứ Bảy 20/03/2027<br>${venue}</p>${reply('a')}${foot}</div>
+ <div class="cover"><div class="back"></div><div class="letter"></div><div class="pocket"></div><div class="flapw"><div class="flap"><p>Gửi<b>Mai Anh</b></p></div></div>${seal('a')}<p class="tap">Chạm vào dấu sáp để mở</p></div>`,
+b:()=>`<div class="in">${stem}${names()}<p>Mai Anh thân mến,<br>mời bạn đến khu vườn nhỏ trong ngày vui của chúng mình.</p>${nop.checked?'':'<div class="photo">Ảnh ngoài trời</div>'}<div class="ev"><h3>Đón khách</h3><p>10 giờ 30, Thứ Bảy 20/03/2027</p></div><div class="ev"><h3>Lễ thành hôn</h3><p>11 giờ<br>${venue}</p></div><div class="ev"><h3>Tiệc trưa</h3><p>11 giờ 30, cùng gia đình và bạn bè</p></div>${reply('b')}${foot}</div>
+ <div class="cover"><div class="door dl">${garden}</div><div class="door dr">${garden}</div><p class="to">Gửi<b>Mai Anh</b></p><div class="cord"></div>${seal('b')}<p class="tap"><span>Chạm vào dấu sáp để mở</span></p></div>`,
+c:()=>`<div class="in"><p>Người gửi</p>${names()}${nop.checked?`<div class="noph">${pm()}</div>`:`<div class="stamps"><div class="st s1"><div class="photo">Ảnh chính</div></div><div class="st s2"><div class="photo">Ảnh thứ hai</div></div>${pm()}</div>`}<p class="hand">Mai Anh ơi, bọn mình cưới rồi! Đường có xa một chút nhưng rất mong bạn đến chung vui.</p><div class="ev" style="margin-top:30px"><h3>Nơi nhận: Lễ thành hôn</h3><p>${venue}<br>11 giờ, Thứ Bảy 20/03/2027</p></div>${reply('c')}${foot}</div>
+ <div class="cover"><div class="flip"><button class="face front air" data-turn aria-label="Lật phong bì"><span class="stampbox st"><span class="photo" style="font-size:0"></span></span>${pm()}<span class="hand"><small>Người nhận</small>Mai Anh<br>và người thương</span></button><div class="face rear air"><div class="fs"></div><div class="fl"></div>${seal('c')}</div></div><p class="tap">${st.c==='closed'?'Chạm để lật phong bì':'Chạm vào dấu sáp để mở'}</p></div>`}
+const INFO={
+a:['Thư son','Studio phục vụ số đông, cặp đôi thích truyền thống nhưng gọn.','Cả màn hình là một phong bì đỏ. Dấu sáp trở lại trên tờ lịch và khi khách nhận lời.','Vẽ dấu sáp thật và họa tiết lót phong bì. Ít việc nhất.','Đỏ và trắng đã có nhiều nơi làm, nên phải hơn ở độ tinh xảo.'],
+b:['Vườn thư','Cưới ngoài trời, tiệc nhỏ, ảnh chụp thiên nhiên.','Hai lớp giấy can mở ra như cánh cửa. Một nhành cây chạy dọc dẫn qua từng mốc trong ngày.','Vẽ toàn bộ hoa lá bằng tay. Nhiều việc nhất.','Nếu hình vẽ không đẹp, cả mẫu sẽ kém đi. Màu nhạt, cần giữ chữ đủ đậm.'],
+c:['Thư phương xa','Cặp đôi trẻ, yêu xa, khách ở nhiều nơi.','Mặt trước ghi tên khách như thư thật, lật lại mới thấy dấu sáp. Ảnh nằm trong tem, ngày cưới nằm trong dấu bưu điện.','Vẽ tem và dấu bưu điện. Mức vừa.','Kén khách hơn, người lớn tuổi có thể thấy lạ. Khách phải chạm hai lần mới mở.']}
+const long=document.getElementById('long'),nop=document.getElementById('nop')
+const cls=k=>`ph ${k} ${long.checked?'long':''} ${st[k]==='turned'?'turned':''} ${st[k]==='open'?'open turned':''}`
+document.getElementById('dirs').innerHTML=['a','b','c'].map((k,i)=>`<article class="dir"><h2>Hướng ${i+1}: ${INFO[k][0]}</h2><div id="${k}"></div><div class="note"><dl>${['Hợp với','Điểm riêng','Cần họa sĩ','Rủi ro'].map((t,j)=>`<dt>${t}</dt><dd>${INFO[k][j+1]}</dd>`).join('')}</dl></div></article>`).join('')
+function draw(k){const e=document.getElementById(k);e.className=cls(k);e.innerHTML=V[k]();e.querySelector('.in').inert=st[k]!=='open';const r=e.querySelector('.rear');if(r)r.inert=st[k]!=='turned'}
+const all=()=>['a','b','c'].forEach(draw);all()
+long.onchange=nop.onchange=all
+document.getElementById('again').onclick=()=>{for(const k in st)st[k]='closed';all()}
+document.addEventListener('click',e=>{const ph=e.target.closest('.ph');if(!ph)return;const k=ph.id
+ if(e.target.closest('[data-turn]')){st[k]='turned';ph.classList.add('turned');ph.querySelector('.front').inert=true;ph.querySelector('.rear').inert=false;ph.querySelector('.tap').textContent='Chạm vào dấu sáp để mở'}
+ if(e.target.closest('[data-open]')){st[k]='open';ph.classList.add('open');const n=ph.querySelector('.in');n.inert=false;n.tabIndex=0;ph.querySelector('.cover').inert=true;setTimeout(()=>n.focus({preventScroll:true}),2300)}
+ const y=e.target.closest('[data-yes]');if(y)y.parentElement.innerHTML=`<div class="stamped">${S[k]}</div><p role="status">Đã nhận lời. Hẹn gặp bạn!</p>`
+})
+</script>
+</body>
+</html>

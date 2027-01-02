@@ -1,0 +1,1595 @@
+{
+  "ao-dai-bia": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "ao-dai-dau": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "ao-dai-ngang": {
+    "width": 900,
+    "height": 675,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "ao-dai-om": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "ao-dai-re": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "ao-dai-tran": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "bien-bia": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#034e7d",
+      "light": "#ecf5fd",
+      "mid": "#bad8f4"
+    }
+  },
+  "bien-dau": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#034e7d",
+      "light": "#ecf5fd",
+      "mid": "#bad8f4"
+    }
+  },
+  "bien-ngang": {
+    "width": 900,
+    "height": 675,
+    "palette": {
+      "dark": "#034e7d",
+      "light": "#ecf5fd",
+      "mid": "#bad8f4"
+    }
+  },
+  "bien-om": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#034e7d",
+      "light": "#ecf5fd",
+      "mid": "#bad8f4"
+    }
+  },
+  "bien-re": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#034e7d",
+      "light": "#ecf5fd",
+      "mid": "#bad8f4"
+    }
+  },
+  "bien-tran": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#034e7d",
+      "light": "#ecf5fd",
+      "mid": "#bad8f4"
+    }
+  },
+  "champagne-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "champagne-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "champagne-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "champagne-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "champagne-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "champagne-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "champagne-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "champagne-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "champagne-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "doihoa-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#28458d",
+      "light": "#eff4fd",
+      "mid": "#c4d4f6"
+    }
+  },
+  "doihoa-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#0d498c",
+      "light": "#edf4fd",
+      "mid": "#bfd7f5"
+    }
+  },
+  "doihoa-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#28458d",
+      "light": "#eff4fd",
+      "mid": "#c4d4f6"
+    }
+  },
+  "doihoa-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#0d498c",
+      "light": "#edf4fd",
+      "mid": "#bfd7f5"
+    }
+  },
+  "doihoa-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#0d498c",
+      "light": "#edf4fd",
+      "mid": "#bfd7f5"
+    }
+  },
+  "doihoa-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#28458d",
+      "light": "#eff4fd",
+      "mid": "#c4d4f6"
+    }
+  },
+  "doihoa-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#28458d",
+      "light": "#eff4fd",
+      "mid": "#c4d4f6"
+    }
+  },
+  "doihoa-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#28458d",
+      "light": "#eff4fd",
+      "mid": "#c4d4f6"
+    }
+  },
+  "doihoa-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#28458d",
+      "light": "#eff4fd",
+      "mid": "#c4d4f6"
+    }
+  },
+  "editorial-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "editorial-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "editorial-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "editorial-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "editorial-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "editorial-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "editorial-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "editorial-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "editorial-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "film-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "film-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "film-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "film-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "film-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "film-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "film-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "film-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "film-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "garden-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3d5400",
+      "light": "#f1f5eb",
+      "mid": "#cddbb7"
+    }
+  },
+  "garden-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3d5400",
+      "light": "#f1f5eb",
+      "mid": "#cddbb7"
+    }
+  },
+  "garden-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#495002",
+      "light": "#f3f5ea",
+      "mid": "#d3d9b4"
+    }
+  },
+  "garden-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3d5400",
+      "light": "#f1f5eb",
+      "mid": "#cddbb7"
+    }
+  },
+  "garden-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#495002",
+      "light": "#f3f5ea",
+      "mid": "#d3d9b4"
+    }
+  },
+  "garden-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#495002",
+      "light": "#f3f5ea",
+      "mid": "#d3d9b4"
+    }
+  },
+  "garden-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#495002",
+      "light": "#f3f5ea",
+      "mid": "#d3d9b4"
+    }
+  },
+  "garden-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3d5400",
+      "light": "#f1f5eb",
+      "mid": "#cddbb7"
+    }
+  },
+  "garden-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#495002",
+      "light": "#f3f5ea",
+      "mid": "#d3d9b4"
+    }
+  },
+  "gazette-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "gazette-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#524c00",
+      "light": "#f5f4ea",
+      "mid": "#d9d7b1"
+    }
+  },
+  "gazette-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#524c00",
+      "light": "#f5f4ea",
+      "mid": "#d9d7b1"
+    }
+  },
+  "gazette-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#524c00",
+      "light": "#f5f4ea",
+      "mid": "#d9d7b1"
+    }
+  },
+  "gazette-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "gazette-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#524c00",
+      "light": "#f5f4ea",
+      "mid": "#d9d7b1"
+    }
+  },
+  "gazette-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "gazette-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "gazette-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "hysu-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "hysu-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "hysu-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "hysu-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "hysu-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "hysu-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "hysu-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "hysu-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "hysu-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "kinhthanh-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#28458d",
+      "light": "#eff4fd",
+      "mid": "#c4d4f6"
+    }
+  },
+  "kinhthanh-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#495002",
+      "light": "#f3f5ea",
+      "mid": "#d3d9b4"
+    }
+  },
+  "kinhthanh-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#495002",
+      "light": "#f3f5ea",
+      "mid": "#d3d9b4"
+    }
+  },
+  "kinhthanh-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#495002",
+      "light": "#f3f5ea",
+      "mid": "#d3d9b4"
+    }
+  },
+  "kinhthanh-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#524c00",
+      "light": "#f5f4ea",
+      "mid": "#d9d7b1"
+    }
+  },
+  "kinhthanh-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#524c00",
+      "light": "#f5f4ea",
+      "mid": "#d9d7b1"
+    }
+  },
+  "kinhthanh-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#495002",
+      "light": "#f3f5ea",
+      "mid": "#d3d9b4"
+    }
+  },
+  "kinhthanh-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#28458d",
+      "light": "#eff4fd",
+      "mid": "#c4d4f6"
+    }
+  },
+  "kinhthanh-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#28458d",
+      "light": "#eff4fd",
+      "mid": "#c4d4f6"
+    }
+  },
+  "mediterranean-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#7b254e",
+      "light": "#fcf0f4",
+      "mid": "#f0c7d6"
+    }
+  },
+  "mediterranean-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#594900",
+      "light": "#f6f4e9",
+      "mid": "#ded5b0"
+    }
+  },
+  "mediterranean-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#7e2441",
+      "light": "#fcf0f2",
+      "mid": "#f2c7d0"
+    }
+  },
+  "mediterranean-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#7e2441",
+      "light": "#fcf0f2",
+      "mid": "#f2c7d0"
+    }
+  },
+  "mediterranean-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#7e2441",
+      "light": "#fcf0f2",
+      "mid": "#f2c7d0"
+    }
+  },
+  "mediterranean-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#7e2441",
+      "light": "#fcf0f2",
+      "mid": "#f2c7d0"
+    }
+  },
+  "mediterranean-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#7e2441",
+      "light": "#fcf0f2",
+      "mid": "#f2c7d0"
+    }
+  },
+  "mediterranean-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#0d498c",
+      "light": "#edf4fd",
+      "mid": "#bfd7f5"
+    }
+  },
+  "mediterranean-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#7e2441",
+      "light": "#fcf0f2",
+      "mid": "#f2c7d0"
+    }
+  },
+  "muathu-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#604600",
+      "light": "#f8f3e9",
+      "mid": "#e3d2b0"
+    }
+  },
+  "muathu-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#604600",
+      "light": "#f8f3e9",
+      "mid": "#e3d2b0"
+    }
+  },
+  "muathu-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#604600",
+      "light": "#f8f3e9",
+      "mid": "#e3d2b0"
+    }
+  },
+  "muathu-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#604600",
+      "light": "#f8f3e9",
+      "mid": "#e3d2b0"
+    }
+  },
+  "muathu-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#604600",
+      "light": "#f8f3e9",
+      "mid": "#e3d2b0"
+    }
+  },
+  "muathu-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#604600",
+      "light": "#f8f3e9",
+      "mid": "#e3d2b0"
+    }
+  },
+  "muathu-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#604600",
+      "light": "#f8f3e9",
+      "mid": "#e3d2b0"
+    }
+  },
+  "muathu-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#604600",
+      "light": "#f8f3e9",
+      "mid": "#e3d2b0"
+    }
+  },
+  "muathu-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#604600",
+      "light": "#f8f3e9",
+      "mid": "#e3d2b0"
+    }
+  },
+  "nhahat-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhahat-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhahat-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhahat-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "nhahat-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "nhahat-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhahat-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhahat-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "nhahat-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhaminh-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhaminh-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhaminh-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhaminh-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhaminh-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#495002",
+      "light": "#f3f5ea",
+      "mid": "#d3d9b4"
+    }
+  },
+  "nhaminh-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhaminh-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhaminh-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "nhaminh-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "rose-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "rose-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#802534",
+      "light": "#fdf0f0",
+      "mid": "#f3c8ca"
+    }
+  },
+  "rose-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#802534",
+      "light": "#fdf0f0",
+      "mid": "#f3c8ca"
+    }
+  },
+  "rose-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#802534",
+      "light": "#fdf0f0",
+      "mid": "#f3c8ca"
+    }
+  },
+  "rose-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#802534",
+      "light": "#fdf0f0",
+      "mid": "#f3c8ca"
+    }
+  },
+  "rose-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "rose-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#802534",
+      "light": "#fdf0f0",
+      "mid": "#f3c8ca"
+    }
+  },
+  "rose-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "rose-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "sen-bia": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#3d5400",
+      "light": "#f1f5eb",
+      "mid": "#cddbb7"
+    }
+  },
+  "sen-dau": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "sen-ngang": {
+    "width": 864,
+    "height": 648,
+    "palette": {
+      "dark": "#3d5400",
+      "light": "#f1f5eb",
+      "mid": "#cddbb7"
+    }
+  },
+  "sen-om": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#3d5400",
+      "light": "#f1f5eb",
+      "mid": "#cddbb7"
+    }
+  },
+  "sen-re": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#3d5400",
+      "light": "#f1f5eb",
+      "mid": "#cddbb7"
+    }
+  },
+  "sen-tran": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#3d5400",
+      "light": "#f1f5eb",
+      "mid": "#cddbb7"
+    }
+  },
+  "seoul-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "seoul-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "seoul-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "seoul-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "seoul-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "seoul-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "seoul-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "seoul-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "seoul-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "thuvien-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#802534",
+      "light": "#fdf0f0",
+      "mid": "#f3c8ca"
+    }
+  },
+  "thuvien-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "thuvien-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "thuvien-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "thuvien-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#802534",
+      "light": "#fdf0f0",
+      "mid": "#f3c8ca"
+    }
+  },
+  "thuvien-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#812625",
+      "light": "#fdf0ef",
+      "mid": "#f4c8c4"
+    }
+  },
+  "thuvien-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#802534",
+      "light": "#fdf0f0",
+      "mid": "#f3c8ca"
+    }
+  },
+  "thuvien-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#802534",
+      "light": "#fdf0f0",
+      "mid": "#f3c8ca"
+    }
+  },
+  "thuvien-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#802534",
+      "light": "#fdf0f0",
+      "mid": "#f3c8ca"
+    }
+  },
+  "trang-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "trang-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "trang-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "trang-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "trang-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "trang-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "trang-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "trang-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "trang-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "tuongmau-bia": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#802913",
+      "light": "#fdf0ed",
+      "mid": "#f3c9be"
+    }
+  },
+  "tuongmau-dau": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#0d498c",
+      "light": "#edf4fd",
+      "mid": "#bfd7f5"
+    }
+  },
+  "tuongmau-di": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#802913",
+      "light": "#fdf0ed",
+      "mid": "#f3c9be"
+    }
+  },
+  "tuongmau-ngang": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#802913",
+      "light": "#fdf0ed",
+      "mid": "#f3c9be"
+    }
+  },
+  "tuongmau-ngang2": {
+    "width": 1280,
+    "height": 853,
+    "palette": {
+      "dark": "#802913",
+      "light": "#fdf0ed",
+      "mid": "#f3c9be"
+    }
+  },
+  "tuongmau-nho": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#0d498c",
+      "light": "#edf4fd",
+      "mid": "#bfd7f5"
+    }
+  },
+  "tuongmau-om": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#0d498c",
+      "light": "#edf4fd",
+      "mid": "#bfd7f5"
+    }
+  },
+  "tuongmau-re": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#802913",
+      "light": "#fdf0ed",
+      "mid": "#f3c9be"
+    }
+  },
+  "tuongmau-tran": {
+    "width": 960,
+    "height": 1280,
+    "palette": {
+      "dark": "#39408d",
+      "light": "#f0f3fd",
+      "mid": "#cad2f6"
+    }
+  },
+  "vay-bia": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "vay-dau": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "vay-ngang": {
+    "width": 900,
+    "height": 675,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "vay-om": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "vay-re": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  },
+  "vay-tran": {
+    "width": 675,
+    "height": 900,
+    "palette": {
+      "dark": "#3a3633",
+      "light": "#f4f3f1",
+      "mid": "#d8d4ce"
+    }
+  }
+}

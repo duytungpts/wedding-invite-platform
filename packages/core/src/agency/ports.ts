@@ -13,5 +13,7 @@ export interface AdminUserRepository {
 
 export interface AgencyProfileRepository {
   get(): Promise<AgencyProfile>;
+  /** Không đụng tới danh sách mẫu ẩn, vì danh sách đó đổi riêng từng mẫu. */
   save(profile: AgencyProfile): Promise<void>;
+  setTemplateHidden(templateId: string, hidden: boolean): Promise<void>;
 }

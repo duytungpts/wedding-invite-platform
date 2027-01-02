@@ -1,46 +1,28 @@
-import { TEMPLATE_REGISTRY } from "@wedding/core";
-import { createInvitationAction } from "./actions";
+import { getContainer } from "@web/composition";
+import { NewInvitationForm } from "@web/components/admin/new-invitation-form";
+import { toChoice, usableTemplates } from "@web/lib/templates";
 
 export const dynamic = "force-dynamic";
 
-export default async function NewInvitationPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>;
-}) {
-  const { error } = await searchParams;
+export default async function NewInvitationPage({ searchParams }: { searchParams: Promise<{ mau?: string }> }) {
+  const { mau } = await searchParams;
+  const templates = usableTemplates(await getContainer().license.entitlements());
   return (
-    <section>
-      <h1>Tạo thiệp mới</h1>
-      {error ? <p className="form-error">{error}</p> : null}
-      <form action={createInvitationAction} className="form-stack">
-        <label>
-          Tên cô dâu
-          <input name="brideName" required />
-        </label>
-        <label>
-          Tên chú rể
-          <input name="groomName" required />
-        </label>
-        <label>
-          Ngày cưới
-          <input name="weddingDate" type="date" required />
-        </label>
-        <label>
-          Link thiệp (tên trên đường dẫn)
-          <input name="slug" placeholder="vd: minh-huong" required />
-        </label>
-        <fieldset>
-          <legend>Mẫu thiệp</legend>
-          {TEMPLATE_REGISTRY.map((t) => (
-            <label key={t.id} className="radio-row">
-              <input type="radio" name="templateId" value={t.id} required />
-              {t.name}
-            </label>
-          ))}
-        </fieldset>
-        <button type="submit">Tạo thiệp</button>
-      </form>
-    </section>
+    <div className="adm">
+      {templates.length === 0 ? (
+        <div className="empty">
+          <h2>Chưa có mẫu thiệp nào</h2>
+          <p>Gói của bạn chưa có mẫu. Liên hệ nền tảng để kiểm tra.</p>
+        </div>
+      ) : (
+        <div style={{ maxWidth: 720 }}>
+          <a className="link" href="/admin">
+            Về danh sách
+          </a>
+          <h1 style={{ marginBottom: 24 }}>Tạo thiệp</h1>
+          <NewInvitationForm templates={templates.map(toChoice)} picked={templates.find((t) => t.id === mau)?.id} />
+        </div>
+      )}
+    </div>
   );
 }

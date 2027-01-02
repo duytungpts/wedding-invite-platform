@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.tsx",
+    "./fonts.css": "./src/kit/fonts.css",
+    "./show-photo": "./src/kit/show-photo.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -12,12 +14,13 @@
   },
   "dependencies": {
     "@wedding/core": "workspace:*",
-    "motion": "^15.0.3",
     "react": "^19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "eslint": "^9.30.0",
+    "react-dom": "^19.0.0",
     "typescript": "^5.9.0",
     "typescript-eslint": "^8.30.0",
     "vitest": "^3.2.0"

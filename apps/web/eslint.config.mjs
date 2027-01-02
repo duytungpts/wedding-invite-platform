@@ -6,6 +6,6 @@ export default tseslint.config(
     extends: [tseslint.configs.base],
   },
   {
-    ignores: [".next/**", "node_modules/**"],
+    ignores: [".next/**", "dist-scripts/**", "node_modules/**"],
   },
 );

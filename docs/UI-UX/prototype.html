@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thử luồng giao thiệp</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f5;color:#221b1e;font:16px/1.5 system-ui}main{max-width:980px;margin:auto;padding:28px 18px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+article{display:grid;grid-template-columns:1fr 390px;gap:36px;margin:26px 0}
+form,aside{background:white;border:1px solid #e3dad9;border-radius:16px;padding:clamp(16px,4vw,36px);min-width:0}
+h1,h2{font:normal 34px/1.2 Georgia;margin:14px 0 24px}small,b{color:#923251;letter-spacing:1px}label{display:block;margin-bottom:14px}
+input,button,select{font:inherit;border:1px solid #ab979d;border-radius:10px;padding:10px 12px;width:100%;background:white;color:inherit;min-width:0}button{background:#a63d5f;color:white;cursor:pointer;border:none}footer button{color:#852c4c;background:#f6e8ed;width:auto}
+aside{text-align:center;overflow-wrap:anywhere;background:linear-gradient(150deg,#f6e8ed,#fff 50%,#fbf2e5);outline:1px solid #dcbcb5;outline-offset:-10px}aside h2{font-size:38px;color:#862f49}hr{width:45px;border:0;border-top:1px solid #a63d5f;margin:26px auto}aside form{padding:0;border:0;background:none;text-align:left}#closed{width:auto}p{white-space:pre-line}output{display:block;margin-top:12px} @media(max-width:760px){article{grid-template-columns:100%}aside{padding:28px}}
+</style>
+<main>
+<header><b>STUDIO / THIỆP CƯỚI</b><span>Bản thử · Dữ liệu giả</span></header>
+<article>
+<form id="editor">
+<small id="step">01 / TẠO THIỆP</small><h1>Lời mời của hai bạn</h1>
+<label>Cô dâu<input id="bride" value="Minh Anh" required pattern=".*\S.*"></label>
+<label>Chú rể<input id="groom" value="Hoàng Nam" required pattern=".*\S.*"></label>
+<label>Ngày cưới<input id="day" type="date" value="2027-03-21" required></label>
+<div id="eventFields" hidden>
+<label>Tên lễ<input id="ceremony" value="Lễ thành hôn" required pattern=".*\S.*"></label>
+<label>Giờ tổ chức<input id="hour" type="time" value="17:30" required></label>
+<label>Địa điểm<input id="venue" value="Vườn Hồng, Đà Lạt" required pattern=".*\S.*"></label>
+</div>
+<button id="next">Tạo bản nháp</button><p>Mẫu Hoa hồng · Đường dẫn minh-anh-hoang-nam</p>
+</form>
+<aside id="card">
+<small id="status" aria-live="polite">MẪU THIỆP</small><hr>Trân trọng kính mời<br>Gia đình bạn An
+<h2 id="couple"></h2><p id="details"></p><hr>
+<form id="reply" hidden>
+<label>Bạn sẽ đến chứ?<select id="attend"><option value="yes">Mình sẽ đến</option><option value="no">Rất tiếc, mình bận</option></select></label>
+<label id="party">Số người tham dự<input id="count" type="number" min="1" max="10" value="2" required></label>
+<button>Gửi xác nhận</button><output id="answer" aria-live="polite"></output>
+</form>
+<p id="notice" hidden>Đã đóng nhận phản hồi. Cảm ơn bạn đã quan tâm đến ngày vui của chúng mình.</p>
+</aside>
+</article>
+<footer><button onclick="location.reload()">Thử lại</button><label><input type="checkbox" id="closed" disabled> Mô phỏng đóng phản hồi</label></footer>
+</main>
+<script>
+const el = id => document.getElementById(id)
+function preview(){
+  el('couple').innerText = el('bride').value + '\n&\n' + el('groom').value
+  el('details').innerText = [el('ceremony').value, el('hour').value+' · '+el('day').value.split('-').reverse().join('/'), el('venue').value].join('\n')
+}
+preview()
+el('editor').oninput = preview
+el('editor').onsubmit = e => {
+  e.preventDefault()
+  if(el('eventFields').hidden){
+    el('eventFields').hidden = false
+    el('step').textContent = '02 / THÔNG TIN LỄ'
+    el('status').textContent = 'XEM TRƯỚC BẢN NHÁP'
+    el('next').textContent = 'Xuất bản thử'
+    el('ceremony').focus()
+    return
+  }
+  el('step').textContent = '03 / ĐÃ XUẤT BẢN THỬ'
+  el('status').textContent = 'THIỆP MỜI CƯỚI'
+  el('editor').querySelectorAll('input,button').forEach(field => field.disabled = true)
+  el('closed').disabled = false
+  el('reply').hidden = false
+  el('card').scrollIntoView()
+}
+el('closed').onchange = e => {
+  el('reply').hidden = e.target.checked
+  el('notice').hidden = !e.target.checked
+}
+el('attend').onchange = e => {
+  el('party').hidden = el('count').disabled = e.target.value === 'no'
+}
+el('reply').onsubmit = e => {
+  e.preventDefault()
+  el('answer').textContent = el('count').disabled ? 'Đã ghi nhận bạn vắng mặt.' : 'Đã xác nhận '+el('count').value+' người tham dự.'
+  el('reply').querySelector('button').textContent = 'Cập nhật xác nhận'
+}
+</script></html>

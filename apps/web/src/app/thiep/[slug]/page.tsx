@@ -1,120 +1,63 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GetPublicInvitation, RecordView, verifyGuestLink } from "@wedding/core";
-import { getTemplate } from "@wedding/templates";
+import { describeDay } from "@wedding/core";
+import { InvitationCard, type PreviousReply } from "@wedding/templates";
 import { getContainer } from "@web/composition";
-import { hasOgImage } from "@web/adapters/og-image";
+import { loadCard, siteOrigin } from "@web/lib/card";
+import { loadPublic } from "@web/lib/public-invitation";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ g?: string }> };
-
-async function loadPublic(slug: string) {
-  const container = getContainer();
-  const uc = new GetPublicInvitation({
-    repo: container.invitations,
-    license: container.license,
-    clock: container.clock,
-  });
-  return uc.execute({ slug, agencyId: container.agencyId });
-}
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ k?: string | string[] }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const result = await loadPublic(slug);
-  if (!result) {
-    return { title: "Không tìm thấy thiệp" };
-  }
-  const { invitation } = result;
-  const hero = invitation.config.sections.find((s) => s.kind === "hero");
-  const cover =
-    hero && hero.kind === "hero" ? hero.coverImage : "https://placehold.co/1080x1620";
-  const ogReady = await hasOgImage(slug);
-  const ogImage = ogReady
-    ? { url: `/og/${slug}`, width: 1200, height: 630 }
-    : { url: cover };
+  const found = await loadPublic(slug);
+  if (!found) return { title: "Không tìm thấy thiệp", robots: { index: false } };
+  const { published, publishedAt } = found.invitation;
+  const { bride, groom, weddingDate } = published.content.couple;
+  const title = `Thiệp cưới ${bride.name} và ${groom.name}`;
+  const description = `${describeDay(weddingDate).weekday}, ${weddingDate.split("-").reverse().join("/")}. Mở thiệp để xem chi tiết và trả lời.`;
   return {
-    title: `${invitation.couple.groomName} & ${invitation.couple.brideName} — Thiệp mời cưới`,
-    description: `Trân trọng kính mời bạn đến dự lễ cưới của ${invitation.couple.groomName} và ${invitation.couple.brideName}.`,
-    openGraph: {
-      title: `Thiệp mời cưới ${invitation.couple.groomName} & ${invitation.couple.brideName}`,
-      description: "Nhấn để xem thiệp và xác nhận tham dự.",
-      images: [ogImage],
-    },
+    metadataBase: await siteOrigin(),
+    title,
+    description,
+    robots: { index: false, follow: false },
+    // Mã theo lần xuất bản để Zalo và Facebook lấy lại ảnh mới
+    openGraph: { title, description, images: [{ url: `/og/${slug}?v=${publishedAt?.getTime()}`, width: 1200, height: 630 }] },
   };
 }
 
 export default async function InvitationPage({ params, searchParams }: Props) {
-  const { slug } = await params;
-  const { g } = await searchParams;
-  const container = getContainer();
-  const result = await loadPublic(slug);
-  if (!result) {
-    notFound();
-  }
-  const { invitation, decision } = result;
+  const [{ slug }, { k }] = await Promise.all([params, searchParams]);
+  const found = await loadPublic(slug);
+  if (!found) notFound();
+  const { invitation, decision } = found;
+  const c = getContainer();
+  const [card, guest, responses] = await Promise.all([
+    loadCard(invitation.id, invitation.published.templateKey, invitation.published.content),
+    typeof k === "string" ? c.guests.byKey(invitation.id, k) : null,
+    c.guestResponses.listByInvitation(invitation.id),
+  ]);
 
-  let guestName: string | null = null;
-  if (g) {
-    const payload = verifyGuestLink(container.guestSecret, g);
-    if (payload && payload.invitationId === invitation.id) {
-      guestName = payload.name;
-    }
-  }
-
-  // Ghi nhận lượt xem (SSR ghi 1 lần mỗi lần mở trang — không có endpoint view riêng để tránh đếm kép)
-  await new RecordView({
-    responses: container.guestResponses,
-    invitations: container.invitations,
-    summary: container.summary,
-    clock: container.clock,
-    makeId: () => crypto.randomUUID(),
-    guestSecret: container.guestSecret,
-    viewStore: container.views,
-    license: container.license,
-  }).execute({ slug, agencyId: container.agencyId, guestToken: g ?? null });
-
-  if (!decision.publicRespond) {
-    return (
-      <main
-        style={{
-          minHeight: "100vh",
-          display: "grid",
-          placeItems: "center",
-          textAlign: "center",
-          padding: "2rem",
-          fontFamily: "Georgia, serif",
-        }}
-      >
-        <div>
-          <h1 style={{ fontSize: "1.6rem", marginBottom: "0.75rem" }}>Lễ cưới đã diễn ra</h1>
-          <p style={{ opacity: 0.75 }}>
-            Cảm ơn bạn đã quan tâm đến đám cưới của {invitation.couple.groomName} & {invitation.couple.brideName}.
-          </p>
-        </div>
-      </main>
-    );
-  }
-
-  const responses = await container.guestResponses.listByInvitation(invitation.id);
-  const wishWall = responses
-    .filter((r) => r.type === "wish" && r.approved)
-    .slice(-20)
-    .map((r) => ({ senderName: r.senderName, message: r.message }));
-
-  const template = getTemplate(invitation.templateId) ?? getTemplate("classic")!;
-  const Template = template.component;
+  const mine = guest && responses.find((r) => r.type === "rsvp" && r.source.kind === "guest" && r.source.guestId === guest.id);
+  const previous: PreviousReply | null = mine ? { attending: mine.attending === true, partySize: mine.partySize } : null;
+  const wishes = card.showWishes
+    ? responses.filter((r) => r.type === "wish" && r.approved).slice(-20).map((r) => ({ name: r.senderName, text: r.message }))
+    : [];
 
   return (
-    <Template
-      config={invitation.config}
-      events={invitation.events.map((e) => ({ ...e.fields }))}
-      wishWall={wishWall}
-      guestName={guestName}
-      guestToken={g ?? null}
-      canRespond={decision.publicRespond}
-      showBanner={decision.marketingBanner}
+    <InvitationCard
+      templateKey={invitation.published.templateKey}
+      version={String(invitation.published.revision)}
+      card={{ ...card, colors: invitation.published.colors, calendarUrl: card.calendarUrl && `/thiep/${slug}/lich` }}
+      mode="guest"
       slug={slug}
+      guestName={guest?.name ?? null}
+      guestKey={guest?.key ?? null}
+      previous={previous}
+      open={decision.publicRespond}
+      wishes={wishes}
     />
   );
 }

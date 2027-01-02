@@ -1,31 +1,32 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
+import { AccessPolicy } from "@wedding/core";
 import { getAdminSession } from "@web/auth/session";
-import "@wedding/ui/tokens.css";
+import { AdminNav } from "@web/components/admin/admin-nav";
+import { getContainer } from "@web/composition";
+import "../../globals.css";
+import "../../iphone.css";
+import "../admin.css";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const session = await getAdminSession();
-  if (!session) {
+  if (!(await getAdminSession())) {
     redirect("/admin/login");
   }
+  const c = getContainer();
+  const [profile, status] = await Promise.all([c.agencyProfile.get(), c.license.status()]);
+  const locked = !AccessPolicy.decide(status, c.clock.now(), null).adminWrite;
   return (
-    <div className="admin-shell">
-      <header className="admin-header">
-        <strong>Panel đại lý</strong>
-        <nav className="admin-nav">
-          <Link href="/admin">Danh sách thiệp</Link>
-          <Link href="/admin/invitations/new">Tạo thiệp mới</Link>
-          <Link href="/admin/site/home">Website đại lý</Link>
-          <Link href="/admin/settings">Cài đặt</Link>
-          <span className="admin-user">{session.email}</span>
-          <form action="/api/admin/logout" method="post">
-            <button type="submit">Đăng xuất</button>
-          </form>
-        </nav>
-      </header>
-      <main className="admin-main">{children}</main>
+    <div className="shell">
+      <AdminNav studio={profile.name} />
+      <div>
+        {locked && (
+          <p className="lock">
+            Site đã hết hạn nên tạm khóa phần chỉnh sửa. Thiệp đã gửi vẫn mở được bình thường. Liên hệ nền tảng để gia hạn.
+          </p>
+        )}
+        <main>{children}</main>
+      </div>
     </div>
   );
 }

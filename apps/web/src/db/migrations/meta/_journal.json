@@ -22,6 +22,55 @@
       "when": 1798559390251,
       "tag": "0002_m2_init",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798740619258,
+      "tag": "0003_bo_cau_truc_cu",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798740620214,
+      "tag": "0004_noi_dung_chung",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798742501378,
+      "tag": "0005_goi_va_mau_an",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798742502065,
+      "tag": "0006_bo_mau_duoc_bat",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798768017966,
+      "tag": "0007_khach_hoi_va_bao_cao",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798773368466,
+      "tag": "0008_nguon_cua_mau",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798797012273,
+      "tag": "0009_lien_he_studio",
+      "breakpoints": true
     }
   ]
 }

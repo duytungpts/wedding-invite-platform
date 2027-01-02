@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
@@ -10,8 +11,8 @@ const client = postgres(url, { prepare: false, max: 1 });
 const db = drizzle(client);
 
 try {
-  await migrate(db, { migrationsFolder: "./src/db/migrations" });
-  console.log(`Migrate OK → ${url}`);
+  await migrate(db, { migrationsFolder: process.env.MIGRATIONS_DIR ?? fileURLToPath(new URL("../src/db/migrations", import.meta.url)) });
+  console.log(`Migrate OK → ${new URL(url).pathname.slice(1)}`);
 } finally {
   await client.end();
 }

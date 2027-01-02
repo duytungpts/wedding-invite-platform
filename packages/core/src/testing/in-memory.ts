@@ -3,8 +3,10 @@ import { BrandTokens } from "../invitation/value-objects";
 import type { Clock, Hasher, IdFactory } from "../shared/ports";
 import type { AdminUserRecord, AdminUserRepository, AgencyProfileRepository } from "../agency/ports";
 import { AgencyProfile } from "../agency/entities";
-import type { InvitationAdminRow, InvitationRepository, ShowcaseInvitationRow } from "../invitation/ports";
-import type { Invitation } from "../invitation/entities";
+import type { GuestRepository, InvitationAdminRow, InvitationRepository, ShowcaseRow } from "../invitation/ports";
+import { statusOf, type Guest, type Invitation, type PublishedCard } from "../invitation/entities";
+import type { InvitationContent } from "../shared-kernel/content.schema";
+import { NEUTRAL } from "../card/color";
 import type {
   GuestResponseRepository,
   InvitationSummary,
@@ -13,7 +15,8 @@ import type {
 } from "../guest-response/ports";
 import type { GuestResponse } from "../guest-response/entities";
 import { computeSummary } from "../guest-response/summary";
-import type { LicenseStatus, LicenseVerifier } from "../licensing/ports";
+import { templateIds } from "../card/templates";
+import type { Entitlements, LicenseStatus, LicenseVerifier } from "../licensing/ports";
 import type { MediaAsset, MediaStore } from "../media/ports";
 import type { SitePageContent, SitePageKey } from "../shared-kernel/site-page.schema";
 import type { ContactLead, ContactLeadsRepository, SitePageRepository } from "../site/ports";
@@ -30,6 +33,12 @@ export class FixedClock implements Clock {
   }
 }
 
+/** Mã giả theo thứ tự, đủ độ dài yêu cầu. */
+export function makeSequentialCodeFactory(): (length: number) => string {
+  let n = 0;
+  return (length) => String(++n).padStart(length, "a");
+}
+
 export function makeSequentialIdFactory(): IdFactory {
   let n = 0;
   return () => `id-${++n}`;
@@ -37,60 +46,93 @@ export function makeSequentialIdFactory(): IdFactory {
 
 export const sequentialIdFactory: IdFactory = makeSequentialIdFactory();
 
+/** Mỗi lần đọc trả một bản sao, giống CSDL: sửa bản đã đọc không làm đổi kho. */
 export class InMemoryInvitationRepository implements InvitationRepository {
-  private byKey = new Map<string, Invitation>();
-  private byIdMap = new Map<string, Invitation>();
+  private rows = new Map<string, Invitation>();
 
-  private static slugKey(slug: string, agencyId: AgencyId): string {
-    return `${agencyId}::${slug}`;
+  private find(agencyId: AgencyId, match: (inv: Invitation) => boolean): Invitation | null {
+    const row = [...this.rows.values()].find((r) => r.agencyId === agencyId && match(r));
+    return row ? structuredClone(row) : null;
   }
 
   async bySlug(slug: string, agencyId: AgencyId): Promise<Invitation | null> {
-    return this.byKey.get(InMemoryInvitationRepository.slugKey(slug, agencyId)) ?? null;
+    return this.find(agencyId, (r) => r.slug === slug);
   }
 
   async byId(id: string, agencyId: AgencyId): Promise<Invitation | null> {
-    const found = this.byIdMap.get(id);
-    return found && found.agencyId === agencyId ? found : null;
+    return this.find(agencyId, (r) => r.id === id);
   }
 
-  async save(inv: Invitation): Promise<void> {
-    this.byKey.set(InMemoryInvitationRepository.slugKey(inv.slug.toString(), inv.agencyId), inv);
-    this.byIdMap.set(inv.id, inv);
-  }
-
-  async listForAdmin(agencyId: AgencyId): Promise<InvitationAdminRow[]> {
-    return [...this.byIdMap.values()]
-      .filter((inv) => inv.agencyId === agencyId)
-      .map((inv) => ({
-        id: inv.id,
-        slug: inv.slug.toString(),
-        coupleNames: `${inv.couple.brideName} ${inv.couple.groomName}`.trim(),
-        status: inv.status,
-        weddingDate: inv.couple.weddingDate.valueOf(),
-      }));
+  async byReviewToken(token: string, agencyId: AgencyId): Promise<Invitation | null> {
+    return this.find(agencyId, (r) => r.review?.token === token);
   }
 
   async slugExists(slug: string, agencyId: AgencyId): Promise<boolean> {
-    return this.byKey.has(InMemoryInvitationRepository.slugKey(slug, agencyId));
+    return this.find(agencyId, (r) => r.slug === slug) !== null;
   }
 
-  async listShowcase(agencyId: AgencyId): Promise<ShowcaseInvitationRow[]> {
-    const out: ShowcaseInvitationRow[] = [];
-    for (const inv of this.byIdMap.values()) {
-      if (inv.agencyId !== agencyId || inv.status !== "published" || !inv.showcase) continue;
-      const hero = inv.config.sections.find((s) => s.kind === "hero");
-      out.push({
-        id: inv.id,
-        slug: inv.slug.toString(),
-        brideName: inv.couple.brideName,
-        groomName: inv.couple.groomName,
-        weddingDate: inv.couple.weddingDate.toString(),
-        templateId: inv.templateId,
-        coverImage: hero && hero.kind === "hero" ? hero.coverImage : "https://placehold.co/1080x1620",
-      });
-    }
-    return out;
+  async create(inv: Invitation): Promise<void> {
+    this.rows.set(inv.id, structuredClone(inv));
+  }
+
+  async saveDraft(input: { id: string; agencyId: AgencyId; baseRevision: number; templateKey: string; draft: InvitationContent }): Promise<number | null> {
+    const row = this.rows.get(input.id);
+    if (!row || row.agencyId !== input.agencyId || row.revision !== input.baseRevision) return null;
+    row.draft = structuredClone(input.draft);
+    row.templateKey = input.templateKey;
+    return ++row.revision;
+  }
+
+  async publish(input: { id: string; agencyId: AgencyId; card: PublishedCard; at: Date }): Promise<boolean> {
+    const row = this.rows.get(input.id);
+    if (!row || row.agencyId !== input.agencyId || row.revision !== input.card.revision) return false;
+    row.published = structuredClone(input.card);
+    row.publishedAt = input.at;
+    return true;
+  }
+
+  async setReview(id: string, agencyId: AgencyId, review: { token: string; expiresAt: Date }): Promise<void> {
+    const row = this.rows.get(id);
+    if (row?.agencyId === agencyId) row.review = { ...review };
+  }
+
+  async listForAdmin(agencyId: AgencyId): Promise<InvitationAdminRow[]> {
+    return [...this.rows.values()]
+      .filter((r) => r.agencyId === agencyId)
+      .map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        coupleNames: `${r.draft.couple.bride.name} và ${r.draft.couple.groom.name}`,
+        status: statusOf(r),
+        weddingDate: r.draft.couple.weddingDate,
+      }));
+  }
+
+  async listShowcase(): Promise<ShowcaseRow[]> {
+    return [];
+  }
+
+  async setShowcase(): Promise<void> {}
+}
+
+export class InMemoryGuestRepository implements GuestRepository {
+  readonly rows: Guest[] = [];
+
+  async list(invitationId: string): Promise<Guest[]> {
+    return this.rows.filter((g) => g.invitationId === invitationId).map((g) => ({ ...g }));
+  }
+
+  async byKey(invitationId: string, key: string): Promise<Guest | null> {
+    return (await this.list(invitationId)).find((g) => g.key === key) ?? null;
+  }
+
+  async add(_agencyId: AgencyId, guests: Guest[]): Promise<void> {
+    this.rows.push(...guests.map((g) => ({ ...g })));
+  }
+
+  async markOpened(guestId: string, at: Date): Promise<void> {
+    const g = this.rows.find((x) => x.id === guestId);
+    if (g && !g.firstOpenedAt) g.firstOpenedAt = at;
   }
 }
 
@@ -162,9 +204,15 @@ import { InMemoryRateLimiter as _RateLimiter } from "../shared/rate-limiter";
 void _RateLimiter;
 
 export class StaticLicenseVerifier implements LicenseVerifier {
-  constructor(private readonly current: LicenseStatus) {}
+  constructor(
+    private readonly current: LicenseStatus,
+    private readonly templates: string[] = templateIds(),
+  ) {}
   async status(): Promise<LicenseStatus> {
     return this.current;
+  }
+  async entitlements(): Promise<Entitlements> {
+    return { status: this.current, plan: null, expiresAt: null, quotaBytes: null, templates: this.templates, owned: {} };
   }
 }
 
@@ -191,7 +239,7 @@ export class InMemoryAgencyProfileRepository implements AgencyProfileRepository 
             name: "",
             logoKey: null,
             brand: BrandTokens.from("#a63d5f", "#111111"),
-            enabledTemplates: [],
+            hiddenTemplates: [],
             domain: null,
           })
         : initial;
@@ -203,6 +251,11 @@ export class InMemoryAgencyProfileRepository implements AgencyProfileRepository 
 
   async save(profile: AgencyProfile): Promise<void> {
     this.profile = profile;
+  }
+
+  async setTemplateHidden(templateId: string, hidden: boolean): Promise<void> {
+    const rest = this.profile.hiddenTemplates.filter((id) => id !== templateId);
+    this.profile = AgencyProfile.from({ ...this.profile, hiddenTemplates: hidden ? [...rest, templateId] : rest });
   }
 }
 
@@ -220,27 +273,17 @@ export class FakeHasher implements Hasher {
 export class InMemoryMediaStore implements MediaStore {
   readonly assets: MediaAsset[] = [];
 
-  async put(input: {
-    id: string;
-    agencyId: string;
-    invitationId: string;
-    kind: "image";
-    buffer: Buffer;
-    mime: string;
-  }): Promise<MediaAsset> {
+  async put(input: { id: string; agencyId: string; invitationId: string; buffer: Buffer }): Promise<MediaAsset> {
     const asset: MediaAsset = {
       id: input.id,
       agencyId: input.agencyId,
       invitationId: input.invitationId,
-      kind: "image",
-      key: `${input.invitationId}/${input.id}`,
-      mime: input.mime,
+      width: 900,
+      height: 1200,
       bytes: input.buffer.length,
-      variants: [
-        { key: `${input.invitationId}/${input.id}-1600`, width: 1600, label: "large" },
-        { key: `${input.invitationId}/${input.id}-400`, width: 400, label: "thumb" },
-      ],
-      createdAt: new Date(),
+      variants: [{ key: `${input.invitationId}/${input.id}-900.webp`, width: 900 }],
+      palette: NEUTRAL,
+      createdAt: new Date(0),
     };
     this.assets.push(asset);
     return asset;
@@ -287,3 +330,4 @@ export class InMemoryContactLeadsRepository implements ContactLeadsRepository {
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   }
 }
+export * from "./fixtures";

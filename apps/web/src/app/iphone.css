@@ -1,0 +1,22 @@
+/* iPhone 15 Pro Max: màn hình 430 x 932, thân máy 464 x 966. --k là tỉ lệ thu nhỏ */
+.ip{--k:.78;width:calc(464px*var(--k));height:calc(966px*var(--k));margin:0 auto}
+.ip-may{position:relative;width:464px;height:966px;transform:scale(var(--k));transform-origin:0 0;border-radius:72px;padding:17px;background:linear-gradient(90deg,#6f6a63 0,#d6d1c8 .7%,#a8a299 1.7%,#a8a299 98.3%,#d6d1c8 99.3%,#6f6a63 100%);box-shadow:inset 0 0 0 1px #57534d,inset 0 0 0 2px rgba(255,255,255,.28),0 50px 80px -40px rgba(34,27,30,.5),0 14px 30px -14px rgba(34,27,30,.28)}
+/* viền đen quanh màn hình, chừa lại 8px khung titan */
+.ip-may:before{content:"";position:absolute;inset:8px;border-radius:64px;background:#000;box-shadow:0 0 0 1px #46423d}
+/* vạch ăng-ten */
+.ip-may:after{content:"";position:absolute;inset:0;border-radius:72px;pointer-events:none;background:linear-gradient(#6d6962,#6d6962) 0 92px/8px 6px,linear-gradient(#6d6962,#6d6962) 100% 92px/8px 6px,linear-gradient(#6d6962,#6d6962) 0 868px/8px 6px,linear-gradient(#6d6962,#6d6962) 100% 868px/8px 6px;background-repeat:no-repeat}
+.ip-nut{position:absolute;width:5px;background:linear-gradient(90deg,#6a665f,#b5b0a7 60%,#7c7770);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(0,0,0,.35)}
+.ip-nut.hd,.ip-nut.to,.ip-nut.nho{left:-4.5px;border-radius:3px 0 0 3px}
+.ip-nut.hd{top:172px;height:36px}.ip-nut.to{top:240px;height:64px}.ip-nut.nho{top:322px;height:64px}
+.ip-nut.nguon{right:-4.5px;top:266px;height:106px;border-radius:0 2.5px 2.5px 0;transform:scaleX(-1)}
+/* viền đen chồm lên mép màn hình: thu nhỏ máy không để lộ mép trắng của khung thiệp */
+.ip-man{position:relative;width:430px;height:932px;border-radius:55px;overflow:hidden;background:var(--tren);transition:background .25s;isolation:isolate;outline:3px solid #000;outline-offset:-1.5px}
+.ip-man iframe{display:block;width:430px;height:873px;border:0}
+.ip-man img{display:block;width:430px;height:auto}
+.ip-tt{position:relative;height:59px;display:flex;justify-content:space-between;align-items:center;padding:4px 32px 0 50px;color:#000;transition:color .25s}
+.ip-tt.toi{color:#fff}
+.ip-tt b{font:600 17px/1 -apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
+.ip-dao{position:absolute;top:11px;left:152px;width:126px;height:37px;border-radius:19px;background:#000}
+.ip-dao:after{content:"";position:absolute;right:11px;top:11px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#2b3a63 0,#121a30 38%,#07090f 70%)}
+.ip-home{position:absolute;left:145px;bottom:8px;width:140px;height:5px;border-radius:3px;background:#000;pointer-events:none;transition:background .25s}
+.ip-home.toi{background:#fff}

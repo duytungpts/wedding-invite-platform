@@ -1,0 +1,228 @@
+@font-face {
+  font-family: Ephesis;
+  src: url("/fonts/ephesis/latin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Ephesis;
+  src: url("/fonts/ephesis/vietnamese.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0306, U+0308-0309, U+031B, U+0323, U+1EA0-1EF9;
+  font-display: swap;
+}
+
+.red-vow {
+  --wed-primary: #761225;
+  --wine: #570b19;
+  --paper: #fffdf6;
+  --script: Ephesis, cursive;
+  background: var(--wine);
+  color: var(--paper);
+  text-align: center;
+  overflow-wrap: anywhere;
+  font: 1.06rem/1.55 "Times New Roman", serif;
+}
+.red-vow img { display: block; width: 100%; object-fit: cover; }
+.rv-layout { max-width: 560px; margin: auto; }
+.rv-cover { padding: 6% 0 5%; }
+.rv-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 7% 3%;
+  font: 400 clamp(1.9rem, 7.8vw, 2.7rem)/1.2 var(--script);
+}
+.rv-date::before, .rv-cap::before, .rv-cap::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+.rv-date span { order: -1; }
+.rv-date time { font: 400 clamp(.86rem, 3.6vw, 1.15rem) Georgia, serif; letter-spacing: .08em; }
+.rv-cover h1 { margin: 0 3% 3%; font: 400 clamp(2rem, 9.6vw, 3.4rem)/1.22 var(--script); text-wrap: balance; }
+.rv-photo { position: relative; container-type: inline-size; }
+.rv-photo .rv-seal {
+  position: absolute;
+  right: 10%;
+  top: 10%;
+  color: #f16258;
+  font-size: 10cqw;
+  padding: 1cqw;
+  transform: rotate(9deg);
+}
+.rv-cover img {
+  aspect-ratio: 1;
+  mask-image: linear-gradient(transparent, black 2%, black 98%, transparent),
+              linear-gradient(90deg, transparent, black 9%, black 97%, transparent);
+  mask-composite: intersect;
+}
+.rv-paper { margin: 0 5%; color: #2c1515; }
+.rv-cap, .rv-ticket, .rv-album { background: var(--paper); }
+.rv-cap {
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  border-radius: 100px 100px 0 0;
+  padding: 5% 10% 3%;
+  margin-bottom: 7px;
+  color: var(--wed-primary);
+  font: 400 clamp(2rem, 8.7vw, 3rem)/1.25 var(--script);
+}
+.rv-ticket {
+  position: relative;
+  padding: 7% 6%;
+  margin-bottom: 3px;
+}
+.rv-ticket + .rv-ticket::before, .rv-ticket + .rv-ticket::after {
+  content: "";
+  position: absolute;
+  top: -17px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--wine);
+}
+.rv-ticket + .rv-ticket::before { left: -16px; }
+.rv-ticket + .rv-ticket::after { right: -16px; }
+.rv-couple { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8%; position: relative; }
+.rv-couple > div { display: grid; grid-row: span 4; grid-template-rows: subgrid; justify-items: center; }
+.rv-couple::after {
+  content: "&";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  font: 2rem/1.4 var(--script);
+  color: var(--wed-primary);
+}
+.rv-couple b, .rv-ceremony h3 {
+  font-size: .85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--wed-primary);
+}
+.rv-couple p { white-space: pre-line; font-size: clamp(.84rem, 3.6vw, 1rem); margin-top: .4rem; line-height: 1.4; }
+.rv-couple img { width: 85%; border-radius: 50%; aspect-ratio: 1; margin: 10% auto 6%; }
+.rv-couple span { font: 400 clamp(1.72rem, 7vw, 2.45rem)/1.25 var(--script); color: var(--wed-primary); }
+.red-vow h2 {
+  font: 400 clamp(2.1rem, 9vw, 3rem)/1.2 var(--script) !important;
+  margin: 0 0 1rem;
+  color: var(--wed-primary);
+}
+.red-vow [data-testid="countdown-section"] { padding: 6% 0 0 !important; }
+.red-vow [data-testid="countdown-section"] h2 {
+  font: .9rem "Times New Roman", serif !important;
+  letter-spacing: .08em;
+  margin-bottom: 1rem !important;
+}
+.red-vow [data-testid="countdown-section"] > div {
+  grid-template-columns: repeat(4, minmax(0, 74px)) !important;
+  gap: 3% !important;
+}
+.red-vow [data-testid="countdown-section"] > div > div {
+  color: var(--paper);
+  background: #271618 !important;
+  border-radius: 5px !important;
+  padding: .45rem .1rem !important;
+}
+.rv-guest { display: block; color: var(--wed-primary); font-size: 1.35rem; margin-bottom: .6rem; }
+.rv-ticket > p { max-width: 340px; margin: 0 auto 1.5rem; text-wrap: balance; }
+.rv-triptych { display: flex; align-items: center; margin: 8% -4% 10%; }
+.rv-triptych img { width: 32%; aspect-ratio: .95; box-shadow: 0 4px 14px #39081142; }
+.rv-triptych img:nth-child(2) { width: 38%; margin: 0 -1%; z-index: 1; aspect-ratio: .85; }
+.rv-ceremony + .rv-ceremony { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #76122544; }
+.rv-ceremony time {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: center;
+  font-size: 1.35rem;
+  margin-top: 1rem;
+}
+.rv-ceremony time span { font-size: 1rem; text-transform: capitalize; border-inline: 1px solid var(--wed-primary); }
+.rv-ceremony time b { display: block; font-size: 2.3rem; color: var(--wed-primary); line-height: 1; }
+.rv-calendar { margin: 7% auto 9%; border: 1px solid #76122544; }
+.rv-calendar p { background: var(--wed-primary); color: var(--paper); padding: .4rem; font-size: 1.2rem; }
+.rv-calendar > div { display: grid; grid-template-columns: repeat(7, 1fr); padding: 3%; line-height: 2.28rem; }
+.rv-calendar b { font-size: .85rem; }
+.rv-calendar mark { display: inline-grid; place-items: center; position: relative; z-index: 0; color: white; background: none; font-size: .9rem; }
+.rv-calendar mark::before {
+  content: "♥";
+  color: #b11d31;
+  font: 3.2rem/1 "Times New Roman", serif;
+  transform: translateY(-2px);
+  position: absolute;
+  z-index: -1;
+}
+.rv-ceremony p { margin: .6rem auto 1rem; max-width: 340px; }
+.rv-ceremony iframe { width: 100%; aspect-ratio: 1.6; height: auto; border: 0; display: block; }
+.rv-ceremony a { display: inline-block; margin-top: 1rem; color: var(--wed-primary); text-underline-offset: 4px; }
+.rv-seal {
+  display: inline-block;
+  border: 3px double;
+  border-radius: 6px;
+  color: #ac1324;
+  padding: 5px 7px;
+  font-size: 2.4rem;
+  line-height: 1;
+  transform: rotate(-6deg);
+}
+.rv-reply > div { padding: 1rem 0 0 !important; }
+.rv-reply form { text-align: left; }
+.rv-reply form button { min-height: 44px; }
+.rv-reply form > input, .rv-reply form textarea, .rv-reply form select { width: 100%; }
+.rv-paper > section:not(.rv-ticket, .rv-album), .rv-paper > section:not(.rv-ticket, .rv-album) h2 { color: var(--paper); }
+.rv-album { padding: 6% 3% 3%; }
+.rv-album > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rv-album a:first-child:nth-last-child(odd) { grid-column: 1/-1; }
+.rv-album img { aspect-ratio: 1; }
+.rv-paper footer { position: relative; margin: 8% -5.56% 0; color: var(--paper); }
+.rv-paper footer span {
+  display: block;
+  padding: 4%;
+  font: 400 3.4rem/1 var(--script);
+  background: #2e040ba6;
+}
+.rv-paper footer img + span { position: absolute; inset: auto 0 8%; }
+.rv-music { position: fixed; right: 16px; bottom: 20px; z-index: 3; }
+.rv-music button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: var(--wine);
+  border: 1px solid var(--paper);
+  box-shadow: 0 2px 12px #29010640;
+  padding: 0;
+  border-radius: 50%;
+}
+.rv-music button[aria-pressed="true"] { color: var(--wine); background: var(--paper); }
+.rv-music span { background: var(--wine); }
+
+@media (max-width: 360px) {
+  .rv-couple span { font-size: 7vw; }
+  .rv-album h2 { font-size: 8.5vw !important; }
+  .rv-couple p { font-size: .78rem; }
+}
+@media (min-width: 960px) {
+  .rv-layout { max-width: 1280px; display: grid; grid-template-columns: 55% 45%; align-items: start; }
+  .rv-cover {
+    position: sticky;
+    top: 0;
+    padding: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .rv-cover > * { width: min(94%, 72svh); }
+  .rv-cover h1 { font-size: clamp(2rem, min(4.65vw, 7svh), 4rem); }
+  .rv-paper { margin-block: 3rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rv-cover h1, .rv-cap { animation: rv-appear .75s ease-out; }
+  @keyframes rv-appear { from { opacity: 0; transform: translateY(10px); } }
+}

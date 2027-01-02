@@ -1,38 +1,34 @@
 "use server";
 
-import crypto from "node:crypto";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { LeadRateLimitError, SubmitContactLead, ValidationError } from "@wedding/core";
 import { getContainer } from "@web/composition";
+import { hashIp } from "@web/lib/ip";
+import { siteTemplates } from "@web/lib/templates";
 
-export async function submitContactLeadAction(formData: FormData): Promise<void> {
-  const container = getContainer();
-  const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
-  const ipHash = crypto.createHash("sha256").update(ip).digest("hex").slice(0, 16);
+export interface ContactState {
+  sent: boolean;
+  error: string | null;
+}
 
-  const uc = new SubmitContactLead({
-    leads: container.contactLeads,
-    limiter: container.limiter,
-    clock: container.clock,
-    makeId: () => crypto.randomUUID(),
-  });
-
+export async function submitContact(_: ContactState, form: FormData): Promise<ContactState> {
+  const c = getContainer();
+  const text = (name: string) => String(form.get(name) ?? "");
+  const [templates, profile] = await Promise.all([siteTemplates(c), c.agencyProfile.get()]);
   try {
-    await uc.execute({
-      agencyId: container.agencyId,
-      name: String(formData.get("name") ?? ""),
-      phone: String(formData.get("phone") ?? ""),
-      message: String(formData.get("message") ?? ""),
-      ipHash,
+    await new SubmitContactLead({ ...c, leads: c.contactLeads, makeId: () => crypto.randomUUID() }).execute({
+      agencyId: c.agencyId,
+      studio: profile.name,
+      name: text("name"),
+      phone: text("phone"),
+      agreed: form.has("agreed"),
+      message: text("message"),
+      templateId: templates.find((t) => t.id === text("template"))?.id ?? null,
+      ipHash: hashIp({ headers: await headers() }),
     });
+    return { sent: true, error: null };
   } catch (err) {
-    if (err instanceof ValidationError || err instanceof LeadRateLimitError) {
-      redirect(`/lien-he?error=${encodeURIComponent(err.message)}`);
-    }
+    if (err instanceof ValidationError || err instanceof LeadRateLimitError) return { sent: false, error: err.message };
     throw err;
   }
-
-  redirect("/lien-he?sent=1");
 }

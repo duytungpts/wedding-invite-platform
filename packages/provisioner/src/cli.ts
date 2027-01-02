@@ -1,8 +1,8 @@
 #!/usr/bin/env tsx
+import { templateIds } from "@wedding/core";
 import { archiveTenant, provisionTenant, restoreTenant } from "./orchestrator";
+import { deployWave, rollbackWave, type WaveName } from "./deploy-waves";
 import type { ArchiveStore, ProvisionDeps } from "./ports";
-import { CloudflareDnsProvider } from "./adapters/cloudflare-dns";
-import { WorkerLicenseIssuer } from "./adapters/worker-license";
 
 function parseArgs(argv: string[]): { command: string; flags: Record<string, string | boolean> } {
   const [command = "help", ...rest] = argv;
@@ -74,21 +74,9 @@ async function main() {
   const { command, flags } = parseArgs(process.argv.slice(2));
   const deps = makeDryRunDeps();
 
-  // Khi chạy --live, tự động nối các HTTP adapter thật nếu có env tương ứng
+  // Bản này chỉ in ra các bước. Trước đây --live vẫn báo xong dù chưa tạo gì.
   if (flags.live) {
-    if (process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_ZONE_ID && process.env.VPS_IP) {
-      deps.dns = new CloudflareDnsProvider({
-        apiToken: process.env.CLOUDFLARE_API_TOKEN,
-        zoneId: process.env.CLOUDFLARE_ZONE_ID,
-        vpsIp: process.env.VPS_IP,
-      });
-    }
-    if (process.env.LICENSE_WORKER_URL && process.env.LICENSE_ADMIN_TOKEN) {
-      deps.license = new WorkerLicenseIssuer({
-        workerUrl: process.env.LICENSE_WORKER_URL,
-        adminApiToken: process.env.LICENSE_ADMIN_TOKEN,
-      });
-    }
+    throw new Error("Chưa có chế độ --live. Tạo và cập nhật site thật bằng infra/scripts/site.sh");
   }
 
   if (command === "provision") {
@@ -100,26 +88,10 @@ async function main() {
         agencyName: String(flags.name ?? agencyId),
         subdomain,
         platformDomain: String(flags.domain ?? "thiepcuoi.vn"),
-        plan: flags.plan === "pro" ? "pro" : "standard",
+        plan: flags.plan === "pro" || flags.plan === "ultra" ? flags.plan : "basic",
         adminEmail: String(flags.email ?? `admin@${subdomain}.vn`),
-        mediaQuotaGb: flags.plan === "pro" ? 40 : 15,
-        enabledTemplates:
-          flags.plan === "pro"
-            ? [
-                "classic",
-                "modern",
-                "korea",
-                "vibrant",
-                "vintage",
-                "minimal",
-                "floral",
-                "coastal",
-                "mountain",
-                "contemporary",
-                "royal",
-                "vietnam",
-              ]
-            : ["classic", "modern", "korea", "floral", "vietnam"],
+        mediaQuotaGb: 15,
+        enabledTemplates: templateIds(),
       },
       deps,
     );
@@ -146,10 +118,70 @@ async function main() {
     return;
   }
 
+  if (command === "deploy") {
+    const waveRaw = String(flags.wave ?? "canary");
+    const wave: WaveName = waveRaw === "20" || waveRaw === "100" ? waveRaw : "canary";
+    const targetTag = String(flags.tag ?? "latest");
+    const sampleFleet = [
+      { agencyId: "demo-canary", domain: "canary.thiepcuoi.vn", currentTag: "v1.0.0", isCanary: true },
+      { agencyId: "studio-a", domain: "studio-a.thiepcuoi.vn", currentTag: "v1.0.0" },
+      { agencyId: "studio-b", domain: "studio-b.thiepcuoi.vn", currentTag: "v1.0.0" },
+    ];
+    const report = await deployWave(
+      { tenants: sampleFleet, wave, targetTag },
+      {
+        deployer: {
+          async updateImage({ agencyId, imageTag }) {
+            console.log(`[dry-run] redeploy ${agencyId} -> ${imageTag}`);
+          },
+        },
+        health: {
+          async check(url) {
+            console.log(`[dry-run] GET ${url} -> 200 OK`);
+            return { ok: true, status: 200 };
+          },
+        },
+      },
+    );
+    console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  if (command === "rollback") {
+    const previousTag = String(flags.tag ?? "");
+    const agencies = String(flags.agencies ?? "demo-canary")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!previousTag) throw new Error("Thiếu --tag");
+    const outcomes = await rollbackWave(
+      {
+        tenants: agencies.map((a) => ({ agencyId: a, domain: `${a}.thiepcuoi.vn`, currentTag: "failed" })),
+        previousTag,
+      },
+      {
+        deployer: {
+          async updateImage({ agencyId, imageTag }) {
+            console.log(`[dry-run] rollback ${agencyId} -> ${imageTag}`);
+          },
+        },
+        health: {
+          async check() {
+            return { ok: true, status: 200 };
+          },
+        },
+      },
+    );
+    console.log(JSON.stringify(outcomes, null, 2));
+    return;
+  }
+
   console.log(`Usage:
   pnpm --filter @wedding/provisioner cli provision --agency <id> --subdomain <sub> --email <email> [--plan standard|pro]
   pnpm --filter @wedding/provisioner cli archive --agency <id> --license <key>
-  pnpm --filter @wedding/provisioner cli restore --agency <id> --archive <key> --license <key>`);
+  pnpm --filter @wedding/provisioner cli restore --agency <id> --archive <key> --license <key>
+  pnpm --filter @wedding/provisioner cli deploy --wave canary|20|100 --tag <image-tag>
+  pnpm --filter @wedding/provisioner cli rollback --tag <prev-tag> --agencies <a,b>`);
 }
 
 main().catch((err) => {

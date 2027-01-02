@@ -1,21 +1,6 @@
-import { readFileSync } from "node:fs";
 import { CreateAdminUser } from "@wedding/core";
 import { getContainer } from "../src/composition";
-
-// Nạp apps/web/.env.local nếu có (tsx không tự load như next dev)
-function loadEnvLocal() {
-  try {
-    const text = readFileSync(new URL("../.env.local", import.meta.url), "utf8");
-    for (const line of text.split(/\r?\n/)) {
-      const match = line.match(/^([A-Z0-9_]+)=(.*)$/);
-      if (match && process.env[match[1]!] === undefined) {
-        process.env[match[1]!] = match[2]!;
-      }
-    }
-  } catch {
-    // chưa có .env.local — dùng env từ shell
-  }
-}
+import { loadEnvLocal } from "./load-env";
 
 async function main() {
   loadEnvLocal();

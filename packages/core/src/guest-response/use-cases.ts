@@ -1,11 +1,12 @@
 import type { AgencyId } from "../shared-kernel/ids";
-import { verifyGuestLink } from "../shared-kernel/tokens";
 import type { Clock, IdFactory } from "../shared/ports";
+import { toDateTimeInputValue } from "../shared/time";
 import { AccessPolicy } from "../licensing/policy";
 import type { LicenseVerifier } from "../licensing/ports";
 import { NotFoundError, PolicyBlockedError } from "../invitation/errors";
-import type { InvitationRepository } from "../invitation/ports";
-import type { Invitation } from "../invitation/entities";
+import type { GuestRepository, InvitationRepository } from "../invitation/ports";
+import { lastCeremony, type Guest, type PublishedCard } from "../invitation/entities";
+import type { PublicInvitation } from "../invitation/use-cases";
 import { GuestResponse } from "./entities";
 import type {
   GuestResponseRepository,
@@ -27,7 +28,7 @@ interface BaseDeps {
   summary: SummaryStore;
   clock: Clock;
   makeId: IdFactory;
-  guestSecret: string;
+  guests: GuestRepository;
   license: LicenseVerifier;
 }
 
@@ -35,39 +36,29 @@ async function loadPublishedInvitation(
   invitations: InvitationRepository,
   slug: string,
   agencyId: AgencyId,
-): Promise<Invitation> {
+): Promise<PublicInvitation> {
   const invitation = await invitations.bySlug(slug, agencyId);
-  if (!invitation || invitation.status !== "published") {
+  if (!invitation?.published) {
     throw new NotFoundError("Không tìm thấy thiệp");
   }
-  return invitation;
+  return invitation as PublicInvitation;
 }
 
 async function assertCanRespond(
   license: LicenseVerifier,
   clock: Clock,
-  invitation: Invitation,
+  card: PublishedCard,
 ): Promise<void> {
   const status = await license.status();
-  const decision = AccessPolicy.decide(status, clock.now(), invitation.lastLiveWedding());
+  const decision = AccessPolicy.decide(status, clock.now(), lastCeremony(card.content));
   if (!decision.publicRespond) {
     throw new PolicyBlockedError("Thiệp đã hết thời gian nhận phản hồi");
   }
 }
 
-function resolveSource(
-  guestSecret: string,
-  guestToken: string | null,
-  invitationId: string,
-): { kind: "guest"; guestId: string } | { kind: "anonymous" } {
-  if (guestToken === null || guestToken.length === 0) {
-    return { kind: "anonymous" };
-  }
-  const payload = verifyGuestLink(guestSecret, guestToken);
-  if (payload === null || payload.invitationId !== invitationId) {
-    return { kind: "anonymous" };
-  }
-  return { kind: "guest", guestId: payload.guestId };
+/** Mã sai hoặc của thiệp khác thì coi như khách dùng link chung. */
+async function findGuest(guests: GuestRepository, invitationId: string, key: string | null): Promise<Guest | null> {
+  return key ? guests.byKey(invitationId, key) : null;
 }
 
 async function persist(
@@ -89,7 +80,7 @@ export class SubmitRsvp {
   async execute(input: {
     slug: string;
     agencyId: AgencyId;
-    guestToken: string | null;
+    guestKey: string | null;
     senderName: string;
     attending: boolean;
     partySize: number;
@@ -100,13 +91,14 @@ export class SubmitRsvp {
       throw new RateLimitError();
     }
     const invitation = await loadPublishedInvitation(this.deps.invitations, input.slug, input.agencyId);
-    await assertCanRespond(this.deps.license, this.deps.clock, invitation);
+    await assertCanRespond(this.deps.license, this.deps.clock, invitation.published);
+    const guest = await findGuest(this.deps.guests, invitation.id, input.guestKey);
     const resp = GuestResponse.rsvp({
       id: this.deps.makeId(),
       agencyId: invitation.agencyId,
       invitationId: invitation.id,
-      source: resolveSource(this.deps.guestSecret, input.guestToken, invitation.id),
-      senderName: input.senderName,
+      source: guest ? { kind: "guest", guestId: guest.id } : { kind: "anonymous" },
+      senderName: guest?.name ?? input.senderName,
       attending: input.attending,
       partySize: input.partySize,
       message: input.message ?? "",
@@ -123,7 +115,7 @@ export class SubmitWish {
   async execute(input: {
     slug: string;
     agencyId: AgencyId;
-    guestToken: string | null;
+    guestKey: string | null;
     senderName: string;
     message: string;
     ipHash: string;
@@ -132,13 +124,14 @@ export class SubmitWish {
       throw new RateLimitError();
     }
     const invitation = await loadPublishedInvitation(this.deps.invitations, input.slug, input.agencyId);
-    await assertCanRespond(this.deps.license, this.deps.clock, invitation);
+    await assertCanRespond(this.deps.license, this.deps.clock, invitation.published);
+    const guest = await findGuest(this.deps.guests, invitation.id, input.guestKey);
     const resp = GuestResponse.wish({
       id: this.deps.makeId(),
       agencyId: invitation.agencyId,
       invitationId: invitation.id,
-      source: resolveSource(this.deps.guestSecret, input.guestToken, invitation.id),
-      senderName: input.senderName,
+      source: guest ? { kind: "guest", guestId: guest.id } : { kind: "anonymous" },
+      senderName: guest?.name ?? input.senderName,
       message: input.message,
       ipHash: input.ipHash,
       createdAt: this.deps.clock.now(),
@@ -148,18 +141,27 @@ export class SubmitWish {
 }
 
 export class RecordView {
-  constructor(
-    private readonly deps: Omit<BaseDeps, "limiter"> & { viewStore: ViewStore },
-  ) {}
+  constructor(private readonly deps: Pick<BaseDeps, "guests" | "clock"> & { viewStore: ViewStore }) {}
 
-  async execute(input: { slug: string; agencyId: AgencyId; guestToken: string | null }): Promise<void> {
-    const invitation = await loadPublishedInvitation(this.deps.invitations, input.slug, input.agencyId);
+  /** Chỉ ghi giờ mở của khách và lượt xem trong ngày, không ghi lại thiệp. */
+  async execute(input: { invitationId: string; agencyId: AgencyId; guest: Guest | null }): Promise<void> {
     const now = this.deps.clock.now();
-    const payload = input.guestToken === null ? null : verifyGuestLink(this.deps.guestSecret, input.guestToken);
-    if (payload !== null && payload.invitationId === invitation.id) {
-      invitation.markGuestOpened(payload.guestId, now);
-      await this.deps.invitations.save(invitation);
+    if (input.guest && !input.guest.firstOpenedAt) {
+      await this.deps.guests.markOpened(input.guest.id, now);
     }
-    await this.deps.viewStore.incrementDay(invitation.agencyId, invitation.id, now.toISOString().slice(0, 10));
+    await this.deps.viewStore.incrementDay(input.agencyId, input.invitationId, toDateTimeInputValue(now).slice(0, 10));
+  }
+}
+
+export class RevealGift {
+  constructor(private readonly deps: Pick<BaseDeps, "invitations" | "limiter">) {}
+
+  /** Số tài khoản chỉ được gửi khi khách bấm nút mừng cưới (BR21). */
+  async execute(input: { slug: string; agencyId: AgencyId; ipHash: string }): Promise<{ invitationId: string; gift: PublishedCard["content"]["gift"] }> {
+    if (!(await this.deps.limiter.allow(`gift:${input.ipHash}`, 10, 60_000))) {
+      throw new RateLimitError();
+    }
+    const invitation = await loadPublishedInvitation(this.deps.invitations, input.slug, input.agencyId);
+    return { invitationId: invitation.id, gift: invitation.published.content.gift };
   }
 }

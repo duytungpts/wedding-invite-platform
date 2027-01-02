@@ -1,6 +1,7 @@
 node_modules/
 .next/
 dist/
+dist-scripts/
 .pgdata/
 *.tsbuildinfo
 next-env.d.ts
@@ -12,3 +13,6 @@ test-results/
 e2e/.auth/
 .seed-links.txt
 .media/
+.media-e2e/
+.ops-data/
+.data/

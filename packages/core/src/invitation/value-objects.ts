@@ -7,20 +7,6 @@ export class InvalidSlugError extends Error {
   }
 }
 
-export class InvalidDateError extends Error {
-  constructor(message = "Ngày không hợp lệ") {
-    super(message);
-    this.name = "InvalidDateError";
-  }
-}
-
-export class InvalidEventError extends Error {
-  constructor(message = "Thông tin lễ không hợp lệ") {
-    super(message);
-    this.name = "InvalidEventError";
-  }
-}
-
 export class InvalidBrandError extends Error {
   constructor(message = "Màu thương hiệu phải là hex 6 chữ số (#rrggbb)") {
     super(message);
@@ -28,7 +14,6 @@ export class InvalidBrandError extends Error {
   }
 }
 
-const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 
 function stripVietnameseDiacritics(raw: string): string {
@@ -60,55 +45,6 @@ export class Slug {
 
   toString(): string {
     return this.value;
-  }
-}
-
-export class WeddingDate {
-  private constructor(private readonly iso: string) {}
-
-  static from(iso: string): WeddingDate {
-    if (!ISO_DATE_RE.test(iso)) {
-      throw new InvalidDateError(`Ngày phải có dạng YYYY-MM-DD: "${iso}"`);
-    }
-    const parsed = new Date(`${iso}T00:00:00Z`);
-    if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== iso) {
-      throw new InvalidDateError(`Ngày không tồn tại: "${iso}"`);
-    }
-    return new WeddingDate(iso);
-  }
-
-  toDate(): Date {
-    return new Date(`${this.iso}T00:00:00Z`);
-  }
-
-  valueOf(): string {
-    return this.iso;
-  }
-}
-
-export class EventInfo {
-  private constructor(public readonly fields: { label: string; datetime: Date; location: string }) {}
-
-  static from(label: string, iso: string, location: string): EventInfo {
-    if (label.trim().length === 0) {
-      throw new InvalidEventError("Tên lễ không được rỗng");
-    }
-    const datetime = new Date(iso);
-    if (Number.isNaN(datetime.getTime())) {
-      throw new InvalidEventError(`Thời gian lễ không hợp lệ: "${iso}"`);
-    }
-    if (location.trim().length === 0) {
-      throw new InvalidEventError("Địa điểm lễ không được rỗng");
-    }
-    return new EventInfo({ label: label.trim(), datetime, location: location.trim() });
-  }
-
-  isComplete(): boolean {
-    return (
-      this.fields.label.length > 0 &&
-      !Number.isNaN(this.fields.datetime.getTime()) &&
-      this.fields.location.length > 0
-    );
   }
 }
 

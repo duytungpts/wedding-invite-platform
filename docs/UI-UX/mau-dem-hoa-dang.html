@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Mẫu Đêm hoa đăng</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@400;500;600&family=Mulish:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@property --r{syntax:"<length>";inherits:true;initial-value:0px}
+:root{--night:#060f26;--deep:#030816;--indigo:#1a2f68;--amber:#ffb84d;--moon:#f7edd6;--soft:#b9c3df;--vh:100vh}
+@supports(height:1svh){:root{--vh:100svh}}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:#02050d;color:var(--moon);font:400 17px/1.65 Mulish,system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}img{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.d{font-family:"Cormorant Upright",serif;font-weight:500;line-height:1.04;text-wrap:balance}
+.review{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;padding:10px 14px;background:#e9e6df;color:#1d2230;font-size:14px;line-height:1.4}
+.review label{display:flex;gap:6px;align-items:center}.review input{width:16px;height:16px;margin:0}.review button{border:1px solid #1d2230;background:none;padding:5px 12px}
+.card{position:relative;width:min(100%,430px);margin:0 auto;background:var(--night);overflow:clip}
+.card.shut{height:var(--vh);overflow:hidden}
+.fly{position:sticky;top:0;height:0;z-index:20;pointer-events:none}.fly canvas{display:block;width:100%;height:var(--vh);mix-blend-mode:screen}
+.mus{position:sticky;top:calc(var(--vh) - 66px);z-index:30;height:0}
+.mus button{position:absolute;right:16px;top:0;width:48px;height:48px;border-radius:50%;border:1px solid rgba(247,237,214,.5);background:rgba(3,8,22,.66);display:grid;place-items:center;padding:0;opacity:0;transition:opacity 1s 2.5s}
+.lit .mus button{opacity:1}
+.stage{position:sticky;top:0;height:var(--vh);overflow:hidden}
+.cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Mở thiệp */
+.hero{position:relative;height:calc(var(--vh)*1.7)}
+.hero .stage{background:var(--deep);--r:0px}
+.world{position:absolute;inset:0;transform:scale(calc(1.02 + var(--p,0)*.16));transform-origin:50% 72%}
+.dim{position:absolute;inset:0;background:var(--deep);opacity:.9}
+.day{position:absolute;inset:0;-webkit-mask:radial-gradient(circle at 48% 66%,#000 calc(var(--r)*.55),transparent var(--r));mask:radial-gradient(circle at 48% 66%,#000 calc(var(--r)*.55),transparent var(--r))}
+.lit .hero .stage{--r:260vh;transition:--r 4s .5s cubic-bezier(.5,0,.5,1)}
+.hero .fade{position:absolute;inset:0;background:linear-gradient(rgba(3,8,22,.55),transparent 34%,transparent 74%,var(--night))}
+.gate{position:absolute;inset:0;z-index:5;border:0;background:none;width:100%;text-align:center;padding:0;color:var(--moon)}
+.gate .g1{position:absolute;left:26px;right:26px;top:17%;transition:opacity .8s}
+.gate .g1 span{display:block;font-size:17px;color:var(--soft)}.gate .g1 b{display:block;font-size:54px;font-weight:500;margin-top:8px}
+.long .gate .g1 b{font-size:40px}
+.gate .lamp{position:absolute;left:48%;top:66%;width:190px;margin:-84px 0 0 -95px;filter:brightness(.32) saturate(.35);transition:filter 1.2s,transform 2s .9s cubic-bezier(.5,0,.3,1),opacity 1.2s 2.4s}
+.gate .halo{position:absolute;left:48%;top:66%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(255,184,77,.75),rgba(255,140,50,.22) 38%,transparent 68%);opacity:.12;transform:scale(.4);transition:opacity 1s,transform 1.6s}
+.gate .hint{position:absolute;left:0;right:0;bottom:4.5%;font-weight:700;transition:opacity .5s}
+.shut .gate .halo{animation:wait 2.8s ease-in-out infinite}@keyframes wait{50%{opacity:.3;transform:scale(.55)}}
+.lit .gate{pointer-events:none}.lit .gate .g1,.lit .gate .hint{opacity:0}
+.lit .gate .lamp{filter:none;transform:scale(.56);opacity:0}.lit .gate .halo{opacity:0;transform:scale(2.6);transition:opacity 2.4s .9s,transform 2.4s}
+.title{position:absolute;left:0;right:0;top:7%;text-align:center;opacity:0;transition:opacity 2s 2.8s}.lit .title{opacity:1}
+.title .in{transform:translateY(calc(var(--p,0)*-90px));opacity:calc(1 - var(--p,0)*1.5)}
+.title p{font-size:16px;color:var(--moon)}
+.title h1{font-size:74px;line-height:.94;margin:14px 0 12px;text-shadow:0 2px 26px rgba(3,8,22,.75)}
+.title h1 i{font-style:normal;display:block;font-size:34px;line-height:1.1;color:var(--amber)}
+.title p{padding:0 24px}.long .title{bottom:4%}.long .title .in{height:100%;display:flex;flex-direction:column;justify-content:space-between}.long .title h1{font-size:40px;line-height:1;padding:0 50px;margin-bottom:0}.long .title h1 i{font-size:26px}
+.long .hero .fade{background:linear-gradient(rgba(3,8,22,.55),transparent 30%,transparent 56%,rgba(3,8,22,.88) 82%,var(--night))}
+
+/* Trăng đêm cưới */
+.moonsec{position:relative;height:calc(var(--vh)*3)}
+.moonsec .stage{background:linear-gradient(var(--night),#0b1940 60%,var(--night));--g:clamp(0,(var(--p,0) - .26)/.42,1);--rr:calc(96px + var(--g)*var(--g)*var(--vh)*1.05)}
+.disc{position:absolute;left:50%;top:32%;width:192px;height:192px;margin:-96px 0 0 -96px;transform:scale(calc(1 + var(--g)*2.4));opacity:calc(1 - var(--g)*2.2)}
+.disc:before{content:"";position:absolute;inset:-150px;border-radius:50%;background:radial-gradient(circle,rgba(247,237,214,.34) 30%,rgba(120,150,230,.13) 48%,transparent 70%)}
+.disc img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}.disc svg{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);filter:blur(1.2px)}
+.port{position:absolute;inset:0;clip-path:circle(var(--rr) at 50% 32%);opacity:clamp(0,var(--g)*5,1)}
+.port img{transform:scale(calc(1.25 - var(--g)*.22))}.port:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,var(--night))}
+.when{position:absolute;left:24px;right:24px;top:54%;text-align:center;opacity:calc(1 - var(--g)*4);transform:translateY(calc(var(--g)*60px))}
+.when h2{font-size:64px;margin:0 0 6px}.when .lu{color:var(--soft)}.when .ct{margin-top:18px;color:var(--amber);font-weight:700}
+.say{position:absolute;left:28px;right:28px;bottom:11%;font-size:42px;text-align:left;opacity:clamp(0,(var(--p,0) - .72)*7,1)}
+
+/* Hai gia đình */
+.fam{position:relative;padding:70px 0 30px;background:var(--night)}
+.pp{position:relative;height:560px}
+.pp img{position:absolute;top:0;width:88%;height:500px;object-fit:cover;object-position:50% 20%}
+.pp.a img{left:0;--m:linear-gradient(#000 62%,transparent),linear-gradient(90deg,#000 66%,transparent)}
+.pp.b{margin-top:-60px}.pp.b img{right:0;--m:linear-gradient(transparent,#000 14%,#000 62%,transparent),linear-gradient(-90deg,#000 66%,transparent)}
+.pp img{-webkit-mask:var(--m);mask:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
+.pp div{position:absolute;bottom:0;z-index:2;text-shadow:0 1px 14px var(--night)}
+.pp.a div{right:28px;text-align:right}.pp.b div{left:28px}
+.pp h2{font-size:58px}.long .pp h2{font-size:40px;max-width:300px}.long .pp.a h2{margin-left:auto}
+.pp p{color:var(--soft);line-height:1.5;margin-top:8px}.pp b{color:var(--moon)}
+.nopic .pp{height:auto;padding:0 28px;margin:0 0 44px}.nopic .pp div{position:static;text-align:center}.nopic .long h2,.nopic .pp h2{margin:0 auto}
+
+/* Con đường đèn lồng */
+.road{position:relative;height:calc(var(--vh)*4)}
+.road .stage{background:radial-gradient(120% 60% at 50% 105%,rgba(255,150,60,.2),transparent),linear-gradient(var(--night),#0a1536 50%,var(--night))}
+.track{position:absolute;left:0;top:max(0px,calc((var(--vh) - 720px)*.5));height:660px;width:1960px;transform:translate3d(var(--x,0px),0,0);will-change:transform}
+.rope{position:absolute;left:0;top:0;width:1960px;height:220px;color:#a98249}
+.hang{position:absolute;transform-origin:50% 0;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.hang.ph:before{content:"";position:absolute;left:50%;bottom:100%;height:var(--len,70px);border-left:1px solid #a98249}
+.hang.ph img{width:100%;height:100%;object-fit:cover;border:5px solid var(--moon);box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.lan{filter:brightness(.34) saturate(.5);transition:filter .9s}.on>.lan,.lan.on{filter:none}
+.glow{position:absolute;left:50%;top:46%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(255,184,77,.42),transparent 64%);opacity:0;transition:opacity 1.1s;pointer-events:none}.on>.glow{opacity:1}
+.track h2{position:absolute;font-size:56px;width:300px}.track .cap{position:absolute;font-size:33px;width:240px}
+
+/* Đêm hội */
+.eve{position:relative;padding:90px 0 80px;background:linear-gradient(var(--night),#0d1b45 50%,var(--night))}
+.eve h2,.gift h2,.rsvp h2,.place h2{font-size:56px;padding:0 28px}
+.eve ol{list-style:none;margin:44px 0 0;padding:0;position:relative}
+.eve ol:before{content:"";position:absolute;left:78px;top:-22px;bottom:90px;border-left:1px solid #8e6d3c}
+.eve li{position:relative;min-height:158px;padding:26px 24px 0 156px}
+.eve li .lan{position:absolute;left:44px;top:0;width:68px}
+.eve li .glow{left:78px;top:62px}
+.eve time{font-size:46px;display:block;color:var(--soft);transition:color .9s}.eve li.on time{color:var(--amber)}
+.eve li b{font-size:18px;position:relative}.eve li p{color:var(--soft);position:relative}
+
+.place{position:relative;padding:40px 0 90px;background:var(--night)}
+.place article{margin:38px 28px 0;padding-top:22px;border-top:1px solid rgba(247,237,214,.28)}
+.place h3{font-size:38px}.place p{color:var(--soft)}.place .hr{color:var(--amber);font-weight:700}
+.go{display:inline-block;margin-top:14px;padding:11px 22px;border:1px solid var(--moon);background:none;color:var(--moon);border-radius:99px;font-weight:700}
+
+/* Trả lời */
+.rsvp{position:relative;padding:60px 0 70px;text-align:center;background:linear-gradient(var(--night),#0a1536)}
+.rsvp .big{position:relative;width:230px;margin:10px auto -6px}.rsvp form,.rsvp .done{padding:0 28px;position:relative}
+.pick{display:grid;grid-template-columns:1fr 1fr;border:0;padding:0;margin:26px 0 24px;gap:12px}.pick legend{padding:0 0 12px;width:100%}
+.pick label{position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:56px;border:1px solid rgba(247,237,214,.45);border-radius:99px;line-height:1.25;padding:6px 10px}
+.pick input:checked+span{background:var(--amber);border-color:var(--amber);color:#2a1700;font-weight:700}.pick input:focus-visible+span{outline:2px solid var(--moon);outline-offset:3px}
+.f{display:block;text-align:left;margin:0 0 20px}.f input,.f select,.f textarea{display:block;width:100%;margin-top:4px;background:none;border:0;border-bottom:1px solid var(--soft);padding:10px 2px;border-radius:0;min-height:48px}.f option{color:#111}
+.main{width:100%;min-height:56px;border:0;border-radius:99px;background:var(--amber);color:#2a1700;font-weight:700}
+.lnk{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:12px}.err{color:#ffc9b8;text-align:left;margin:-12px 0 18px}
+.done p{font-size:36px}
+
+/* Sông lời chúc */
+.river{position:relative;height:calc(var(--vh)*1.02);min-height:780px;overflow:hidden}
+.river:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0a1536,transparent 22%,transparent 58%,var(--night) 97%);pointer-events:none}
+.river h2{position:absolute;z-index:2;left:28px;right:28px;top:7%;font-size:52px;text-align:center}
+.river .sub{position:absolute;z-index:2;left:28px;right:28px;top:calc(7% + 62px);text-align:center;color:var(--soft)}
+.boat{position:absolute;z-index:3;border:0;background:none;padding:0;width:calc(120px*var(--s));height:calc(96px*var(--s));left:calc(var(--px)*1%);top:calc(var(--py)*1%);margin:calc(-48px*var(--s)) 0 0 calc(-60px*var(--s));animation:drift var(--t) ease-in-out infinite alternate}
+.boat:before{content:"";position:absolute;inset:-40% -30%;border-radius:50%;background:radial-gradient(circle,rgba(255,184,77,.5),transparent 62%)}
+.boat:after{content:"";position:absolute;left:18%;right:18%;top:88%;height:110%;background:linear-gradient(rgba(255,190,100,.5),transparent);filter:blur(7px);border-radius:50%}
+.boat img{position:relative;width:100%}.boat[aria-pressed=true]{z-index:4}.boat[aria-pressed=true] img{filter:brightness(1.25)}
+.boat:nth-of-type(n) {min-width:0}
+@keyframes drift{from{transform:translate(-9px,2px) rotate(-2deg)}to{transform:translate(9px,-3px) rotate(2deg)}}
+.boat.new{animation:launch 3.4s cubic-bezier(.3,.1,.3,1) both}@keyframes launch{from{transform:translateY(34vh) scale(2.6)}}
+.note{position:absolute;z-index:5;left:28px;right:28px;bottom:26px;text-align:center;min-height:128px}.note q{display:block;font-size:31px;quotes:none}.note span{color:var(--amber);font-weight:700}
+.write{padding:20px 28px 70px;background:var(--night)}
+
+.gift{position:relative;padding:60px 0 80px;text-align:center;background:var(--night);overflow:hidden}
+.gift .lo{width:330px;margin:0 auto;-webkit-mask:linear-gradient(#000 62%,transparent 96%);mask:linear-gradient(#000 62%,transparent 96%);}
+.gift h2{padding:0}.gift .q{position:relative;z-index:21;margin:-90px auto 0;padding:0 28px}
+.qr{width:200px;height:200px;margin:0 auto 14px;background:var(--moon);color:#1d2230;display:grid;place-items:center;font-weight:700}
+
+.end{position:relative;height:calc(var(--vh)*1.5)}.end .stage:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(3,8,22,.3),transparent 40%,transparent 54%,rgba(3,8,22,.86) 76%,var(--deep) 96%)}
+.end .stage:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:26%;background:linear-gradient(var(--night),transparent)}
+.end .cov{transform:scale(calc(1.3 - var(--p,0)*.3));transform-origin:50% 70%}
+.end .tx{position:absolute;z-index:3;left:24px;right:76px;bottom:26px}.end h2{font-size:52px;text-shadow:0 2px 20px var(--deep)}
+.end .st{font-size:15px;margin-top:22px}.end a{color:inherit;text-underline-offset:4px}
+
+@media(max-height:640px){.track{zoom:.86}.title h1{font-size:58px}.when h2{font-size:50px}.when{top:56%}.when .ct{margin-top:8px}}
+@media(max-width:360px){.title h1{font-size:62px}.gate .g1 b{font-size:46px}.eve h2,.gift h2,.rsvp h2,.place h2,.track h2{font-size:48px}.when h2{font-size:54px}.say{font-size:36px}.river h2{font-size:44px}.end h2{font-size:42px}.track h2{width:280px}.long .title h1{font-size:34px;padding:0 44px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+.hero,.end{height:var(--vh)}.moonsec{height:auto}.moonsec .stage{position:relative;--p:0!important}.moonsec .port,.moonsec .say{display:none}.road{height:var(--vh)}.road .stage{overflow-x:auto}.fly{display:none}}
+</style>
+</head>
+<body>
+<form class="review" id="rv" aria-label="Tùy chọn để duyệt mẫu">
+ <label><input type="checkbox" name="dai">Tên dài</label>
+ <label><input type="checkbox" name="khonganh">Không có ảnh</label>
+ <label><input type="checkbox" name="chung">Link chung</label>
+ <label><input type="checkbox" name="dong">Đã hết hạn phản hồi</label>
+ <button type="button" id="again">Tắt đèn, xem lại</button>
+</form>
+<main id="card" class="card shut"></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],A='assets/dem-hoa-dang/',CALM=matchMedia('(prefers-reduced-motion:reduce)').matches
+const im=(n,alt='',c='',x='')=>`<img src="${A}${n}.webp" alt="${alt}" class="${c}" ${x}>`
+const o={dai:false,khonganh:false,chung:false,dong:false};let lit=false,ans=null,mus=false
+const DATE=new Date('2027-03-20T18:00+07:00')
+// Pha trăng gần đúng (Meeus, bản rút gọn): k là phần sáng, len là trăng đang lên
+function moon(d){const T=(d/864e5+2440587.5-2451545)/36525,R=Math.PI/180,D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,m=134.9633964+477198.8675055*T,s=x=>Math.sin(x*R)
+ const i=180-D-6.289*s(m)+2.1*s(M)-1.274*s(2*D-m)-.658*s(2*D)-.214*s(2*m)-.11*s(D);return{k:(1+Math.cos(i*R))/2,len:((D%360)+360)%360<180}}
+const MO=moon(+DATE),rx=Math.abs(2*MO.k-1)*50
+const shade=`<svg viewBox="0 0 100 100" aria-hidden="true" ${MO.len?'':'style="transform:scaleX(-1)"'}><path fill="#0b1738" opacity=".93" d="M50 0A50 50 0 0 0 50 100A${rx} 50 0 0 ${MO.k>.5?1:0} 50 0Z"/></svg>`
+const W=[{t:'Chúc hai em một đời bình yên như mặt sông đêm nay.',n:'Chị Ngân',x:70,y:51,s:.42},{t:'Mãi nắm tay nhau thật chặt nhé!',n:'Anh Tú',x:24,y:57,s:.55},{t:'Hạnh phúc trọn vẹn nha hai bạn.',n:'Lan Phương',x:55,y:64,s:.74},{t:'Bác mừng cho hai cháu.',n:'Bác Hùng',x:82,y:70,s:.9},{t:'Cuối cùng cũng đến ngày này!',n:'Hội bạn đại học',x:20,y:75,s:1.05}];let cur=2
+const left=()=>{const d=Math.ceil((DATE-Date.now())/864e5);return d>0?`Còn ${d} ngày nữa`:'Cảm ơn bạn đã đến chung vui'}
+const names=()=>o.dai?['Công Tằng Tôn Nữ Thu Hà','Nguyễn Phước Đức Minh']:['Thu Hà','Đức Minh']
+function rsvp(){
+ if(o.dong)return '<div class="done"><span>Đã hết hạn nhận phản hồi. Cảm ơn bạn đã quan tâm đến ngày vui của chúng mình.</span></div>'
+ if(ans)return `<div class="done" role="status"><p class="d">${ans.yes?`Đèn đã thắp cho ${ans.n} người. Hẹn gặp bạn!`:'Cảm ơn bạn đã báo cho chúng mình.'}</p><button class="lnk" data-a="lai">Đổi câu trả lời</button></div>`
+ return `<form id="fr" novalidate><fieldset class="pick"><legend>Chọn “Sẽ đến” để thắp đèn</legend><label><input type="radio" name="yn" value="1"><span>Sẽ đến</span></label><label><input type="radio" name="yn" value="0"><span>Không đến được</span></label></fieldset>${o.chung?'<label class="f">Tên của bạn<input id="ten" autocomplete="name"></label>':''}<label class="f" id="sn">Số người đến, tính cả bạn<select id="so">${[1,2,3,4,5,6,7,8,9,10].map(x=>`<option>${x}</option>`).join('')}</select></label><div id="er" role="alert"></div><button class="main">Gửi câu trả lời</button></form>`}
+const boat=(w,i,c='')=>`<button class="boat ${c}" data-a="chuc" data-i="${i}" aria-pressed="${i===cur}" aria-label="Đọc lời chúc của ${w.n}" style="--px:${w.x};--py:${w.y};--s:${w.s};--t:${5+i%4}s">${im('den')}</button>`
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const note=()=>`<q class="d">${esc(W[cur].t)}</q><span>${esc(W[cur].n)}</span>`
+const ph=(n,alt,x,y,w,h,d)=>`<figure class="hang ph" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;animation-delay:-${d}s">${im(n,alt)}</figure>`
+const la=(x,y,w,d)=>`<div class="hang li" style="left:${x}px;top:${y}px;width:${w}px;animation-delay:-${d}s"><i class="glow"></i>${im('long','','lan')}</div>`
+function draw(){
+ const n=names(),g=o.chung?'':o.dai?'Gia đình bác Nguyễn Hoàng Long':'Mai Anh',P=!o.khonganh,c=$('#card')
+ c.className='card'+(lit?' lit':' shut')+(o.dai?' long':'')+(P?'':' nopic')
+ c.innerHTML=`<div class="fly"><canvas></canvas></div><div class="mus"><button data-a="nhac"></button></div>
+ <section class="hero" data-p><div class="stage"><div class="world">${im(P?'thuyen':'song','','cov')}<div class="dim"></div><div class="day">${im(P?'thuyen':'song',P?'Cô dâu và chú rể ngồi trên thuyền giữa sông đèn hoa đăng':'Sông đêm đầy đèn hoa đăng','cov')}</div></div><div class="fade"></div>
+  <div class="title"><div class="in"><p>${g?'Trân trọng kính mời '+g:'Trân trọng kính mời bạn'}</p><h1 class="d">${n[0]}<i>và</i>${n[1]}</h1></div></div>
+  <button class="gate" data-a="thap" ${lit?'tabindex="-1" aria-hidden="true"':''}><span class="g1"><span>${g?'Ngọn đèn này dành cho':'Lời mời cưới của'}</span><b class="d">${g||n.join(' và ')}</b></span><i class="halo"></i>${im('den','','lamp')}<span class="hint">Chạm để thắp đèn</span></button></div></section>
+ <section class="moonsec" data-p><div class="stage"><div class="disc">${im('trang',`Trăng đêm cưới, sáng ${Math.round(MO.k*100)}%`)}${shade}</div><div class="port">${im(P?'ho-sen':'song',P?'Chú rể tặng cô dâu một bông sen':'','cov')}</div>
+  <div class="when"><p>18 giờ, Thứ Bảy</p><h2 class="d">20 tháng 3</h2><p>Năm 2027</p><p class="lu">13 tháng 2 năm Đinh Mùi. Đêm ấy trăng sáng ${Math.round(MO.k*100)}%.</p><p class="ct">${left()}</p></div>
+  <p class="say d">Gặp nhau mùa sen, thương nhau từ đó</p></div></section>
+ <section class="fam"><div class="pp a">${P?im('co-dau','Cô dâu cầm đèn hoa đăng'):''}<div><h2 class="d">${n[0]}</h2><p><b>Con gái của</b><br>Ông Tôn Thất An<br>Bà Lê Thị Bình</p></div></div><div class="pp b">${P?im('chu-re','Chú rể cầm đèn lồng'):''}<div><h2 class="d">${n[1]}</h2><p><b>Con trai của</b><br>Ông Nguyễn Văn Cường<br>Bà Phạm Thị Dung</p></div></div></section>
+ ${P?`<section class="road" data-p><div class="stage"><div class="track"><svg class="rope" viewBox="0 0 1960 220" aria-hidden="true"><path d="M-10 40Q200 200 420 96T900 110T1400 96T1970 60" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  <h2 class="d" style="left:28px;top:430px">Đi cùng nhau qua những mùa đèn</h2>${la(70,118,120,1)}${ph('cau','Cặp đôi đi qua cầu treo đèn lồng',400,170,270,400,2)}${la(706,96,96,4)}${ph('tha-den','Cặp đôi cùng thả đèn hoa đăng',836,186,250,340,3)}<p class="cap d" style="left:850px;top:560px">Thắp một ngọn đèn, ước một điều</p>${la(1112,100,130,2)}${ph('can','Cặp đôi tựa trán vào nhau bên đèn lồng',1270,170,300,300,5)}${ph('pho','Cặp đôi nắm tay đi trong phố đèn',1630,150,280,420,1)}<p class="cap d" style="left:1290px;top:510px">Rồi cùng nhau về nhà</p></div></div></section>`:''}
+ <section class="eve"><h2 class="d">Đêm hội của chúng mình</h2><ol>${[['16:00','Lễ gia tiên','Gia đình hai bên thắp hương, trao nhẫn'],['17:30','Đón khách','Chụp ảnh bên bến sông'],['18:00','Lễ thành hôn','Khi trời vừa tối, đèn vừa thắp'],['18:45','Nhập tiệc','Cùng nâng ly với chúng mình'],['20:30','Thả đèn hoa đăng','Mỗi người một ngọn đèn, một điều ước']].map(([t,b,p])=>`<li class="li"><i class="glow"></i>${im('long','','lan')}<time class="d">${t}</time><b>${b}</b><p>${p}</p></li>`).join('')}</ol></section>
+ <section class="place"><h2 class="d">Nơi gặp nhau</h2><article><p class="hr">16:00, Thứ Bảy 20/03/2027</p><h3 class="d">Lễ gia tiên</h3><p>Tư gia nhà gái, 12 đường Bờ Sông</p><button class="go" data-a="duong">Chỉ đường</button></article><article><p class="hr">17:30, Thứ Bảy 20/03/2027</p><h3 class="d">Lễ thành hôn và tiệc tối</h3><p>Nhà hàng Bến Trăng, sân ven sông</p><button class="go" data-a="duong">Chỉ đường</button></article></section>
+ <section class="rsvp"><h2 class="d">Bạn sẽ đến chứ?</h2><div class="big ${ans?.yes?'on':''}"><i class="glow"></i>${im('den','','lan')}</div><div id="rs">${rsvp()}</div></section>
+ <section class="river">${im('song','','cov')}<h2 class="d">Sông lời chúc</h2><p class="sub">Chạm một ngọn đèn để đọc</p><div id="bo">${W.map((w,i)=>boat(w,i)).join('')}</div><div class="note" id="no" aria-live="polite">${note()}</div></section>
+ ${o.dong?'':`<section class="write"><form id="fw" novalidate><label class="f">Lời chúc của bạn<textarea id="lc" rows="2" maxlength="120"></textarea></label><p id="ws" role="status"></p><button class="main">Thả đèn xuống sông</button></form></section>`}
+ <section class="gift">${im('sen','','lo')}<div class="q"><h2 class="d">Mừng cưới</h2><div id="mc"><button class="go" data-a="mung">Xem mã chuyển khoản</button></div></div></section>
+ <section class="end" data-p><div class="stage">${im(P?'xa':'song',P?'Cặp đôi trên thuyền trước vầng trăng lớn':'','cov')}<div class="tx"><h2 class="d">Hẹn gặp bạn<br>dưới trăng</h2><p class="st">${n[0]} và ${n[1]}<br>Thiệp do <a href="#" data-a="studio">An Nhiên Studio</a> thực hiện</p></div></div></section>`
+ icon();rope();lamps();flow()}
+// Buộc đèn và ảnh đúng vào dây
+function rope(){const p=$('.rope path');if(!p)return;const L=p.getTotalLength(),pt=[];for(let i=0;i<=200;i++){const q=p.getPointAtLength(L*i/200);pt.push([q.x,q.y])}
+ for(const h of $$('.hang')){const x=h.offsetLeft+h.offsetWidth/2,y=pt.reduce((a,b)=>Math.abs(b[0]-x)<Math.abs(a[0]-x)?b:a)[1];if(h.classList.contains('li'))h.style.top=y+'px';else h.style.setProperty('--len',Math.max(0,h.offsetTop-y)+'px')}}
+
+// Cuộn trang điều khiển máy quay
+function flow(){const H=innerHeight,w=$('#card').clientWidth
+ for(const s of $$('[data-p]')){const r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-H)));s.style.setProperty('--p',p.toFixed(4))
+  if(s.classList.contains('road')&&!CALM){const t=$('.track');t.style.setProperty('--x',p*(w-t.offsetWidth)+'px');for(const l of t.querySelectorAll('.li')){const b=l.getBoundingClientRect(),c=$('#card').getBoundingClientRect();l.classList.toggle('on',r.top<H*.5&&b.left+b.width/2-c.left<w*.78)}}}}
+let tick;addEventListener('scroll',()=>{tick||=requestAnimationFrame(()=>{tick=0;flow()})},{passive:true});addEventListener('resize',flow)
+let io;function lamps(){io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting||e.boundingClientRect.top<0)),{rootMargin:'0px 0px -38% 0px'});$$('.eve .li').forEach(x=>io.observe(x));if(CALM)$$('.li').forEach(x=>x.classList.add('on'))}
+
+// Đom đóm
+const F=Array.from({length:22},()=>({x:Math.random(),y:Math.random(),s:.6+Math.random()*1.5,a:Math.random()*6,v:.00025+Math.random()*.0005}))
+function fly(t){const c=$('.fly canvas');if(c&&lit&&!document.hidden){const d=Math.min(2,devicePixelRatio),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);for(const f of F){f.y-=f.v;if(f.y<-.03){f.y=1.03;f.x=Math.random()}const X=(f.x+Math.sin(t/2600+f.a)*.03)*w,Y=f.y*h,a=.35+.35*Math.sin(t/900+f.a*3),g=x.createRadialGradient(X,Y,0,X,Y,f.s*6);g.addColorStop(0,`rgba(255,214,140,${a})`);g.addColorStop(.2,`rgba(255,170,70,${a*.45})`);g.addColorStop(1,'rgba(255,150,50,0)');x.fillStyle=g;x.fillRect(X-10,Y-10,20,20)}}requestAnimationFrame(fly)}
+if(!CALM)requestAnimationFrame(fly)
+
+// Nhạc nền tạo tại chỗ: tiếng gảy dây, ngũ cung
+let ac,out,timer
+function pluck(f,when,v){const n=Math.round(ac.sampleRate/f),len=ac.sampleRate*2.6|0,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);let p=0;for(let i=0;i<len;i++){if(i<n){p=p*.6+(Math.random()*2-1)*.4;d[i]=p}else d[i]=.4985*(d[i-n]+d[i-n+1>0?i-n+1:0])}
+ const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(out);s.start(when)}
+function play(on){mus=on;icon();clearInterval(timer);if(!on){out&&out.gain.setTargetAtTime(0,ac.currentTime,.3);return}
+ try{ac||=new AudioContext();ac.resume();if(!out){out=ac.createGain();const dl=ac.createDelay(1),fb=ac.createGain(),lp=ac.createBiquadFilter();dl.delayTime.value=.42;fb.gain.value=.38;lp.frequency.value=2600;out.connect(lp).connect(ac.destination);lp.connect(dl);dl.connect(fb).connect(dl);dl.connect(ac.destination)}
+ out.gain.cancelScheduledValues(0);out.gain.setValueAtTime(.55,ac.currentTime)
+ const S=[293.66,329.63,392,440,493.88,587.33,659.25],Q=[0,2,3,5,4,3,2,3,1,2,0,2,3,4,5,6,5,4,3,2,1,0,2,0];let i=0;const go=()=>{const t=ac.currentTime+.06,k=Q[i%Q.length];pluck(S[k],t,.5);if(i%4===0)pluck(S[k]/2,t+.02,.42);if(i%8===5)pluck(S[Math.min(6,k+1)],t+.31,.3);i++};go();timer=setInterval(go,820)}catch(e){mus=false;icon()}}
+const icon=()=>{const b=$('.mus button');if(!b)return;b.setAttribute('aria-pressed',mus);b.setAttribute('aria-label',mus?'Tắt nhạc':'Bật nhạc');b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>${mus?'':'<path d="M3 3l18 18"/>'}</svg>`}
+addEventListener('visibilitychange',()=>{if(document.hidden&&mus){play(false);act.back=1}else if(act.back){act.back=0;play(true)}})
+
+const act={thap(){lit=true;scrollTo(0,$('#card').offsetTop);$('#card').classList.replace('shut','lit');$('.gate').tabIndex=-1;$('.gate').setAttribute('aria-hidden','true');play(true)},nhac(){play(!mus)},
+ lai(){ans=null;$('.big').classList.remove('on');$('#rs').innerHTML=rsvp()},duong(){},studio(){},
+ chuc(b){cur=+b.dataset.i;$$('.boat').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#no').innerHTML=note()},
+ mung(){$('#mc').innerHTML='<div style="margin-top:24px"><div class="qr">Mã QR của cặp đôi</div><p>Ngân hàng A<br><b>0123 456 789</b><br>TON NU THU HA</p></div>'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){e.preventDefault();act[b.dataset.a](b)}})
+document.addEventListener('change',e=>{if(e.target.name==='yn'){const y=e.target.value==='1';$('.big').classList.toggle('on',y);$('#sn').hidden=!y;$('#er').innerHTML=''}})
+document.addEventListener('submit',e=>{e.preventDefault()
+ if(e.target.id==='fr'){const v=e.target.yn.value,t=$('#ten'),er=!v?'Chọn bạn sẽ đến hay không.':t&&!t.value.trim()?'Nhập tên của bạn.':'';if(er){$('#er').innerHTML=`<p class="err">${er}</p>`;return}ans={yes:v==='1',n:$('#so').value};$('#rs').innerHTML=rsvp()}
+ if(e.target.id==='fw'){const t=$('#lc'),v=t.value.trim();if(!v){$('#ws').textContent='Viết lời chúc trước khi thả đèn.';return t.focus()}
+  W.push({t:v,n:'Lời chúc của bạn',x:50,y:75,s:.95});cur=W.length-1;$$('.boat').forEach(x=>x.setAttribute('aria-pressed',false));$('#bo').insertAdjacentHTML('beforeend',boat(W[cur],cur,'new'));$('#no').innerHTML=note();t.value='';$('#ws').textContent='Đã gửi. Khách khác sẽ thấy sau khi được duyệt.';$('.river').scrollIntoView({behavior:CALM?'auto':'smooth'})}})
+$('#again').onclick=()=>{lit=false;ans=null;W.length=5;cur=2;play(false);scrollTo(0,0);draw()}
+$('#rv').onchange=e=>{o[e.target.name]=e.target.checked;ans=null;draw()}
+draw()
+</script>
+</body>
+</html>
